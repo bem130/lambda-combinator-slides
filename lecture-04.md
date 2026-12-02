@@ -519,7 +519,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overli
 
 <span class="arrow">$=_{\beta}$</span>
 
-$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overline{1}\,(\overline{1})))$
+$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overline{1}\,\overline{1}))$
 
 <span class="note">0 の階乗を1にする</span>
 
@@ -528,7 +528,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overli
 
 <span class="arrow">$\xrightarrow{\beta *}$</span>
 
-$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\overline{1}))$
+$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,\overline{1})$
 
 <span class="note">一番内側で1×1</span>
 
@@ -537,7 +537,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\overline{1}))$
 
 <span class="arrow">$\xrightarrow{\beta *}$</span>
 
-<mark class="redex">$\mathrm{MUL}\,\overline{3}\,(\overline{2})$</mark>
+<mark class="redex">$\mathrm{MUL}\,\overline{3}\,\overline{2}$</mark>
 
 <span class="note">次に2×1</span>
 

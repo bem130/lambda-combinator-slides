@@ -1011,6 +1011,10 @@ $
 $
 空リストでは操作 $c$ が捨てられ、初期値 $z$ が残る。
 
+<!--
+定義では束縛名が c と z だった。式の外から渡す c と z と区別するため、展開時に束縛名を d と e に α変換している。
+-->
+
 ---
 
 # <span class="slide-kind">講義</span>先頭のあるリストを畳み込む
@@ -1028,6 +1032,10 @@ $
 $
 上から順に、先頭 $h$、残り $t$、操作 $c$、初期値 $z$ を渡した。
 
+<!--
+定義の束縛名 h、t、c、z は、この式で渡す引数の名前と重なる。展開時に束縛名を a、b、d、e に α変換し、どの出現に代入するかを区別している。
+-->
+
 ---
 
 # <span class="slide-kind exercise">演習</span>二要素のリストを畳み込む
@@ -1040,7 +1048,13 @@ $[a,b]\,c\,z$
 
 </div>
 
-定義から、$c$ の適用の入れ子を求めよ。$[a,b]$ は $\mathrm{CONS}\,a\,(\mathrm{CONS}\,b\,\mathrm{NIL})$ の略記である。
+定義から、$c$ の適用の入れ子を求めよ。
+
+角括弧はリストの略記とする。
+
+$[]\mathrel{:=}\mathrm{NIL}$  
+$[x]\mathrel{:=}\mathrm{CONS}\,x\,\mathrm{NIL}$  
+$[a,b]\mathrel{:=}\mathrm{CONS}\,a\,[b]$
 
 </div>
 <aside class="ref-box">
@@ -1335,7 +1349,7 @@ $C\mathrel{:=}C_{\mathrm{SUCC}}$ と略記した。次に内側の $C$ から適
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（3）　変換した要素を追加する
+# <span class="slide-kind answer">解答</span>map（3）　内側の要素を追加する
 
 <div class="steps compact">
 <div class="step">
@@ -1351,9 +1365,18 @@ $C\,\overline{1}\,(C\,\overline{2}\,\mathrm{NIL})$
 
 <span class="arrow">$\xrightarrow{\beta *}$</span>
 
+$C\,\overline{1}\,(\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{2})\,\mathrm{NIL})$
+
+<span class="note">内側の $C$ の本体で $h$ に2、$r$ に空リストを渡す</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
 $C\,\overline{1}\,[\mathrm{SUCC}\,\overline{2}]$
 
-<span class="note">内側の $C$ が2を変換して追加</span>
+<span class="note">1要素リストの略記にする</span>
 
 </div>
 <div class="step">
@@ -1365,13 +1388,38 @@ $C\,\overline{1}\,[\overline{3}]$
 <span class="note">内側の後者関数で3を得る</span>
 
 </div>
-<div class="step key">
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>map（4）　外側の要素を追加する
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$C\,\overline{1}\,[\overline{3}]$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
 
 <span class="arrow">$\xrightarrow{\beta *}$</span>
 
+$\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
+
+<span class="note">外側の $C$ に1を渡す。残りは $[\overline{3}]$</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
 <mark class="redex">$[\mathrm{SUCC}\,\overline{1},\overline{3}]$</mark>
 
-<span class="note">外側の $C$ が1を変換して追加</span>
+<span class="note">2要素リストの略記にする</span>
 
 </div>
 <div class="step">

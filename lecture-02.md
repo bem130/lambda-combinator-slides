@@ -585,7 +585,7 @@ $A\,a\xrightarrow{*}a$ を任意の $a$ について使える。$\xrightarrow{*}
 <div>
 <div class="target-expr">
 
-$B\equiv\iota\,(\iota\,\iota)$
+$B\equiv_{\mathrm{def}}\iota\,(\iota\,\iota)$
 
 </div>
 
@@ -713,7 +713,7 @@ $S\,K\,(K\,K)\,S\,K$
 <div>
 <div class="target-expr">
 
-$C\equiv\iota\,(\iota\,(\iota\,\iota))$
+$C\equiv_{\mathrm{def}}\iota\,(\iota\,(\iota\,\iota))$
 
 </div>
 
@@ -792,11 +792,11 @@ $S\,K\,S\,K$
 
 # <span class="slide-kind exercise">演習</span>イオタだけで S を得る
 
-<div class="split">
+<div class="split wide-target">
 <div>
 <div class="target-expr">
 
-$D\equiv\iota\,(\iota\,(\iota\,(\iota\,\iota)))$
+$D\equiv_{\mathrm{def}}\iota\,(\iota\,(\iota\,(\iota\,\iota)))$
 
 </div>
 
