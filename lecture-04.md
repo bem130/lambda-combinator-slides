@@ -1,0 +1,657 @@
+---
+marp: true
+theme: lecture-dark
+paginate: true
+size: 16:9
+title: 第4回　評価戦略と再帰
+---
+
+<!-- _class: cover -->
+
+# どの順番で計算するか
+
+第4回　評価戦略と再帰
+
+同じ式でも、簡約する順序によって結果にたどり着けるかが変わる。
+
+<!--
+ここまでの β簡約で、先にどこを処理するかを選んでいたと振り返る。今日は選択の規則を固定し、同じ式からどのような差が出るかを見る。
+-->
+
+---
+
+# <span class="slide-kind">講義</span>簡約箇所の選び方
+
+**正規順序**は、左端で最も外側の β簡約箇所を選ぶ。必要なら λ の本体にも入る。
+
+**値呼び**は、引数を値にしてから関数を適用する。この回の値呼びでは、閉じた抽象を値とし、その本体の中には入らない。
+
+---
+
+# <span class="slide-kind">講義</span>簡約しても同じ式に戻る項
+
+
+$$
+\Omega \mathrel{:=} (\lambda x.\,x\,x)\,(\lambda x.\,x\,x)
+$$
+左の抽象の本体 $x\,x$ に右の抽象を代入すると、出発点と同じ形に戻る。
+$$
+(\lambda x.\,x\,x)\,(\lambda x.\,x\,x)\xrightarrow{\beta}(\lambda x.\,x\,x)\,(\lambda x.\,x\,x)
+$$
+
+
+---
+
+# <span class="slide-kind exercise">演習</span>捨てる引数は先に計算するか
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$(\lambda x.\,\lambda u.\,u)\,\Omega$
+
+</div>
+
+正規順序と値呼びで、最初にどの部分を簡約するか答えよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う規則</h2>
+
+$\Omega \xrightarrow{\beta} \Omega$
+
+正規順序は外側から選ぶ。値呼びは引数を値にしてから適用する。
+
+</aside>
+</div>
+
+<!--
+最初の一手だけを書かせる。正規順序では式全体、値呼びでは右の引数を囲む。答え合わせでは、式が戻った後も同じ箇所が選ばれる理由を聞く。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>捨てる引数は先に計算するか
+
+
+$$
+(\lambda x.\lambda u.\,u)\,\Omega \xrightarrow{\beta} \lambda u.\,u
+$$
+**正規順序**では、外側の適用が $\Omega$ を捨てる。
+
+**値呼び**では、引数の $\Omega$ が値になるまで簡約する。毎回同じ形に戻るので、この適用は終わらない。
+
+---
+
+# <span class="slide-kind">講義</span>再帰の呼び出し先を引数にする
+
+再帰する関数の本体を作るとき、呼び出し先を引数として受け取る。たとえば $F$ に再帰の候補 $r$ を渡せば、$F\,r$ が階乗の一段分を表す。
+
+欲しいのは、再帰の候補を自分自身にできる $G$ である。
+$$
+G = F\,G
+$$
+この関係を満たす $G$ を $F$ の不動点と呼ぶ。λ計算ではここでの等号を β同値として扱う。
+
+---
+
+# <span class="slide-kind">講義</span>不動点コンビネータ $Y$
+
+
+$$
+Y \mathrel{:=} \lambda f.\,(\lambda x.\,f\,(x\,x))\,(\lambda x.\,f\,(x\,x))
+$$
+任意の $F$ に対し、次の略記を使って自己適用を追う。
+$$
+W_F \mathrel{:=} \lambda x.\,F\,(x\,x)
+$$
+束縛名 $x$ は $F$ の自由変数を捕まえないように選ぶ。
+
+二つの項が共通の項に β簡約できることを β同値と呼び、$=_{\beta}$ と書く。
+
+---
+
+# <span class="slide-kind exercise">演習</span>自己適用を一手進める
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$Y\,F$  
+$W_F\,W_F$
+
+</div>
+
+それぞれ定義を展開し、β簡約を一手行え。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$Y:=\lambda f.\,W_f\,W_f$  
+$W_f:=\lambda x.\,f\,(x\,x)$
+
+必要なら束縛名を付け替える。
+
+</aside>
+</div>
+
+<!--
+まず W_F を二つ並べた式を板書し、左だけ開く。代入先の x が2個あり、右の W_F が2個とも入ることを指で追う。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>自己適用を一手進める（1）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$Y\,F$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda f.\,W_f\,W_f)\,F$
+
+<span class="note">略記を使って $Y$ の定義を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$W_F\,W_F$
+
+<span class="note">二つの $f$ に $F$ を代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda x.\,F\,(x\,x))\,W_F$
+
+<span class="note">左側の $W_F$ だけを展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$F\,(W_F\,W_F)$</mark>
+
+<span class="note">二つの $x$ に $W_F$ を代入</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>自己適用を一手進める（2）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$F\,(Y\,F)$
+
+<span class="note">不動点の式の右辺</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$F\,((\lambda f.\,W_f\,W_f)\,F)$
+
+<span class="note">引数の中だけで $Y$ を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$F\,(W_F\,W_F)$</mark>
+
+<span class="note">引数の中で $f$ に $F$ を代入</span>
+
+</div>
+</div>
+
+$Y\,F$ と $F\,(Y\,F)$ は同じ項にたどり着く。よって $Y\,F=_{\beta}F\,(Y\,F)$。
+
+<!--
+左辺と右辺を2列に並べ、同じ式へ到達したところで止める。β同値を示すために、左辺から右辺の表記へ一直線に進む必要はない。
+-->
+
+---
+
+# <span class="slide-kind">講義</span>値呼びで再帰を遅らせる
+
+値呼びで $Y\,F$ を使うと、$F$ に入る前に自己適用を繰り返す。$Z$ は自己適用を λ の本体に置き、実際の引数が来るまで待つ。
+$$
+Z \mathrel{:=} \lambda f.\,(\lambda x.\,f\,(\lambda v.\,x\,x\,v))\,(\lambda x.\,f\,(\lambda v.\,x\,x\,v))
+$$
+再帰を遅らせるのは内側の $\lambda v$ である。
+
+---
+
+# <span class="slide-kind exercise">演習</span>Z が値として渡す引数
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$Z\,F$
+
+</div>
+
+値呼びを使う。$F$ は閉じた抽象とし、$F$ に渡る引数がどんな形か示せ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$H_f\mathrel{:=}\lambda x.\,f\,(\lambda v.\,x\,x\,v)$
+
+$Z\mathrel{:=}\lambda f.\,H_f\,H_f$
+
+閉じた抽象は値である。
+
+</aside>
+</div>
+
+<!--
+F に渡る引数の外側が λ になったところで止める。ここで自己適用を進めるか、実際の引数が届くまで待つかを問い、値呼びの定義へ戻る。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>Z が値として渡す引数（1）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$Z\,F$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda f.\,H_f\,H_f)\,F$
+
+<span class="note">内側の二つの抽象を $H_f$ と書く</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$H_F\,H_F$</mark>
+
+<span class="note">二つの $f$ に $F$ を代入</span>
+
+</div>
+</div>
+
+$H_f\mathrel{:=}\lambda x.\,f\,(\lambda v.\,x\,x\,v)$ と略記した。右の $H_F$ は抽象なので、値呼びで適用できる。
+
+---
+
+# <span class="slide-kind answer">解答</span>Z が値として渡す引数（2）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$H_F\,H_F$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda x.\,F\,(\lambda v.\,x\,x\,v))\,H_F$
+
+<span class="note">左側だけを展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$F\,(\lambda v.\,H_F\,H_F\,v)$</mark>
+
+<span class="note">二つの $x$ に $H_F$ を代入</span>
+
+</div>
+</div>
+
+右側の抽象はすでに値である。自己適用は、実際の引数 $v$ が渡されたときに始まる。
+
+---
+
+# <span class="slide-kind">講義</span>値呼びで分岐も遅らせる
+
+第3回の if 式に計算途中の項を直接渡すと、値呼びは両方の候補を値にしようとする。
+
+計算をそれぞれ λ の本体に入れ、選ばれた方にだけダミー引数 $I$ を渡す。
+$$
+\mathrm{IF}\,b\,(\lambda u.\,M)\,(\lambda u.\,N)\,I
+$$
+ここで $u$ は候補に自由に現れない新しい名前とする。
+
+<!--
+if の二つの候補をそのまま渡す場合と、λ で包んで渡す場合を口頭で比べる。最後のダミー引数の役割は、選択済みの候補だけの本体に入ること。
+-->
+
+---
+
+# <span class="slide-kind">講義</span>階乗の一段分
+
+階乗では 0 なら 1 を返す。正の入力なら、一つ前の階乗に現在の数を掛ける。
+$$
+F_{\mathrm{fac}}\mathrel{:=}\lambda r.\lambda n.\,\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{1}\,(\mathrm{MUL}\,n\,(r\,(\mathrm{PRED}\,n)))
+$$
+$\mathrm{FAC} \mathrel{:=} Y\,F_{\mathrm{fac}}$ とする。ここからの再帰演習では正規順序を使う。
+
+---
+
+# <span class="slide-kind exercise">演習</span>階乗　3!
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{FAC}\,\overline{3}$
+
+</div>
+
+0 に届くまで展開し、戻りながら値を求めよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う再帰の式</h2>
+
+$\mathrm{FAC}\,\overline{0}=_{\beta}\overline{1}$
+
+$\begin{aligned}\mathrm{FAC}\,\overline{n}\ =_{\beta}{}&\mathrm{MUL}\,\overline{n}\\ &\qquad(\mathrm{FAC}\,\overline{n-1})\end{aligned}$
+
+2つ目の式は正の $n$ に使う。
+
+</aside>
+</div>
+
+<!--
+まず 3 から 0 へ下るときの入力だけを書かせる。次に、掛け算は戻るときに内側から求めると説明する。0で何を返せば積が壊れないかを解答の前に問いかける。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>階乗　3!（1）　0 で止まる理由
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{FAC}\,\overline{0}$
+
+<span class="note">入力は0</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$=_{\beta}$</span>
+
+$F_{\mathrm{fac}}\,\mathrm{FAC}\,\overline{0}$
+
+<span class="note">不動点の式で本体を一段開く</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$\mathrm{IF}\,(\mathrm{ISZERO}\,\overline{0})\,\overline{1}\,Q_0$
+
+<span class="note">本体に呼び出し先と入力を代入</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="redex">$\mathrm{IF}\,\mathrm{TRUE}\,\overline{1}\,Q_0$</mark>
+
+<span class="note">0 判定で真を得る</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="changed">$\overline{1}$</mark>
+
+<span class="note">真が1を選び、再帰側を捨てる</span>
+
+</div>
+</div>
+
+$Q_n\mathrel{:=}\mathrm{MUL}\,\overline{n}\,(\mathrm{FAC}\,(\mathrm{PRED}\,\overline{n}))$ は再帰する側の候補である。
+
+---
+
+# <span class="slide-kind answer">解答</span>階乗　3!（2）　正の入力で展開する
+
+<div class="steps compact wide">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{FAC}\,\overline{3}$
+
+<span class="note">入力は3</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$=_{\beta}$</span>
+
+$\mathrm{MUL}\,\overline{3}\,(\mathrm{FAC}\,\overline{2})$
+
+<span class="note">0 判定が偽。前者は2</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$=_{\beta}$</span>
+
+$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{FAC}\,\overline{1}))$
+
+<span class="note">内側の入力2を展開。前者は1</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$=_{\beta}$</span>
+
+<mark class="redex">$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overline{1}\,(\mathrm{FAC}\,\overline{0})))$</mark>
+
+<span class="note">さらに入力1を展開。前者は0</span>
+
+</div>
+</div>
+
+正の入力では再帰側が選ばれるので、現在の数と一つ前の階乗を掛ける。
+
+---
+
+# <span class="slide-kind answer">解答</span>階乗　3!（3）　内側から掛ける
+
+<div class="steps compact wide">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overline{1}\,(\mathrm{FAC}\,\overline{0})))$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$=_{\beta}$</span>
+
+$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overline{1}\,(\overline{1})))$
+
+<span class="note">0 の階乗を1にする</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\overline{1}))$
+
+<span class="note">一番内側で1×1</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="redex">$\mathrm{MUL}\,\overline{3}\,(\overline{2})$</mark>
+
+<span class="note">次に2×1</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="changed">$\overline{6}$</mark>
+
+<span class="note">最後に3×2</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind">講義</span>フィボナッチ数の一段分
+
+$\mathrm{FIB} \mathrel{:=} Y\,F_{\mathrm{fib}}$ とする。$F_{\mathrm{fib}}\mathrel{:=}\lambda r.\lambda n.\,B$ の本体 $B$ は二段の if で組み立てる。
+$$
+\begin{aligned} B &\mathrel{:=}\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{0}\,(\mathrm{IF}\,(\mathrm{ISZERO}\,p)\,\overline{1}\,A) \\ A &\mathrel{:=}\mathrm{ADD}\,(r\,p)\,(r\,(\mathrm{PRED}\,p)),\qquad p\mathrel{:=}\mathrm{PRED}\,n \end{aligned}
+$$
+$p$ と $A$ は式の略記である。$n$ が 0、1 の順に判定する。
+
+---
+
+# <span class="slide-kind exercise">演習</span>フィボナッチ数　F₄
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{FIB}\,\overline{4}$
+
+</div>
+
+再帰を展開し、同じ入力で何回呼び出すかにも注目せよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う再帰の式</h2>
+
+$F_0=0,\quad F_1=1$  
+$F_n=F_{n-1}+F_{n-2}\quad(n\ge 2)$
+
+右欄では通常の整数で値を表す。
+
+</aside>
+</div>
+
+<!--
+F₄ の下に F₃ と F₂ を書き、F₃ の下にも F₂ が現れるところまで展開させる。階乗との違いは、呼び出しが二枝になり同じ入力が再登場すること。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>フィボナッチ数（1）　4 からの呼び出し
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{FIB}\,\overline{4}$
+
+<span class="note">入力は4</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$=_{\beta}$</span>
+
+<mark class="redex">$\mathrm{ADD}\,(\mathrm{FIB}\,\overline{3})\,(\mathrm{FIB}\,\overline{2})$</mark>
+
+<span class="note">0 と1の判定はどちらも偽</span>
+
+</div>
+<div class="step long-formula">
+
+<span class="arrow">$=_{\beta}$</span>
+
+$\mathrm{ADD}\,(\mathrm{ADD}\,(\mathrm{FIB}\,\overline{2})\,(\mathrm{FIB}\,\overline{1}))\,(\mathrm{FIB}\,\overline{2})$
+
+<span class="note">左の入力3を展開</span>
+
+</div>
+</div>
+
+$\mathrm{FIB}\,\overline{2}$ が二か所に現れる。同じ値を再利用する仕組みがなければ、二度求める。
+
+---
+
+# <span class="slide-kind answer">解答</span>フィボナッチ数（2）　基底から戻る
+
+
+$$
+\begin{aligned}
+F_2 &= F_1+F_0\\
+    &= 1+0=1\\[0.35em]
+F_3 &= F_2+F_1\\
+    &= 1+1=2\\[0.35em]
+F_4 &= F_3+F_2\\
+    &= 2+1=3
+\end{aligned}
+$$
+$F_0$ と $F_1$ は基底の値である。上から順に、得られた値を次の行の加算に使う。
+
+---
+
+# <span class="slide-kind">講義</span>式の合成として処理を書く
+
+チャーチ数では適用する操作を、リストでは畳み込む操作を、再帰では呼び出し先を関数として渡した。
+
+普段のコードでも、「入力をどう変換し、その結果を次のどの関数に渡すか」を式として組み立てられる。
+
+<!-- 参考: Selinger §§3.3, 7. https://arxiv.org/abs/0804.3434 -->

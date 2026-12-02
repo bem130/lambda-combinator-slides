@@ -1,0 +1,1396 @@
+---
+marp: true
+theme: lecture-dark
+paginate: true
+size: 16:9
+title: 第3回　真偽値・組・リスト
+---
+
+<!-- _class: cover -->
+
+# 関数でデータを表す
+
+第3回　真偽値・組・リスト
+
+データを受け取った側が、どんな操作を渡せるかに注目する。
+
+<!--
+チャーチ数は操作と初期値を受け取っていたと振り返る。今日は、選び方や畳み込み方を渡すと中身が使えるような関数を作る。
+-->
+
+---
+
+# <span class="slide-kind">講義</span>真偽値は二択
+
+真偽値を、二つの候補から一つを選ぶ関数として表す。
+
+$\mathrm{TRUE} \mathrel{:=} \lambda x.\lambda y.\,x$  
+$\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
+
+---
+
+# <span class="slide-kind exercise">演習</span>真と偽の選び方
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{TRUE}\,a\,b$  
+$\mathrm{FALSE}\,a\,b$
+
+</div>
+
+それぞれどちらの候補が残るか、二手の β簡約で確かめよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$\mathrm{TRUE} \mathrel{:=} \lambda x.\lambda y.\,x$  
+$\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
+
+</aside>
+</div>
+
+<!--
+真と偽の定義を並べ、第1引数を代入する前に、本体が x と y のどちらを指すか予想させる。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>真と偽の選び方（1）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{TRUE}\,a\,b$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda x.\lambda y.\,x)\,a\,b$
+
+<span class="note">真の定義を展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$(\lambda y.\,a)\,b$</mark>
+
+<span class="note">第1候補を $x$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$a$</mark>
+
+<span class="note">第2候補を捨てる</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>真と偽の選び方（2）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{FALSE}\,a\,b$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda x.\lambda y.\,y)\,a\,b$
+
+<span class="note">偽の定義を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\lambda y.\,y)\,b$
+
+<span class="note">本体に $x$ がなく、第1候補を捨てる</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$b$</mark>
+
+<span class="note">第2候補を $y$ に代入</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind">講義</span>if 式
+
+条件の真偽値に二つの候補を渡す。
+$$
+\mathrm{IF} \mathrel{:=} \lambda b.\lambda t.\lambda f.\,b\,t\,f
+$$
+$t$ が真の場合の候補、$f$ が偽の場合の候補である。
+
+以後、定義を展開した上で β簡約をまとめるときは $\xrightarrow{\beta *}$ と書く。
+
+---
+
+# <span class="slide-kind exercise">演習</span>偽の場合の if 式
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{IF}\,\mathrm{FALSE}\,u\,v$
+
+</div>
+
+条件が選ぶ候補を確かめよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$\mathrm{IF} \mathrel{:=} \lambda b.\lambda t.\lambda f.\,b\,t\,f$  
+$\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
+
+</aside>
+</div>
+
+<!--
+条件・真の候補・偽の候補の順に、三つの引数へ丸を付けてもらう。解答では前半の if 式への引数の受け渡しと、後半の真偽値による選択を分けて話す。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>偽の場合の if 式（1）　条件を渡す
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{IF}\,\mathrm{FALSE}\,u\,v$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda b.\lambda t.\lambda f.\,b\,t\,f)\,\mathrm{FALSE}\,u\,v$
+
+<span class="note">if 式の定義を展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$(\lambda t.\lambda f.\,\mathrm{FALSE}\,t\,f)\,u\,v$</mark>
+
+<span class="note">条件 $\mathrm{FALSE}$ を $b$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\lambda f.\,\mathrm{FALSE}\,u\,f)\,v$
+
+<span class="note">真の場合の候補を $t$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$\mathrm{FALSE}\,u\,v$</mark>
+
+<span class="note">偽の場合の候補を $f$ に代入</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>偽の場合の if 式（2）　候補を選ぶ
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{FALSE}\,u\,v$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda x.\lambda y.\,y)\,u\,v$
+
+<span class="note">偽の定義を展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$(\lambda y.\,y)\,v$</mark>
+
+<span class="note">第1候補を捨てる</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$v$</mark>
+
+<span class="note">第2候補を返す</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind">講義</span>順序対
+
+二つの値を保持しておき、受け取った取り出し方 $k$ に両方を渡す。
+$$
+\mathrm{PAIR} \mathrel{:=} \lambda a.\lambda b.\lambda k.\,k\,a\,b
+$$
+$\mathrm{TRUE}$ と $\mathrm{FALSE}$ を使えば、それぞれの要素を取り出せる。
+
+$\mathrm{FST} \mathrel{:=} \lambda p.\,p\,\mathrm{TRUE}$  
+$\mathrm{SND} \mathrel{:=} \lambda p.\,p\,\mathrm{FALSE}$
+
+---
+
+# <span class="slide-kind exercise">演習</span>順序対から第2要素を取り出す
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{SND}\,(\mathrm{PAIR}\,a\,b)$
+
+</div>
+
+保持された二つの値のうち、どちらが残るか確かめよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$\mathrm{SND} \mathrel{:=} \lambda p.\,p\,\mathrm{FALSE}$  
+$\mathrm{PAIR} \mathrel{:=} \lambda a.\lambda b.\lambda k.\,k\,a\,b$  
+$\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
+
+</aside>
+</div>
+
+<!--
+ヒントは、組が最後に受け取る k に何を渡すか。選択する関数は組の外から決まり、組の中では選択関数に二つの値を渡す。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>順序対から第2要素を取り出す（1）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{SND}\,(\mathrm{PAIR}\,a\,b)$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda p.\,p\,\mathrm{FALSE})\,(\mathrm{PAIR}\,a\,b)$
+
+<span class="note">第2要素の取り出し方を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\mathrm{PAIR}\,a\,b)\,\mathrm{FALSE}$
+
+<span class="note">順序対を $p$ に代入</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+<mark class="redex">$(\lambda u.\lambda v.\lambda k.\,k\,u\,v)\,a\,b\,\mathrm{FALSE}$</mark>
+
+<span class="note">順序対の定義を展開</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>順序対から第2要素を取り出す（2）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$(\lambda u.\lambda v.\lambda k.\,k\,u\,v)\,a\,b\,\mathrm{FALSE}$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\lambda v.\lambda k.\,k\,a\,v)\,b\,\mathrm{FALSE}$
+
+<span class="note">第1要素を $u$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\lambda k.\,k\,a\,b)\,\mathrm{FALSE}$
+
+<span class="note">第2要素を $v$ に代入</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$\mathrm{FALSE}\,a\,b$</mark>
+
+<span class="note">取り出し方を $k$ に代入</span>
+
+</div>
+</div>
+
+先ほど確かめた偽の選び方によって、$b$ が残る。
+
+---
+
+# <span class="slide-kind">講義</span>一つ前の数を覚える
+
+チャーチ数を使って、順序対の状態を更新する。初期状態は $(0,0)$。各手で現在の値を一つ前の欄に移す。
+$$
+(0,0)\to(0,1)\to(1,2)\to(2,3)\to\cdots
+$$
+通常の整数で状態だけを書いた。$n$ 回更新したときの第1要素が、求めたい値である。
+
+<!--
+表を板書するなら、列名を「一つ前」「現在」とする。各手で右の数をまず左へ写してから、右だけを1増やす。初期状態を (0,0) にした理由は、0で止めるため。
+-->
+
+---
+
+# <span class="slide-kind">講義</span>前者関数の定義
+
+$\mathrm{SUCC}$ は関数 $f$ の適用を1回増やす。
+$$
+\mathrm{SUCC} \mathrel{:=} \lambda n.\lambda f.\lambda x.\,f\,(n\,f\,x)
+$$
+$\mathrm{STEP}$ は順序対を1回更新する。
+$$
+\mathrm{STEP} \mathrel{:=} \lambda p.\,\mathrm{PAIR}\,(\mathrm{SND}\,p)\,(\mathrm{SUCC}\,(\mathrm{SND}\,p))
+$$
+初期状態と、更新後の第1要素を返す関数を定義する。
+$$
+\mathrm{START} \mathrel{:=} \mathrm{PAIR}\,\overline{0}\,\overline{0},\qquad \mathrm{PRED} \mathrel{:=} \lambda n.\,\mathrm{FST}\,(n\,\mathrm{STEP}\,\mathrm{START})
+$$
+
+
+---
+
+# <span class="slide-kind exercise">演習</span>前者関数を3に適用する
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{PRED}\,\overline{3}$
+
+</div>
+
+状態を一手ずつ書き、第1要素を読み取れ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$(a,b)\mapsto(b,b+1)$
+
+初期状態は $(0,0)$。3回更新し、第1要素を選ぶ。
+
+</aside>
+</div>
+
+<!--
+最初は数だけで三つの更新を書く。途中で第2要素を答えにした場合は、求めているのが現在の数か、その一つ前かを聞く。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>前者関数を3に適用する（1）　3回の更新を作る
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{PRED}\,\overline{3}$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda n.\,\mathrm{FST}\,(n\,\mathrm{STEP}\,\mathrm{START}))\,\overline{3}$
+
+<span class="note">前者関数の定義を展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$\mathrm{FST}\,(\overline{3}\,\mathrm{STEP}\,\mathrm{START})$</mark>
+
+<span class="note">チャーチ数3を $n$ に代入</span>
+
+</div>
+</div>
+
+次はチャーチ数3を展開し、更新の入れ子を求める。
+
+---
+
+# <span class="slide-kind answer">解答</span>前者関数を3に適用する（2）　数の展開
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{FST}\,(\overline{3}\,T\,P)$
+
+<span class="note">前ページの式。更新を $T$、初期状態を $P$ と略記</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$\mathrm{FST}\,((\lambda f.\lambda x.\,f\,(f\,(f\,x)))\,T\,P)$
+
+<span class="note">チャーチ数3を展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$\mathrm{FST}\,((\lambda x.\,T\,(T\,(T\,x)))\,P)$</mark>
+
+<span class="note">更新を三つの $f$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$\mathrm{FST}\,(T\,(T\,(T\,P)))$</mark>
+
+<span class="note">初期状態を $x$ に代入</span>
+
+</div>
+</div>
+
+$T\mathrel{:=}\mathrm{STEP},\quad P\mathrel{:=}\mathrm{START}$。次は内側の更新から追う。
+
+---
+
+# <span class="slide-kind answer">解答</span>前者関数を3に適用する（3）　状態を追う
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$(0,0)$
+
+<span class="note">初期状態。左が一つ前、右が現在</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\to$</span>
+
+$(0,1)$
+
+<span class="note">右の0を左へ移し、右を1増やす</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\to$</span>
+
+$(1,2)$
+
+<span class="note">右の1を左へ移し、右を1増やす</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\to$</span>
+
+<mark class="redex">$(2,3)$</mark>
+
+<span class="note">右の2を左へ移し、右を1増やす</span>
+
+</div>
+</div>
+
+$\mathrm{FST}\,(\mathrm{PAIR}\,\overline{2}\,\overline{3})$ は第1要素の $\overline{2}$ を返す。0回なら初期状態の第1要素 $\overline{0}$ が残る。
+
+---
+
+# <span class="slide-kind">講義</span>自然数の減算
+
+引く数を、前者関数の適用回数として使う。
+$$
+\mathrm{SUB} \mathrel{:=} \lambda m.\lambda n.\,n\,\mathrm{PRED}\,m
+$$
+0 で下げ止まるので、この定義は $\max(m-n,0)$ を返す。
+
+---
+
+# <span class="slide-kind exercise">演習</span>0 まで引く
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{SUB}\,\overline{2}\,\overline{3}$
+
+</div>
+
+前者関数の適用を一手ずつ追え。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$\mathrm{SUB} \mathrel{:=} \lambda m.\lambda n.\,n\,\mathrm{PRED}\,m$
+
+$\mathrm{PRED}\,\overline{0}\xrightarrow{\beta *}\overline{0}$
+
+正のチャーチ数に前者を適用すると1減る。
+
+</aside>
+</div>
+
+<!--
+最初の説明では通常の整数として 2、1、0、0 を並べてもよい。その後、右欄の前者関数の規則と対応させて、三度目も0にとどまる理由を聞く。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>0 まで引く（1）　引く数を渡す
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{SUB}\,\overline{2}\,\overline{3}$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda m.\lambda n.\,n\,\mathrm{PRED}\,m)\,\overline{2}\,\overline{3}$
+
+<span class="note">減算の定義を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\lambda n.\,n\,\mathrm{PRED}\,\overline{2})\,\overline{3}$
+
+<span class="note">引かれる数を $m$ に代入</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$\overline{3}\,\mathrm{PRED}\,\overline{2}$</mark>
+
+<span class="note">引く数を $n$ に代入</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>0 まで引く（2）　チャーチ数3を展開する
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\overline{3}\,P\,\overline{2}$
+
+<span class="note">前ページの式。前者関数を $P$ と略記</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda f.\lambda x.\,f\,(f\,(f\,x)))\,P\,\overline{2}$
+
+<span class="note">チャーチ数3を展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$(\lambda x.\,P\,(P\,(P\,x)))\,\overline{2}$</mark>
+
+<span class="note">前者関数を三つの $f$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$P\,(P\,(P\,\overline{2}))$</mark>
+
+<span class="note">チャーチ数2を $x$ に代入</span>
+
+</div>
+</div>
+
+$P\mathrel{:=}\mathrm{PRED}$。続いて前者関数を内側から適用する。
+
+---
+
+# <span class="slide-kind answer">解答</span>0 まで引く（3）　前者を内側から適用する
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{PRED}\,(\mathrm{PRED}\,(\mathrm{PRED}\,\overline{2}))$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$\mathrm{PRED}\,(\mathrm{PRED}\,\overline{1})$
+
+<span class="note">一番内側で2から1へ</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="redex">$\mathrm{PRED}\,\overline{0}$</mark>
+
+<span class="note">残った内側で1から0へ</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="changed">$\overline{0}$</mark>
+
+<span class="note">外側では0のまま</span>
+
+</div>
+</div>
+
+各行で、いま求められる一つの前者関数の結果を内側から使った。
+
+---
+
+# <span class="slide-kind">講義</span>チャーチ数の 0 判定
+
+
+$$
+\mathrm{ISZERO} \mathrel{:=} \lambda n.\,n\,(\lambda u.\,\mathrm{FALSE})\,\mathrm{TRUE}
+$$
+繰り返す操作は、引数を捨てて偽を返す。$\overline{0}$ はこの操作を一度も使わず、初期値の真を返す。
+
+---
+
+# <span class="slide-kind exercise">演習</span>0 判定で残る値
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{ISZERO}\,\overline{0}$  
+$\mathrm{ISZERO}\,\overline{2}$
+
+</div>
+
+それぞれの結果を求めよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$\begin{aligned}\mathrm{ISZERO}&\mathrel{:=}\lambda n.\,n\,g\,\mathrm{TRUE}\\ g&\mathrel{:=}\lambda u.\,\mathrm{FALSE}\end{aligned}$
+
+チャーチ数は操作を指定回数だけ適用する。
+
+</aside>
+</div>
+
+<!--
+最初に「操作を一度も使わなければ、何が残るか」と問う。正の数では、最後に適用された関数が入力を捨てて偽を返すことを対比する。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>0 判定で残る値（1）　0回の場合
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{ISZERO}\,\overline{0}$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda n.\,n\,g\,\mathrm{TRUE})\,\overline{0}$
+
+<span class="note">0 判定の定義を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$\overline{0}\,g\,\mathrm{TRUE}$
+
+<span class="note">対象の数を $n$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda f.\lambda x.\,x)\,g\,\mathrm{TRUE}$
+
+<span class="note">チャーチ数0を展開</span>
+
+</div>
+</div>
+
+$g\mathrel{:=}\lambda u.\,\mathrm{FALSE}$ と略記した。次にこの操作が使われるかを見る。
+
+---
+
+# <span class="slide-kind answer">解答</span>0 判定で残る値（2）　初期値が残る
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$(\lambda f.\lambda x.\,x)\,g\,\mathrm{TRUE}$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$(\lambda x.\,x)\,\mathrm{TRUE}$</mark>
+
+<span class="note">操作 $g$ を捨てる</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$\mathrm{TRUE}$</mark>
+
+<span class="note">初期値を $x$ に代入</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>0 判定で残る値（3）　2回の場合
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{ISZERO}\,\overline{2}$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda n.\,n\,g\,\mathrm{TRUE})\,\overline{2}$
+
+<span class="note">0 判定の定義を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$\overline{2}\,g\,\mathrm{TRUE}$
+
+<span class="note">対象の数を $n$ に代入</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+<mark class="redex">$(\lambda f.\lambda x.\,f\,(f\,x))\,g\,\mathrm{TRUE}$</mark>
+
+<span class="note">チャーチ数2を展開</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>0 判定で残る値（4）　偽が残る
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$(\lambda f.\lambda x.\,f\,(f\,x))\,g\,\mathrm{TRUE}$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\lambda x.\,g\,(g\,x))\,\mathrm{TRUE}$
+
+<span class="note">操作 $g$ を $f$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$g\,(g\,\mathrm{TRUE})$
+
+<span class="note">初期値を $x$ に代入</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+<mark class="redex">$(\lambda u.\,\mathrm{FALSE})\,(g\,\mathrm{TRUE})$</mark>
+
+<span class="note">外側の $g$ だけを展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="changed">$\mathrm{FALSE}$</mark>
+
+<span class="note">外側の抽象が引数を捨てる</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind">講義</span>チャーチリスト
+
+空リストの結果 $z$ と、先頭と残りの結果を合成する操作 $c$ を渡す。
+$$
+\mathrm{NIL} \mathrel{:=} \lambda c.\lambda z.\,z
+$$
+
+$$
+\mathrm{CONS} \mathrel{:=} \lambda h.\lambda t.\lambda c.\lambda z.\,c\,h\,(t\,c\,z)
+$$
+$h$ は先頭、$t$ は残りのリスト。$t\,c\,z$ が残りを処理した結果である。
+
+---
+
+# <span class="slide-kind">講義</span>空リストを畳み込む
+
+
+$
+\begin{aligned}
+\mathrm{NIL}\,c\,z
+&\equiv_{\mathrm{def}}(\lambda d.\lambda e.\,e)\,c\,z\\
+&\xrightarrow{\beta}(\lambda e.\,e)\,z\\
+&\xrightarrow{\beta}z
+\end{aligned}
+$
+空リストでは操作 $c$ が捨てられ、初期値 $z$ が残る。
+
+---
+
+# <span class="slide-kind">講義</span>先頭のあるリストを畳み込む
+
+
+$
+\begin{aligned}
+(\mathrm{CONS}\,h\,t)\,c\,z
+&\equiv_{\mathrm{def}}(\lambda a.\lambda b.\lambda d.\lambda e.\,d\,a\,(b\,d\,e))\,h\,t\,c\,z\\
+&\xrightarrow{\beta}(\lambda b.\lambda d.\lambda e.\,d\,h\,(b\,d\,e))\,t\,c\,z\\
+&\xrightarrow{\beta}(\lambda d.\lambda e.\,d\,h\,(t\,d\,e))\,c\,z\\
+&\xrightarrow{\beta}(\lambda e.\,c\,h\,(t\,c\,e))\,z\\
+&\xrightarrow{\beta}c\,h\,(t\,c\,z)
+\end{aligned}
+$
+上から順に、先頭 $h$、残り $t$、操作 $c$、初期値 $z$ を渡した。
+
+---
+
+# <span class="slide-kind exercise">演習</span>二要素のリストを畳み込む
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$[a,b]\,c\,z$
+
+</div>
+
+定義から、$c$ の適用の入れ子を求めよ。$[a,b]$ は $\mathrm{CONS}\,a\,(\mathrm{CONS}\,b\,\mathrm{NIL})$ の略記である。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う性質</h2>
+
+$\mathrm{NIL}\,c\,z\xrightarrow{\beta *}z$  
+$(\mathrm{CONS}\,h\,t)\,c\,z\xrightarrow{\beta *}c\,h\,(t\,c\,z)$
+
+</aside>
+</div>
+
+<!--
+まず一番外側の先頭と残りを丸で囲ませる。入れ子ができたところで、内側の空リストに何を渡したかを確認する。ここでの入れ子は第4回の評価戦略をまだ固定しない。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>二要素のリストを畳み込む
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$(\mathrm{CONS}\,a\,(\mathrm{CONS}\,b\,\mathrm{NIL}))\,c\,z$
+
+<span class="note">二要素のリスト</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$c\,a\,((\mathrm{CONS}\,b\,\mathrm{NIL})\,c\,z)$
+
+<span class="note">先頭と、残りを処理した結果</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="redex">$c\,a\,(c\,b\,(\mathrm{NIL}\,c\,z))$</mark>
+
+<span class="note">残りにも同じ操作</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="changed">$c\,a\,(c\,b\,z)$</mark>
+
+<span class="note">空リストで初期値</span>
+
+</div>
+</div>
+
+リストの構造に沿って、空リストと先頭の追加の二つの場合を処理する。
+
+---
+
+# <span class="slide-kind">講義</span>構造に沿った処理　sum と map
+
+リストの中身を右から畳み込む。空リストで何を返し、要素を一つ見たとき何をするかを指定する。
+$$
+\mathrm{SUM} \mathrel{:=} \lambda \ell.\,\ell\,\mathrm{ADD}\,\overline{0}
+$$
+sum は 0 から始め、先頭を足す。
+$$
+\mathrm{MAP} \mathrel{:=} \lambda g.\lambda \ell.\,\ell\,(\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r)\,\mathrm{NIL}
+$$
+map は空リストから始め、変換した先頭を追加する。
+
+---
+
+# <span class="slide-kind exercise">演習</span>同じリストに sum と map を使う
+
+<div class="split">
+<div>
+<div class="target-expr">
+
+$\mathrm{SUM}\,[\overline{1},\overline{2}]$  
+$\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$
+
+</div>
+
+それぞれ右から畳み込め。角括弧は $\mathrm{CONS}$ と $\mathrm{NIL}$ で作ったリストの略記。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$\mathrm{SUM} \mathrel{:=} \lambda \ell.\,\ell\,\mathrm{ADD}\,\overline{0}$
+
+$z\mathrel{:=}\mathrm{NIL}$  
+$c\mathrel{:=}\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r$
+
+map では $g$ に $\mathrm{SUCC}$ を入れ、この $c$ と $z$ を渡す。
+
+</aside>
+</div>
+
+<!--
+先に sum を解かせ、次に初期値を0から空リストへ変えると何が違うかを尋ねる。map では後ろの要素から結果を作っても、先頭へ追加するので元の順序が保たれる。
+-->
+
+---
+
+# <span class="slide-kind answer">解答</span>sum（1）　リストに加算を渡す
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{SUM}\,[\overline{1},\overline{2}]$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda \ell.\,\ell\,\mathrm{ADD}\,\overline{0})\,[\overline{1},\overline{2}]$
+
+<span class="note">sum の定義を展開</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$[\overline{1},\overline{2}]\,\mathrm{ADD}\,\overline{0}$</mark>
+
+<span class="note">リストを $\ell$ に代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$\mathrm{ADD}\,\overline{1}\,([\overline{2}]\,\mathrm{ADD}\,\overline{0})$
+
+<span class="note">先頭の1と残りに分ける</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$\mathrm{ADD}\,\overline{1}\,(\mathrm{ADD}\,\overline{2}\,([]\,\mathrm{ADD}\,\overline{0}))$
+
+<span class="note">残りから2を取り出す</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>sum（2）　内側から足す
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{ADD}\,\overline{1}\,(\mathrm{ADD}\,\overline{2}\,([]\,\mathrm{ADD}\,\overline{0}))$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$\mathrm{ADD}\,\overline{1}\,(\mathrm{ADD}\,\overline{2}\,\overline{0})$
+
+<span class="note">空リストで初期値の0</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="redex">$\mathrm{ADD}\,\overline{1}\,\overline{2}$</mark>
+
+<span class="note">内側の加算で2を得る</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="changed">$\overline{3}$</mark>
+
+<span class="note">外側の加算で3を得る</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答</span>map（1）　リストに変換を渡す
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$
+
+<span class="note">元の式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda g.\lambda \ell.\,\ell\,C_g\,\mathrm{NIL})\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$
+
+<span class="note">map の定義を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\lambda \ell.\,\ell\,C_{\mathrm{SUCC}}\,\mathrm{NIL})\,[\overline{1},\overline{2}]$
+
+<span class="note">変換を $g$ に代入</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+<mark class="redex">$[\overline{1},\overline{2}]\,C_{\mathrm{SUCC}}\,\mathrm{NIL}$</mark>
+
+<span class="note">リストを $\ell$ に代入</span>
+
+</div>
+</div>
+
+$C_g\mathrel{:=}\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r$ は、変換した先頭を処理済みの残りに追加する操作である。
+
+---
+
+# <span class="slide-kind answer">解答</span>map（2）　空リストから積み直す
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$[\overline{1},\overline{2}]\,C\,\mathrm{NIL}$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$C\,\overline{1}\,([\overline{2}]\,C\,\mathrm{NIL})$
+
+<span class="note">先頭の1を取り出す</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$C\,\overline{1}\,(C\,\overline{2}\,([]\,C\,\mathrm{NIL}))$
+
+<span class="note">残りの先頭から2を取り出す</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="redex">$C\,\overline{1}\,(C\,\overline{2}\,\mathrm{NIL})$</mark>
+
+<span class="note">空リストで初期値を得る</span>
+
+</div>
+</div>
+
+$C\mathrel{:=}C_{\mathrm{SUCC}}$ と略記した。次に内側の $C$ から適用する。
+
+---
+
+# <span class="slide-kind answer">解答</span>map（3）　変換した要素を追加する
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$C\,\overline{1}\,(C\,\overline{2}\,\mathrm{NIL})$
+
+<span class="note">前ページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$C\,\overline{1}\,[\mathrm{SUCC}\,\overline{2}]$
+
+<span class="note">内側の $C$ が2を変換して追加</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+$C\,\overline{1}\,[\overline{3}]$
+
+<span class="note">内側の後者関数で3を得る</span>
+
+</div>
+<div class="step key">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="redex">$[\mathrm{SUCC}\,\overline{1},\overline{3}]$</mark>
+
+<span class="note">外側の $C$ が1を変換して追加</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta *}$</span>
+
+<mark class="changed">$[\overline{2},\overline{3}]$</mark>
+
+<span class="note">外側の後者関数で2を得る</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind">講義</span>第3回のまとめ
+
+真偽値は候補を選び、順序対は取り出し方を受け取り、リストは畳み込み方を受け取る。
+
+次回は、リストの構造で決まる処理から、関数自身を呼び出す再帰へ進む。
+
+<!-- 参考: Peter Selinger, Lecture Notes on the Lambda Calculus, §§3.1–3.4. https://arxiv.org/abs/0804.3434 -->
