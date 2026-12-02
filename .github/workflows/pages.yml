@@ -1,0 +1,54 @@
+name: Deploy lecture slides to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/configure-pages@v6.0.0
+      - name: Convert Marp sources to HTML
+        run: |
+          pages_dir="$RUNNER_TEMP/lecture-pages"
+          mkdir -p "$pages_dir"
+          cp index.html "$pages_dir/"
+          for lecture in lecture-01 lecture-02 lecture-03 lecture-04; do
+            npx --yes @marp-team/marp-cli@4.5.1 \
+              --theme-set lecture-dark.css \
+              --output "$pages_dir/$lecture.html" -- "$lecture.md"
+          done
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: ${{ runner.temp }}/lecture-pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5.0.1
+        id: deployment
