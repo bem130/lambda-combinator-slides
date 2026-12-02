@@ -1,9 +1,22 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>計算とは何か | 講義スライド</title>
+  <meta name="description" content="λ計算とコンビネータを演習で学ぶ全4回の講義スライド。HTML と PDF で閲覧できます。">
+  <link rel="canonical" href="https://bem130.github.io/lambda-combinator-slides/">
+  <meta property="og:title" content="計算とは何か | 講義スライド">
+  <meta property="og:description" content="λ計算とコンビネータを演習で学ぶ全4回の講義スライド。HTML と PDF で閲覧できます。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://bem130.github.io/lambda-combinator-slides/">
+  <meta property="og:image" content="https://bem130.github.io/lambda-combinator-slides/ogp.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="計算とは何か　λ計算とコンビネータ　講義スライド全4回">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
       color-scheme: dark;
@@ -50,6 +63,13 @@
       font-size: 1.125rem;
     }
 
+    .lecture-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+    }
+
     footer {
       margin-top: 2rem;
     }
@@ -66,10 +86,10 @@
     <p>λ計算とコンビネータの講義スライド</p>
     <nav aria-label="各回のスライド">
       <ol>
-        <li><a href="lecture-01.html">λ計算と自然数</a></li>
-        <li><a href="lecture-02.html">SKI とイオタ</a></li>
-        <li><a href="lecture-03.html">真偽値・組・リスト</a></li>
-        <li><a href="lecture-04.html">評価戦略と再帰</a></li>
+        <li><div class="lecture-links"><a href="lecture-01.html">λ計算と自然数</a><a href="lecture-01.pdf" download aria-label="第1回の PDF をダウンロード">PDF</a></div></li>
+        <li><div class="lecture-links"><a href="lecture-02.html">SKI とイオタ</a><a href="lecture-02.pdf" download aria-label="第2回の PDF をダウンロード">PDF</a></div></li>
+        <li><div class="lecture-links"><a href="lecture-03.html">真偽値・組・リスト</a><a href="lecture-03.pdf" download aria-label="第3回の PDF をダウンロード">PDF</a></div></li>
+        <li><div class="lecture-links"><a href="lecture-04.html">評価戦略と再帰</a><a href="lecture-04.pdf" download aria-label="第4回の PDF をダウンロード">PDF</a></div></li>
       </ol>
     </nav>
     <footer><a href="https://github.com/bem130/lambda-combinator-slides">Source on GitHub</a></footer>

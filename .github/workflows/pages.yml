@@ -26,16 +26,23 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - uses: actions/configure-pages@v6.0.0
-      - name: Convert Marp sources to HTML
+      - name: Install Japanese fonts for browser rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
+      - name: Convert Marp sources to HTML and PDF
         run: |
           pages_dir="$RUNNER_TEMP/lecture-pages"
           mkdir -p "$pages_dir"
           cp index.html "$pages_dir/"
+          marp() {
+            npx --yes @marp-team/marp-cli@4.5.1 --theme-set lecture-dark.css "$@"
+          }
           for lecture in lecture-01 lecture-02 lecture-03 lecture-04; do
-            npx --yes @marp-team/marp-cli@4.5.1 \
-              --theme-set lecture-dark.css \
-              --output "$pages_dir/$lecture.html" -- "$lecture.md"
+            marp --output "$pages_dir/$lecture.html" -- "$lecture.md"
+            marp --pdf --pdf-outlines --output "$pages_dir/$lecture.pdf" -- "$lecture.md"
           done
+          marp --image png --output "$pages_dir/ogp.png" -- ogp.md
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: ${{ runner.temp }}/lecture-pages
