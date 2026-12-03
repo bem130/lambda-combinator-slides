@@ -890,6 +890,70 @@ $C\,S\,K$
 
 次回は、この書き換えで真偽値やリストを組み立てる。
 
+---
+
+# <span class="slide-kind">講義</span>LeanでSKIの項を簡約する
+
+[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-02-combinators.lean)。
+
+```lean
+#eval oneStep ski[I a]
+```
+
+`ski[...]` の中では、講義と同じく空白で適用を表す。適用は左結合である。
+
+`oneStep` は一手で進める候補をすべて表示する。上の行にカーソルを置くと、結果欄に `["a"]` が出る。
+
+---
+
+# <span class="slide-kind exercise">Lean 演習</span>手計算した簡約を確かめる
+
+一手で進める候補を予想し、各行を `end Lecture02` の直前に入力せよ。
+
+```lean
+#eval oneStep ski[K (I a) b]
+#eval oneStep ski[S I I a]
+```
+
+1問目の二つの候補を `ski[...]` に入れ、それぞれもう一手進めよ。2問目では、`a` が現れる場所を確かめよ。
+
+---
+
+# <span class="slide-kind answer">Lean 解答</span>簡約する場所を照合する
+
+$K\,(I\,a)\,b$ の候補は `["I a", "K a b"]` である。
+
+- 外側の $K$ を簡約すると $I\,a$ になり、次の一手で $a$ になる。
+- 内側の $I$ を簡約すると $K\,a\,b$ になり、次の一手で $a$ になる。
+
+$S\,I\,I\,a$ の候補は `["I a (I a)"]` である。$S$ の規則によって、第3引数の $a$ が二か所に現れる。
+
+---
+
+# <span class="slide-kind exercise">Lean 演習</span>イオタだけで恒等関数を組み立てる
+
+講義で作った $C$ と $D$ を使い、$D\,C\,C\,a$ の結果を予想せよ。
+
+```lean
+#eval IO.println (reductionTrace 80 ski[{D} {C} {C} a])
+```
+
+`{D}` と `{C}` には、イオタで定義した項が入る。`reductionTrace` は各手で最初の候補を選び、最大80手を表示する。
+
+簡約列を見て、$S$ の規則で $a$ が二か所に現れる行と、$K$ の規則で片方が捨てられる行を探せ。
+
+---
+
+# <span class="slide-kind answer">Lean 解答</span>引数が二か所に現れ、最後に一つ残る
+
+$D$ は $S$ に、$C$ は $K$ に簡約できる。手計算で確かめた $S\,K\,K\,a$ と同じく、結果は $a$ になる。
+
+$$
+S\,C\,C\,a \to C\,a\,(C\,a)
+$$
+
+Leanの表示では $C$ がイオタの式に展開されている。この一手で $a$ が二か所に現れ、最後の $K\,a\,(C\,a)\to a$ で右側が捨てられる。
+
 <!-- 実演: node lecture-demo.mjs でイオタ演習の簡約列を一手ずつ確認できる。 -->
 
 <!-- 参考: Selinger §5.2, https://arxiv.org/abs/0804.3434 / Ben Lynn, Crazy L, https://theory.stanford.edu/~blynn/lambda/crazyl.html -->
