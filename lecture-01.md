@@ -151,7 +151,7 @@ $$
 
 # <span class="slide-kind">講義</span>変数の束縛と代入
 
-変数の各出現を、その名前を導入する λ の本体内にあるかで見る。
+変数の出現は、それを囲む同じ名前の λ のうち、最も内側のものに束縛される。該当する λ がなければ、その出現は自由である。
 $$
 \lambda x.\,x\,y
 $$
@@ -161,11 +161,11 @@ $$
 
 # <span class="slide-kind">講義</span>β簡約の規則
 
-左側が抽象の適用なら、その本体に引数を代入して一手進める。
+適用 $(\lambda x.\,M)\,N$ では、抽象の本体 $M$ に引数 $N$ を代入する。
 $$
 (\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]
 $$
-置き換えで引数中の自由変数が捕まる場合は、先に束縛名を変える。具体例は後の演習で扱う。
+代入によって $N$ の自由変数が束縛される場合は、先に $M$ 内の束縛名を変える。具体例は後の演習で扱う。
 
 ---
 
@@ -997,7 +997,7 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 
 # <span class="slide-kind">講義</span>Leanの入力方法
 
-[Lean Web Editor で演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-01-church-nat.lean)。
+[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-01-church-nat.lean)。
 左の編集欄で `#eval toNat two` の行にカーソルを置く。右の結果欄（Lean Infoview）に `2` が表示される。
 
 半角で `\lam` と入力してスペースキーを押すと `λ` になる。型の記号も同じ方法で入力できる。

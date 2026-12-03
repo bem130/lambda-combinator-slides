@@ -40,9 +40,9 @@ $$
 
 # <span class="slide-kind">講義</span>簡約箇所の選び方
 
-**正規順序**は、左端で最も外側の β簡約箇所を選ぶ。必要なら λ の本体にも入る。
+**正規順序**は、外側を先に調べ、左右の部分項では左から調べて、最初に見つかった β簡約箇所を選ぶ。必要なら λ の本体にも入る。
 
-**値呼び**は、引数を値にしてから関数を適用する。この回の値呼びでは、閉じた抽象を値とし、その本体の中には入らない。
+**値呼び**は、関数側、引数側の順に値にしてから適用する。この回では、閉じた抽象を値とし、その本体は簡約しない。
 
 ---
 
@@ -458,7 +458,7 @@ $\mathrm{IF}\,(\mathrm{ISZERO}\,\overline{0})\,\overline{1}\,Q_0$
 
 <mark class="redex">$\mathrm{IF}\,\mathrm{TRUE}\,\overline{1}\,Q_0$</mark>
 
-<span class="note">0 判定で真を得る</span>
+<span class="note">0判定で真を得る</span>
 
 </div>
 <div class="step">
@@ -494,7 +494,7 @@ $\mathrm{FAC}\,\overline{3}$
 
 $\mathrm{MUL}\,\overline{3}\,(\mathrm{FAC}\,\overline{2})$
 
-<span class="note">0 判定が偽。前者は2</span>
+<span class="note">0判定が偽。前者は2</span>
 
 </div>
 <div class="step">
@@ -579,7 +579,7 @@ $\mathrm{FIB} \mathrel{:=} Y\,F_{\mathrm{fib}}$ とする。$F_{\mathrm{fib}}\ma
 $$
 \begin{aligned} B &\mathrel{:=}\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{0}\,(\mathrm{IF}\,(\mathrm{ISZERO}\,p)\,\overline{1}\,A) \\ A &\mathrel{:=}\mathrm{ADD}\,(r\,p)\,(r\,(\mathrm{PRED}\,p)),\qquad p\mathrel{:=}\mathrm{PRED}\,n \end{aligned}
 $$
-$p$ と $A$ は式の略記である。$n$ が 0、1 の順に判定する。
+$p$ と $A$ は式の略記である。最初の if で $n$ が0かを調べる。偽なら次の if で $p$ が0かを調べる。
 
 ---
 
@@ -593,7 +593,7 @@ $\mathrm{FIB}\,\overline{4}$
 
 </div>
 
-再帰を展開し、同じ入力で何回呼び出すかにも注目せよ。
+再帰を展開して $F_4$ を求めよ。呼び出しを木にして、同じ入力が何回現れるかも数えよ。
 
 </div>
 <aside class="ref-box">
@@ -662,7 +662,7 @@ F_4 &= F_3+F_2\\
     &= 2+1=3
 \end{aligned}
 $$
-$F_0$ と $F_1$ は基底の値である。上から順に、得られた値を次の行の加算に使う。
+答えは $F_4=3$。呼び出し木では $F_2$ が2回、$F_1$ が3回、$F_0$ が2回現れる。ここでは各入力での値を上から順に求めた。
 
 ---
 
@@ -671,5 +671,65 @@ $F_0$ と $F_1$ は基底の値である。上から順に、得られた値を�
 チャーチ数では適用する操作を、リストでは畳み込む操作を、再帰では呼び出し先を関数として渡した。
 
 普段のコードでも、「入力をどう変換し、その結果を次のどの関数に渡すか」を式として組み立てられる。
+
+---
+
+# <span class="slide-kind">講義</span>Leanで簡約順序を確かめる
+
+[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-04-evaluation.lean)。
+
+例題に使った項は `lc[(λ x. x) (λ u. u)]` である。`lc[...]` の中では、講義と同じように λ とピリオドで抽象を書き、空白で適用を表す。
+
+`reductionTrace` は一手ごとの項を表示する。`normalStep` は正規順序、`valueStep` は値呼びで一手進める。
+
+---
+
+# <span class="slide-kind exercise">Lean 演習</span>捨てる引数の簡約を確かめる
+
+`discard` は講義で手計算した $(\lambda x.\lambda u.\,u)\,\Omega$ である。一手目の結果を予想してから、各行を `end Lecture04` の直前に入力せよ。
+
+```lean
+#eval IO.println (reductionTrace normalStep 3 discard)
+#eval IO.println (reductionTrace valueStep 3 discard)
+```
+
+それぞれの出力で、一手目に簡約した場所を確かめよ。
+
+---
+
+# <span class="slide-kind answer">Lean 解答</span>引数を捨てる場合と先に簡約する場合
+
+- 正規順序は式全体を一手で簡約し、`λ u. u` に到達する。
+- 値呼びは引数の $\Omega$ を先に簡約する。毎回同じ項に戻り、3手で演習用コードの上限に達する。
+
+値呼びが停止しない理由は、一手進めるたびに同じ項に戻り、同じ箇所がまた選ばれるためである。
+
+---
+
+# <span class="slide-kind exercise">Lean 演習</span>階乗とフィボナッチ数を計算する
+
+手計算した $3!$ と $F_4$ を確かめる。`evalNat` は正規順序で簡約し、結果のチャーチ数を自然数として表示する。
+
+```lean
+#eval evalNat 50000 lc[{FAC} {THREE}]
+#eval evalNat 50000 lc[{FIB} {FOUR}]
+```
+
+次に、式の引数を変更して $4!$ と $F_5$ を求めよ。`FOUR` と `FIVE` は演習用コードで定義してある。
+
+---
+
+# <span class="slide-kind answer">Lean 解答</span>計算結果を再帰式と照合する
+
+手計算と同じく、$3!=6$、$F_4=3$ になる。
+
+```lean
+#eval evalNat 50000 lc[{FAC} {FOUR}]
+#eval evalNat 50000 lc[{FIB} {FIVE}]
+```
+
+結果は $4!=4\times 6=24$、$F_5=F_4+F_3=3+2=5$ である。
+
+`50000` は簡約の上限である。上限に達した場合、演習用コードはその時点で計算を打ち切る。
 
 <!-- 参考: Selinger §§3.3, 7. https://arxiv.org/abs/0804.3434 -->

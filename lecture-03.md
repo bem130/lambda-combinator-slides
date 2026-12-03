@@ -39,7 +39,7 @@ $K$ は二つの候補から第1引数を選ぶ。第2引数を選ぶ関数も�
 
 # <span class="slide-kind">講義</span>真偽値は二択
 
-真偽値を、二つの候補から一つを選ぶ関数として表す。
+真偽値を、二つの候補から一つを選ぶ関数として表す。この表現を**チャーチブール**と呼ぶ。
 
 $\mathrm{TRUE} \mathrel{:=} \lambda x.\lambda y.\,x$  
 $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
@@ -787,7 +787,7 @@ $\mathrm{PRED}\,(\mathrm{PRED}\,\overline{1})$
 
 ---
 
-# <span class="slide-kind">講義</span>チャーチ数の 0 判定
+# <span class="slide-kind">講義</span>チャーチ数の0判定
 
 
 $$
@@ -797,7 +797,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>0 判定で残る値
+# <span class="slide-kind exercise">演習</span>0判定で残る値
 
 <div class="split">
 <div>
@@ -827,7 +827,7 @@ $\begin{aligned}\mathrm{ISZERO}&\mathrel{:=}\lambda n.\,n\,g\,\mathrm{TRUE}\\ g&
 
 ---
 
-# <span class="slide-kind answer">解答</span>0 判定で残る値（1）　0回の場合
+# <span class="slide-kind answer">解答</span>0判定で残る値（1）　0回の場合
 
 <div class="steps compact">
 <div class="step">
@@ -845,7 +845,7 @@ $\mathrm{ISZERO}\,\overline{0}$
 
 $(\lambda n.\,n\,g\,\mathrm{TRUE})\,\overline{0}$
 
-<span class="note">0 判定の定義を展開</span>
+<span class="note">0判定の定義を展開</span>
 
 </div>
 <div class="step">
@@ -872,7 +872,7 @@ $g\mathrel{:=}\lambda u.\,\mathrm{FALSE}$ と略記した。次にこの操作�
 
 ---
 
-# <span class="slide-kind answer">解答</span>0 判定で残る値（2）　初期値が残る
+# <span class="slide-kind answer">解答</span>0判定で残る値（2）　初期値が残る
 
 <div class="steps compact">
 <div class="step">
@@ -906,7 +906,7 @@ $(\lambda f.\lambda x.\,x)\,g\,\mathrm{TRUE}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0 判定で残る値（3）　2回の場合
+# <span class="slide-kind answer">解答</span>0判定で残る値（3）　2回の場合
 
 <div class="steps compact">
 <div class="step">
@@ -924,7 +924,7 @@ $\mathrm{ISZERO}\,\overline{2}$
 
 $(\lambda n.\,n\,g\,\mathrm{TRUE})\,\overline{2}$
 
-<span class="note">0 判定の定義を展開</span>
+<span class="note">0判定の定義を展開</span>
 
 </div>
 <div class="step">
@@ -949,7 +949,7 @@ $\overline{2}\,g\,\mathrm{TRUE}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0 判定で残る値（4）　偽が残る
+# <span class="slide-kind answer">解答</span>0判定で残る値（4）　偽が残る
 
 <div class="steps compact">
 <div class="step">
@@ -1136,7 +1136,7 @@ $c\,a\,((\mathrm{CONS}\,b\,\mathrm{NIL})\,c\,z)$
 
 # <span class="slide-kind">講義</span>構造に沿った処理　sum と map
 
-リストの中身を右から畳み込む。空リストで何を返し、要素を一つ見たとき何をするかを指定する。
+空リストで返す値と、先頭の要素と残りの畳み込み結果を組み合わせる関数を渡す。これを**右畳み込み**と呼ぶ。
 $$
 \mathrm{SUM} \mathrel{:=} \lambda \ell.\,\ell\,\mathrm{ADD}\,\overline{0}
 $$
@@ -1457,5 +1457,70 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 真偽値は候補を選び、順序対は取り出し方を受け取り、リストは畳み込み方を受け取る。
 
 次回は、リストの構造で決まる処理から、関数自身を呼び出す再帰へ進む。
+
+---
+
+# <span class="slide-kind">講義</span>Leanでチャーチリストを使う
+
+[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-03-church-list.lean)。
+
+`nil` は空リスト、`cons` は先頭に要素を加える関数である。演習用コードでは `cons one (cons two nil)` を `xs` と定義した。
+
+```lean
+#eval toNatList xs
+```
+
+この行にカーソルを置くと、結果欄に `[1, 2]` が出る。`toNatList` は各チャーチ数をLeanの自然数に変換して表示するために使う。
+
+---
+
+# <span class="slide-kind exercise">Lean 演習</span>手計算した sum と map を確かめる
+
+第3回で求めた $\mathrm{SUM}\,[\overline{1},\overline{2}]$ と $\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$ の結果を思い出し、次の行を `end Lecture03` の直前に入力せよ。
+
+```lean
+#eval toNat (sum xs)
+#eval toNatList (map succ xs)
+```
+
+各結果を手計算と照合せよ。要素の順序はどうなるか。
+
+---
+
+# <span class="slide-kind answer">Lean 解答</span>足す場合と要素を変換する場合
+
+- `sum xs` は $1+(2+0)=3$ になる。
+- `map succ xs` は、各要素に1を足した `[2, 3]` になる。要素の順序は保たれる。
+
+講義では変換した要素を `cons` でつないだ。Leanの `map` はその結果を畳み込む操作 `c` と初期値 `z` も受け取り、変換した要素 `g h` を `c` に直接渡す。
+
+```lean
+λ g. λ l. λ c. λ z. l (λ h. λ r. c (g h) r) z
+```
+
+---
+
+# <span class="slide-kind exercise">Lean 演習</span>各要素に1を足して合計する
+
+チャーチ数のリスト $[\overline{1},\overline{2},\overline{3}]$ を `cons` と `nil` で作れ。次の二つの手順で結果を予想し、Leanで確かめよ。
+
+1. `map succ` で各要素に1を足してから、`sum` で合計する。
+2. `sum` で合計してから、結果に `succ` を一度適用する。
+
+リストの長さが $n$ のとき、二つの結果の差はどうなるか。空リストの場合も考えよ。
+
+---
+
+# <span class="slide-kind answer">Lean 解答</span>1を足す回数を数える
+
+```lean
+def ys : ChurchList := cons one (cons two (cons three nil))
+#eval toNat (sum (map succ ys))
+#eval toNat (succ (sum ys))
+```
+
+一つ目は $2+3+4=9$、二つ目は $(1+2+3)+1=7$ になる。
+
+元の合計を $s$ とすると、結果は順に $s+n$ と $s+1$ である。一つ目から二つ目を引いた差は $n-1$。空リストでは結果が順に $0$ と $1$ なので、差は $-1$ になる。
 
 <!-- 参考: Peter Selinger, Lecture Notes on the Lambda Calculus, §§3.1–3.4. https://arxiv.org/abs/0804.3434 -->
