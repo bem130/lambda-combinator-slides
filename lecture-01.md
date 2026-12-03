@@ -993,4 +993,101 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 
 次回は、変数名の管理を避けながら同じ計算を表す方法を調べる。
 
+---
+
+# <span class="slide-kind">講義</span>Leanの入力方法
+
+[Lean Web Editor で演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-01-church-nat.lean)。
+左の編集欄で `#eval toNat two` の行にカーソルを置く。右の結果欄（Lean Infoview）に `2` が表示される。
+
+半角で `\lam` と入力してスペースキーを押すと `λ` になる。型の記号も同じ方法で入力できる。
+
+| 入力 | 変換後 |
+|---|---|
+| `\lam` | `λ` |
+| `\alpha` | `α` |
+| `\to` | `→` |
+| `\forall` | `∀` |
+
+演習用コードでは、講義と同じ `λ f. λ x. f (f x)` と書ける。ピリオドの後に半角スペースを入れる。
+
+---
+
+# <span class="slide-kind">講義</span>加算の引数を一つずつ渡す
+
+$$
+\mathrm{ADD} := \lambda m.\lambda n.\lambda f.\lambda x.\, m\,f\,(n\,f\,x)
+$$
+
+```lean
+def add : ChurchNat → ChurchNat → ChurchNat :=
+  λ m. λ n. λ f. λ x. m f (n f x)
+```
+
+`add one` は、最初の引数だけを受け取った関数である。次のチャーチ数を受け取ると、その数に1を加えたチャーチ数を返す。
+
+複数の引数を取る関数を、このように引数を一つずつ受け取る形に変換することを**カリー化**という。
+
+---
+
+# <span class="slide-kind exercise">Lean 演習</span>手計算の結果を確かめる
+
+手計算した $1+2$ と $2\times3$ を確かめる。各コマンドを `end Lecture01` の直前に入力せよ。
+
+```lean
+#check add one
+#eval toNat (add one two)
+#reduce add one two
+#eval toNat (mul two three)
+#reduce mul two three
+```
+
+`add one` はどんな型か。加算と乗算で、それぞれ数値と `f` の適用回数を照合せよ。
+
+---
+
+# <span class="slide-kind answer">Lean 解答</span>適用回数を読み取る
+
+`#check add one` が表示する型は `ChurchNat → ChurchNat` である。
+
+`#eval` の結果は順に `3` と `6` である。`#reduce` は次の項を表示する。
+
+```lean
+fun f x => f (f (f x))
+fun f x => f (f (f (f (f (f x)))))
+```
+
+`fun f x =>` は `λ f. λ x.` に対応する。手計算と同じく、`f` の適用は3回と6回である。
+
+---
+
+# <span class="slide-kind exercise">Lean 演習</span>加算と乗算を組み合わせる
+
+次の二つの式をチャーチ数の式に書き換え、`#eval toNat (...)` で結果を比べよ。
+
+$$
+(4+7)\times(2+3)
+$$
+
+$$
+4\times(2+3)+7\times(2+3)
+$$
+
+`fromNat 4` と `fromNat 7` で4と7のチャーチ数を作れる。どちらの式でも、括弧でくくった部分を先にチャーチ数の式に置き換える。
+
+---
+
+# <span class="slide-kind answer">Lean 解答</span>二つの式から同じ値を得る
+
+共通する $2+3$ に `b` という名前を付ける。
+
+```lean
+def b : ChurchNat := add two three
+
+#eval toNat (mul (add (fromNat 4) (fromNat 7)) b)
+#eval toNat (add (mul (fromNat 4) b) (mul (fromNat 7) b))
+```
+
+どちらも `55` と表示される。一つ目は $11\times5$、二つ目は $20+35$ になる。
+
 <!-- 参考: Peter Selinger, Lecture Notes on the Lambda Calculus, §§1–3. https://arxiv.org/abs/0804.3434 -->
