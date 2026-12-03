@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>計算とは何か | 講義スライド</title>
-  <meta name="description" content="λ計算とコンビネータを演習で学ぶ全4回の講義スライド。HTML と PDF で閲覧できます。">
+  <meta name="description" content="λ計算とコンビネータを学ぶ全4回の講義スライドとLean演習。">
   <link rel="canonical" href="https://bem130.github.io/lambda-combinator-slides/">
   <meta property="og:title" content="計算とは何か | 講義スライド">
-  <meta property="og:description" content="λ計算とコンビネータを演習で学ぶ全4回の講義スライド。HTML と PDF で閲覧できます。">
+  <meta property="og:description" content="λ計算とコンビネータを学ぶ全4回の講義スライドとLean演習。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://bem130.github.io/lambda-combinator-slides/">
@@ -66,8 +66,19 @@
     .lecture-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
       gap: 0.25rem 1rem;
+    }
+
+    .lecture-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+
+    .lecture-actions a {
+      font-size: 1rem;
     }
 
     footer {
@@ -84,12 +95,48 @@
   <main>
     <h1>計算とは何か</h1>
     <p>λ計算とコンビネータの講義スライド</p>
-    <nav aria-label="各回のスライド">
+    <nav aria-label="各回の講義資料">
       <ol>
-        <li><div class="lecture-links"><a href="lecture-01.html">λ計算と自然数</a><a href="lecture-01.pdf" download aria-label="第1回の PDF をダウンロード">PDF</a></div></li>
-        <li><div class="lecture-links"><a href="lecture-02.html">SKI とイオタ</a><a href="lecture-02.pdf" download aria-label="第2回の PDF をダウンロード">PDF</a></div></li>
-        <li><div class="lecture-links"><a href="lecture-03.html">真偽値・組・リスト</a><a href="lecture-03.pdf" download aria-label="第3回の PDF をダウンロード">PDF</a></div></li>
-        <li><div class="lecture-links"><a href="lecture-04.html">評価戦略と再帰</a><a href="lecture-04.pdf" download aria-label="第4回の PDF をダウンロード">PDF</a></div></li>
+        <li>
+          <div class="lecture-links">
+            <a href="lecture-01.html">λ計算と自然数</a>
+            <div class="lecture-actions">
+              <a href="lecture-01.pdf" download aria-label="第1回のPDFをダウンロード">PDF</a>
+              <a href="https://github.com/bem130/lambda-combinator-slides/blob/main/lecture-01-church-nat.lean" aria-label="第1回のLeanソース">Leanソース</a>
+              <a href="https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-01-church-nat.lean" aria-label="第1回の演習をLeanで開く">Leanで開く</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="lecture-links">
+            <a href="lecture-02.html">SKIとイオタ</a>
+            <div class="lecture-actions">
+              <a href="lecture-02.pdf" download aria-label="第2回のPDFをダウンロード">PDF</a>
+              <a href="https://github.com/bem130/lambda-combinator-slides/blob/main/lecture-02-combinators.lean" aria-label="第2回のLeanソース">Leanソース</a>
+              <a href="https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-02-combinators.lean" aria-label="第2回の演習をLeanで開く">Leanで開く</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="lecture-links">
+            <a href="lecture-03.html">真偽値・組・リスト</a>
+            <div class="lecture-actions">
+              <a href="lecture-03.pdf" download aria-label="第3回のPDFをダウンロード">PDF</a>
+              <a href="https://github.com/bem130/lambda-combinator-slides/blob/main/lecture-03-church-list.lean" aria-label="第3回のLeanソース">Leanソース</a>
+              <a href="https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-03-church-list.lean" aria-label="第3回の演習をLeanで開く">Leanで開く</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="lecture-links">
+            <a href="lecture-04.html">評価戦略と再帰</a>
+            <div class="lecture-actions">
+              <a href="lecture-04.pdf" download aria-label="第4回のPDFをダウンロード">PDF</a>
+              <a href="https://github.com/bem130/lambda-combinator-slides/blob/main/lecture-04-evaluation.lean" aria-label="第4回のLeanソース">Leanソース</a>
+              <a href="https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-04-evaluation.lean" aria-label="第4回の演習をLeanで開く">Leanで開く</a>
+            </div>
+          </div>
+        </li>
       </ol>
     </nav>
     <footer><a href="https://github.com/bem130/lambda-combinator-slides">Source on GitHub</a></footer>
