@@ -298,7 +298,7 @@ $(\lambda x.\lambda y.\,y)\,u\,v$
 
 # <span class="slide-kind">講義</span>順序対
 
-二つの値を保持しておき、受け取った取り出し方 $k$ に両方を渡す。
+順序対を表す関数は、取り出しに使う関数 $k$ を受け取り、要素 $a$、$b$ をこの順に $k$ に渡す。
 $$
 \mathrm{PAIR} \mathrel{:=} \lambda a.\lambda b.\lambda k.\,k\,a\,b
 $$

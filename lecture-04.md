@@ -387,7 +387,7 @@ if の二つの候補をそのまま渡す場合と、λ で包んで渡す場�
 $$
 F_{\mathrm{fac}}\mathrel{:=}\lambda r.\lambda n.\,\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{1}\,(\mathrm{MUL}\,n\,(r\,(\mathrm{PRED}\,n)))
 $$
-$\mathrm{FAC} \mathrel{:=} Y\,F_{\mathrm{fac}}$ とする。ここからの再帰演習では正規順序を使う。
+$\mathrm{FAC} \mathrel{:=} Y\,F_{\mathrm{fac}}$ とする。手計算では再帰式から値を求める。Leanでは λ項を正規順序で簡約する。
 
 ---
 
@@ -521,7 +521,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{FAC}\,\overli
 
 ---
 
-# <span class="slide-kind answer">解答</span>階乗　3!（3）　内側から掛ける
+# <span class="slide-kind answer">解答</span>階乗　3!（3）　内側の積から値を求める
 
 <div class="steps compact wide">
 <div class="step">
@@ -544,7 +544,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overli
 </div>
 <div class="step">
 
-<span class="arrow">$\xrightarrow{\beta *}$</span>
+<span class="arrow">$=_{\beta}$</span>
 
 $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,\overline{1})$
 
@@ -553,7 +553,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,\overline{1})$
 </div>
 <div class="step key">
 
-<span class="arrow">$\xrightarrow{\beta *}$</span>
+<span class="arrow">$=_{\beta}$</span>
 
 <mark class="redex">$\mathrm{MUL}\,\overline{3}\,\overline{2}$</mark>
 
@@ -562,7 +562,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,\overline{1})$
 </div>
 <div class="step">
 
-<span class="arrow">$\xrightarrow{\beta *}$</span>
+<span class="arrow">$=_{\beta}$</span>
 
 <mark class="changed">$\overline{6}$</mark>
 
@@ -686,14 +686,14 @@ $$
 
 # <span class="slide-kind exercise">Lean 演習</span>捨てる引数の簡約を確かめる
 
-`discard` は講義で手計算した $(\lambda x.\lambda u.\,u)\,\Omega$ である。一手目の結果を予想してから、各行を `end Lecture04` の直前に入力せよ。
+`discard` は講義で手計算した $(\lambda x.\lambda u.\,u)\,\Omega$ である。各方式が最初にどこを簡約するかを規則に沿って説明せよ。各行を `end Lecture04` の直前に入力せよ。
 
 ```lean
 #eval IO.println (reductionTrace normalStep 3 discard)
 #eval IO.println (reductionTrace valueStep 3 discard)
 ```
 
-それぞれの出力で、一手目に簡約した場所を確かめよ。
+正規順序で一手進めた結果と、値呼びで同じ項に戻ることを出力で確かめよ。
 
 ---
 
