@@ -7,7 +7,8 @@ inductive Term where
   | lam (name : String) (body : Term)
   | app (left right : Term)
 
--- lc[ ... ] の中では講義と同じく λ x. M と空白による適用を使う。
+-- lc[ ... ] は講義と同じ記法からλ項を表すデータを作る。
+-- { ... } には定義済みのλ項を入れられる。
 declare_syntax_cat lectureLambdaTerm
 syntax ident : lectureLambdaTerm
 syntax "(" lectureLambdaTerm ")" : lectureLambdaTerm
@@ -114,6 +115,7 @@ def evalNat (limit : Nat) (term : Term) : IO Unit :=
     | some n => IO.println n
     | none => IO.println "正規形をチャーチ数として読めない"
 
+-- 講義のΩと、引数Ωを捨てる演習の項。
 def OMEGA := lc[(λ x. x x) (λ x. x x)]
 def discard := lc[(λ x. λ u. u) {OMEGA}]
 
@@ -139,11 +141,12 @@ def STEP := lc[λ p. {PAIR} ({SND} p) ({SUCC} ({SND} p))]
 def START := lc[{PAIR} {ZERO} {ZERO}]
 def PRED := lc[λ n. {FST} (n {STEP} {START})]
 
+-- factorialBody は講義の F_fac。階乗 FAC は Y F_fac と定義する。
 def factorialBody :=
   lc[λ r. λ n. {IF} ({ISZERO} n) {ONE} ({MUL} n (r ({PRED} n)))]
 def FAC := lc[{Y} {factorialBody}]
 
--- 正の入力では p を n の前者として、次の分岐に渡す。
+-- 講義では p := PRED n と略記する。コードでは p を次の分岐の引数にする。
 def fibPositive :=
   lc[λ r. λ p. {IF} ({ISZERO} p) {ONE} ({ADD} (r p) (r ({PRED} p)))]
 def fibBody :=

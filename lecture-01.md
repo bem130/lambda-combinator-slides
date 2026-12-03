@@ -1015,11 +1015,13 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 
 ---
 
-# <span class="slide-kind">講義</span>加算の引数を一つずつ渡す
+# <span class="slide-kind">講義</span>加算の部分適用
 
 $$
 \mathrm{ADD} := \lambda m.\lambda n.\lambda f.\lambda x.\, m\,f\,(n\,f\,x)
 $$
+
+Leanの定義では、講義のλ項をそのまま右辺に置き、引数と結果の型を宣言に書く。
 
 ```lean
 def add : ChurchNat → ChurchNat → ChurchNat :=

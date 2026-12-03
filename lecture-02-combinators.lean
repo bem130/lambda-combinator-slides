@@ -42,6 +42,7 @@ def showTerm : Term → String
       | _ => showTerm right
     showTerm left ++ " " ++ rightText
 
+-- 第2回のI、K、S、ιの簡約規則。たとえば I x → x の結果を some x で返す。
 def contract : Term → Option Term
   | ski[I {x}] => some x
   | ski[K {x} {_}] => some x

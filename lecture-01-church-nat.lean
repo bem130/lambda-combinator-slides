@@ -5,13 +5,13 @@ local macro "λ " x:ident ". " body:term : term => `(fun $x => $body)
 
 abbrev ChurchNat := ∀ {α : Type}, (α → α) → α → α
 
--- 第1回の 0̅、1̅、2̅、3̅
+-- 講義の 0̅、1̅、2̅、3̅。_f は本体で使わない引数 f を表す。
 def zero  : ChurchNat := λ _f. λ x. x
 def one   : ChurchNat := λ f. λ x. f x
 def two   : ChurchNat := λ f. λ x. f (f x)
 def three : ChurchNat := λ f. λ x. f (f (f x))
 
--- 第1回の ADD と MUL
+-- ADDとMULの右辺は講義と同じλ項。宣言には引数と結果の型を添える。
 def add : ChurchNat → ChurchNat → ChurchNat :=
   λ m. λ n. λ f. λ x. m f (n f x)
 
@@ -25,6 +25,7 @@ def fromNat : Nat → ChurchNat
   | 0 => zero
   | k + 1 => succ (fromNat k)
 
+-- 1を足す関数と初期値0を渡し、適用回数をLeanの自然数として読む。
 def toNat : ChurchNat → Nat :=
   λ n. n (λ k. k + 1) 0
 

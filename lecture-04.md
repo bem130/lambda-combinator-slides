@@ -381,13 +381,15 @@ if の二つの候補をそのまま渡す場合と、λ で包んで渡す場�
 
 ---
 
-# <span class="slide-kind">講義</span>階乗の一段分
+# <span class="slide-kind">講義</span>階乗の再帰式
 
-階乗では 0 なら 1 を返す。正の入力なら、一つ前の階乗に現在の数を掛ける。
+自然数の階乗は、$0!=1$ と $n!=n\cdot(n-1)!\ (n>0)$ で定義する。
+
+λ計算では、0なら $\overline{1}$ を返す。正なら、前者の階乗を $r$ で求め、入力を掛ける。
 $$
 F_{\mathrm{fac}}\mathrel{:=}\lambda r.\lambda n.\,\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{1}\,(\mathrm{MUL}\,n\,(r\,(\mathrm{PRED}\,n)))
 $$
-$\mathrm{FAC} \mathrel{:=} Y\,F_{\mathrm{fac}}$ とする。手計算では再帰式から値を求める。Leanでは λ項を正規順序で簡約する。
+$\mathrm{FAC}\mathrel{:=}Y\,F_{\mathrm{fac}}$ とすると、$\mathrm{FAC}\,\overline{n}$ は $\overline{n!}$ とβ同値になる。
 
 ---
 
@@ -573,13 +575,15 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,\overline{1})$
 
 ---
 
-# <span class="slide-kind">講義</span>フィボナッチ数の一段分
+# <span class="slide-kind">講義</span>フィボナッチ数の再帰式
 
-$\mathrm{FIB} \mathrel{:=} Y\,F_{\mathrm{fib}}$ とする。$F_{\mathrm{fib}}\mathrel{:=}\lambda r.\lambda n.\,B$ の本体 $B$ は二段の if で組み立てる。
+通常の再帰式は $F_0=0$、$F_1=1$、$F_n=F_{n-1}+F_{n-2}\ (n\ge 2)$ である。
+
+$\mathrm{FIB}\mathrel{:=}Y\,F_{\mathrm{fib}}$、$F_{\mathrm{fib}}\mathrel{:=}\lambda r.\lambda n.\,B$ とする。
 $$
 \begin{aligned} B &\mathrel{:=}\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{0}\,(\mathrm{IF}\,(\mathrm{ISZERO}\,p)\,\overline{1}\,A) \\ A &\mathrel{:=}\mathrm{ADD}\,(r\,p)\,(r\,(\mathrm{PRED}\,p)),\qquad p\mathrel{:=}\mathrm{PRED}\,n \end{aligned}
 $$
-$p$ と $A$ は式の略記である。最初の if で $n$ が0かを調べる。偽なら次の if で $p$ が0かを調べる。
+0判定は順に $n=0$ と $n=1$ に対応する。$n\ge 2$ の分岐も再帰式に従うので、$\mathrm{FIB}\,\overline{n}$ は $\overline{F_n}$ とβ同値になる。
 
 ---
 
@@ -674,7 +678,7 @@ $$
 
 ---
 
-# <span class="slide-kind">講義</span>Leanで簡約順序を確かめる
+# <span class="slide-kind">講義</span>Leanでの簡約順序
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-04-evaluation.lean)。
 
@@ -706,9 +710,11 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>階乗とフィボナッチ数を計算する
+# <span class="slide-kind exercise">Lean 演習</span>階乗とフィボナッチ数の計算
 
-手計算した $3!$ と $F_4$ を確かめる。`evalNat` は正規順序で簡約し、結果のチャーチ数を自然数として表示する。
+手計算した $3!$ と $F_4$ を確かめる。`lc[{FAC} {THREE}]` は $\mathrm{FAC}\,\overline{3}$ を表す。`evalNat` は正規順序で簡約し、結果を自然数として表示する。
+
+`50000` は簡約回数の上限である。5万手で正規形に達しなければ、上限に達したことを表示する。
 
 ```lean
 #eval evalNat 50000 lc[{FAC} {THREE}]
@@ -729,7 +735,5 @@ $$
 ```
 
 結果は $4!=4\times 6=24$、$F_5=F_4+F_3=3+2=5$ である。
-
-`50000` は簡約の上限である。上限に達した場合、演習用コードはその時点で計算を打ち切る。
 
 <!-- 参考: Selinger §§3.3, 7. https://arxiv.org/abs/0804.3434 -->

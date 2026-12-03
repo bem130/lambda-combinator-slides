@@ -894,7 +894,7 @@ $C\,S\,K$
 
 ---
 
-# <span class="slide-kind">講義</span>LeanでSKIの項を簡約する
+# <span class="slide-kind">講義</span>LeanでのSKI簡約
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-02-combinators.lean)。
 

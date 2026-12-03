@@ -1460,11 +1460,11 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind">講義</span>Leanでチャーチリストを使う
+# <span class="slide-kind">講義</span>Leanでのチャーチリスト
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-03-church-list.lean)。
 
-`nil` は空リスト、`cons` は先頭に要素を加える関数である。演習用コードでは `cons one (cons two nil)` を `xs` と定義した。
+`nil`、`cons`、`sum` の右辺は、講義の $\mathrm{NIL}$、$\mathrm{CONS}$、$\mathrm{SUM}$ と同じλ項である。例題の `xs` は `cons one (cons two nil)` である。
 
 ```lean
 #eval toNatList xs
@@ -1487,12 +1487,12 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>足す場合と要素を変換する場合
+# <span class="slide-kind answer">Lean 解答</span>リストの合計と要素の変換
 
 - `sum xs` は $1+(2+0)=3$ になる。
 - `map succ xs` は、各要素に1を足した `[2, 3]` になる。要素の順序は保たれる。
 
-講義では変換した要素を `cons` でつないだ。Leanの `map` はその結果を畳み込む操作 `c` と初期値 `z` も受け取り、変換した要素 `g h` を `c` に直接渡す。
+`cons (g h) t` を `c` と `z` で畳み込むと、`c (g h) (t c z)` になる。`t` は残りのリストであり、下の `r` はその畳み込み結果である。
 
 ```lean
 λ g. λ l. λ c. λ z. l (λ h. λ r. c (g h) r) z

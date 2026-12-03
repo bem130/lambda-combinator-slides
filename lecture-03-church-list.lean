@@ -19,6 +19,7 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
 -- 要素はチャーチ数。畳み込みの結果にもチャーチ数を使える。
 abbrev ChurchList := ∀ {β : Type 1}, (ChurchNat → β → β) → β → β
 
+-- NIL、CONS、SUMの右辺は講義のλ項に対応する。_c は使わない引数 c。
 def nil : ChurchList :=
   λ _c. λ z. z
 
@@ -28,7 +29,8 @@ def cons : ChurchNat → ChurchList → ChurchList :=
 def sum : ChurchList → ChurchNat :=
   λ l. l add zero
 
--- 変換したリストを c と z で畳み込む結果を直接組み立てる。
+-- 講義の cons (g h) t を c と z で畳み込むと c (g h) (t c z) になる。
+-- ここでは r を残りの畳み込み結果として受け取る。
 def map : (ChurchNat → ChurchNat) → ChurchList → ChurchList :=
   λ g. λ l. λ c. λ z. l (λ h. λ r. c (g h) r) z
 
