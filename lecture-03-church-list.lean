@@ -31,6 +31,8 @@ def sum : ChurchList → ChurchNat :=
 
 -- 講義の cons (g h) t を c と z で畳み込むと c (g h) (t c z) になる。
 -- ここでは r を残りの畳み込み結果として受け取る。
+-- ChurchListはType 2に属するため、Type 1の畳み込み結果には指定できない。
+-- 変換と畳み込みを融合し、畳み込み先をβのままにする。
 def map : (ChurchNat → ChurchNat) → ChurchList → ChurchList :=
   λ g. λ l. λ c. λ z. l (λ h. λ r. c (g h) r) z
 

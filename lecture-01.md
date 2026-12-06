@@ -143,7 +143,10 @@ M\,N\,L \equiv (M\,N)\,L
 $$
 **λ の本体は右へできるだけ伸びる**
 $$
-\lambda x.\,M\,N \equiv \lambda x.\,(M\,N)
+\begin{aligned}
+\lambda x.\,M\,N &\equiv \lambda x.\,(M\,N) \\
+\lambda x.\lambda y.\,M &\equiv \lambda x.\,(\lambda y.\,M)
+\end{aligned}
 $$
 ここで $\equiv$ は、括弧を補うと同じ構造になることを表す。
 
@@ -165,6 +168,8 @@ $$
 $$
 (\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]
 $$
+λの本体や適用の引数など、式の一部分にもこの規則を使える。
+
 代入によって $N$ の自由変数が束縛される場合は、先に $M$ 内の束縛名を変える。具体例は後の演習で扱う。
 
 ---
@@ -702,6 +707,10 @@ $\lambda f.\lambda x.\,\overline{1}\,f\,((\lambda g.\lambda y.\,g\,(g\,y))\,f\,x
 </div>
 
 外側のチャーチ数1には、今求めた式が初期値として渡る。
+
+<!--
+チャーチ数2の定義を展開するとき、外側の f、x と区別しやすいように束縛名を g、y にα変換した。この行は定義の展開とα変換をまとめて示している。
+-->
 
 ---
 

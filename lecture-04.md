@@ -111,7 +111,7 @@ $$
 $$
 G = F\,G
 $$
-この関係を満たす $G$ を $F$ の不動点と呼ぶ。λ計算ではここでの等号を β同値として扱う。
+この関係を満たす $G$ を $F$ の不動点と呼ぶ。λ計算では、β簡約を順方向または逆方向に有限回つないで移り合えることを**β同値**といい、$=_{\beta}$ と書く。
 
 ---
 
@@ -127,7 +127,11 @@ W_F \mathrel{:=} \lambda x.\,F\,(x\,x)
 $$
 束縛名 $x$ は $F$ の自由変数を捕まえないように選ぶ。
 
-二つの項が共通の項に β簡約できることを β同値と呼び、$=_{\beta}$ と書く。
+二つの項が共通の項にβ簡約できれば、二つの項はβ同値である。
+
+<!--
+逆に、β同値な二つの項には共通の簡約先が存在する。これはチャーチ・ロッサーの定理による。
+-->
 
 ---
 
@@ -162,7 +166,7 @@ $W_f:=\lambda x.\,f\,(x\,x)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>自己適用を一手進める（1）
+# <span class="slide-kind answer">解答</span>自己適用のβ簡約
 
 <div class="steps compact">
 <div class="step">
@@ -214,7 +218,7 @@ $(\lambda x.\,F\,(x\,x))\,W_F$
 
 ---
 
-# <span class="slide-kind answer">解答</span>自己適用を一手進める（2）
+# <span class="slide-kind answer">補足</span>不動点の式の右辺
 
 <div class="steps compact">
 <div class="step">
@@ -392,6 +396,8 @@ $$
 F_{\mathrm{fac}}\mathrel{:=}\lambda r.\lambda n.\,\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{1}\,(\mathrm{MUL}\,n\,(r\,(\mathrm{PRED}\,n)))
 $$
 $\mathrm{FAC}\mathrel{:=}Y\,F_{\mathrm{fac}}$ とすると、$\mathrm{FAC}\,\overline{n}$ は $\overline{n!}$ とβ同値になる。
+
+この後の手計算はβ同値を使い、Lean演習は正規順序を使う。値呼びで実行する場合は、前に示した $Z$ と遅延した分岐を使う。
 
 ---
 

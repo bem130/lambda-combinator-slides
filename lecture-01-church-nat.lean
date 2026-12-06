@@ -3,6 +3,7 @@ namespace Lecture01
 -- 講義の記法 λ x. M を Lean の fun x => M に展開する。
 local macro "λ " x:ident ". " body:term : term => `(fun $x => $body)
 
+-- {α} は操作 f の入出力と初期値 x に共通する型を表す暗黙の引数。
 abbrev ChurchNat := ∀ {α : Type}, (α → α) → α → α
 
 -- 講義の 0̅、1̅、2̅、3̅。_f は本体で使わない引数 f を表す。
