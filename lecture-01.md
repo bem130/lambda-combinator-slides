@@ -24,7 +24,7 @@ title: 第1回　λ計算と自然数
 
 関数 $f$ に $3$ を入れると $4$ が返る。
 $$
-f(x) := x+1 \qquad f(3)=4
+f(x) \mathrel{:=} x+1 \qquad f(3)=4
 $$
 入力と出力の組として、この対応を $(3,4)$ と書ける。
 
@@ -34,7 +34,7 @@ $$
 
 定義域 $A$ は入力の集合、終域 $B$ は出力の候補の集合である。
 $$
-A:=\{0,1\},\quad B:=\{0,1,2\}
+A\mathrel{:=}\{0,1\},\quad B\mathrel{:=}\{0,1,2\}
 $$
 直積 $A\times B$ は、入力と出力候補を並べたすべての順序対の集合である。
 $$
@@ -109,7 +109,7 @@ $$
 
 ---
 
-# <span class="slide-kind">講義</span>計算を式の書き換えとして見る
+# <span class="slide-kind">講義</span>式の書き換えとしての計算
 
 次の式では、括弧内の加算を先に済ませ、その結果を使って乗算している。
 $$
@@ -164,7 +164,7 @@ $$
 
 # <span class="slide-kind">講義</span>β簡約の規則
 
-適用 $(\lambda x.\,M)\,N$ では、抽象の本体 $M$ に引数 $N$ を代入する。
+適用 $(\lambda x.\,M)\,N$ では、本体 $M$ に自由に現れる $x$ を引数 $N$ で置き換える。
 $$
 (\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]
 $$
@@ -576,7 +576,7 @@ $(\lambda f.\lambda x.\,f\,(f\,x))\,g\,a$
 </div>
 </div>
 
-$g(t):=t+1$、$a:=0$ とすると、$g\,(g\,a)$ の値は2になる。
+$g(t)\mathrel{:=}t+1$、$a\mathrel{:=}0$ とすると、$g\,(g\,a)$ の値は2になる。
 
 ---
 
@@ -620,7 +620,7 @@ $\overline{2} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,x)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>加算　1 + 2（1）
+# <span class="slide-kind answer">解答</span>加算　1 + 2（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -806,7 +806,7 @@ $\overline{3} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,(f\,x))$
 
 ---
 
-# <span class="slide-kind answer">解答</span>乗算　2 × 3（1）　二つの数を渡す
+# <span class="slide-kind answer">解答</span>乗算　2 × 3（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -849,7 +849,7 @@ $(\lambda n.\lambda f.\,\overline{2}\,(n\,f))\,\overline{3}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>乗算　2 × 3（2）　3回分を二つ置く
+# <span class="slide-kind answer">解答</span>乗算　2 × 3（2）　3回分の操作の複製
 
 <div class="steps compact">
 <div class="step">
@@ -980,7 +980,7 @@ $\lambda f.\lambda x.\,(\lambda y.\,f\,(f\,(f\,y)))\,(f\,(f\,(f\,x)))$
 
 ---
 
-# <span class="slide-kind">講義</span>チャーチ数を実行して表示する
+# <span class="slide-kind">講義</span>チャーチ数の実行と表示
 
 自然数として読むなら、操作に $x\mapsto x+1$、初期値に $0$ を渡す。
 
@@ -1006,7 +1006,7 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 
 ---
 
-# <span class="slide-kind">講義</span>Leanの入力方法
+# <span class="slide-kind">Lean 導入</span>Leanの入力方法
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-01-church-nat.lean)。
 左の編集欄で `#eval toNat two` の行にカーソルを置く。右の結果欄（Lean Infoview）に `2` が表示される。
@@ -1027,7 +1027,7 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 # <span class="slide-kind">講義</span>加算の部分適用
 
 $$
-\mathrm{ADD} := \lambda m.\lambda n.\lambda f.\lambda x.\, m\,f\,(n\,f\,x)
+\mathrm{ADD} \mathrel{:=} \lambda m.\lambda n.\lambda f.\lambda x.\, m\,f\,(n\,f\,x)
 $$
 
 Leanの定義では、講義のλ項をそのまま右辺に置き、引数と結果の型を宣言に書く。
@@ -1041,7 +1041,7 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>手計算の結果を確かめる
+# <span class="slide-kind exercise">Lean 演習</span>チャーチ数の加算と乗算
 
 手計算した $1+2$ と $2\times3$ を確かめる。各コマンドを `end Lecture01` の直前に入力せよ。
 
@@ -1057,7 +1057,7 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>適用回数を読み取る
+# <span class="slide-kind answer">Lean 解答</span>チャーチ数の加算と乗算
 
 `#check add one` が表示する型は `ChurchNat → ChurchNat` である。
 
@@ -1072,7 +1072,7 @@ fun f x => f (f (f (f (f (f x)))))
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>加算と乗算を組み合わせる
+# <span class="slide-kind exercise">Lean 演習</span>分配法則の検算
 
 次の二つの式をチャーチ数の式に書き換え、`#eval toNat (...)` で結果を比べよ。
 
@@ -1088,7 +1088,7 @@ $$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>二つの式から同じ値を得る
+# <span class="slide-kind answer">Lean 解答</span>分配法則の検算
 
 共通する $2+3$ に `b` という名前を付ける。
 

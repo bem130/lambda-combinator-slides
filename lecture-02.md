@@ -3,14 +3,14 @@ marp: true
 theme: lecture-dark
 paginate: true
 size: 16:9
-title: 第2回　SKI とイオタ
+title: 第2回　SKIとイオタ
 ---
 
 <!-- _class: cover -->
 
 # 変数なしで計算する
 
-第2回　SKI とイオタ
+第2回　SKIとイオタ
 
 第1回の λ項を、定数記号の適用と書き換えで表す。
 
@@ -100,7 +100,7 @@ $I$ は入力を返す。$K$ は引数を二つ受け取り、第1引数を返�
 
 第1回では、引数 $x$ を二か所に置く式 $\lambda x.\,x\,x$ が作れた。
 
-$I$ と $K$ の規則は、引数を残すか捨てる。最初に $a$ が一度だけ現れる式をこの二つの規則で簡約しても、$a\,a$ にはならない。
+$I$ と $K$ は引数を残すか捨てるだけである。最初に $a$ が一度だけ現れる式をこの二つの規則で簡約しても、$a\,a$ にはならない。
 
 引数を二か所に渡す部品として $S$ を導入する。
 
@@ -124,7 +124,7 @@ $I\,x\to x$
 $K\,x\,y\to x$  
 $S\,x\,y\,z\to x\,z\,(y\,z)$
 
-規則の $x,y,z$ は任意の式を表す。演習の $a,b,f,g$ は、動きを観察するために加えた、書き換え規則を持たない記号である。
+規則の $x,y,z$ は任意の式を表す。演習の $a,b,f,g$ は書き換え規則を持たない。引数がどこに残るかを追うために使う。
 
 ---
 
@@ -727,7 +727,7 @@ $S\,K\,(K\,K)\,S\,K$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>イオタだけで K を得る
+# <span class="slide-kind exercise">演習</span>イオタによる $K$ の構成
 
 <div class="split">
 <div>
@@ -758,7 +758,7 @@ $C\mathrel{:=}\iota\,B,\quad B\xrightarrow{*}S\,K$
 
 ---
 
-# <span class="slide-kind answer">解答</span>イオタだけで K を得る
+# <span class="slide-kind answer">解答</span>イオタによる $K$ の構成
 
 <div class="steps compact">
 <div class="step">
@@ -785,7 +785,7 @@ $B\,S\,K$
 
 $S\,K\,S\,K$
 
-<span class="note">左側の部分だけを前の演習の結果に置き換える</span>
+<span class="note">Bの簡約（前問）</span>
 
 </div>
 <div class="step key">
@@ -810,7 +810,7 @@ $S\,K\,S\,K$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>イオタだけで S を得る
+# <span class="slide-kind exercise">演習</span>イオタによる $S$ の構成
 
 <div class="split wide-target">
 <div>
@@ -841,7 +841,7 @@ $D\mathrel{:=}\iota\,C,\quad C\xrightarrow{*}K$
 
 ---
 
-# <span class="slide-kind answer">解答</span>イオタだけで S を得る
+# <span class="slide-kind answer">解答</span>イオタによる $S$ の構成
 
 <div class="steps">
 <div class="step">
@@ -868,7 +868,7 @@ $C\,S\,K$
 
 <mark class="redex">$K\,S\,K$</mark>
 
-<span class="note">左側の部分だけを前の演習の結果に置き換える</span>
+<span class="note">Cの簡約（前問）</span>
 
 </div>
 <div class="step">
@@ -884,7 +884,7 @@ $C\,S\,K$
 
 ---
 
-# <span class="slide-kind">講義</span>有限の規則で計算する
+# <span class="slide-kind">講義</span>第2回のまとめ
 
 閉じた λ項の計算は $S$ と $K$ で表せる。その二つも、実際にイオタと適用だけで組み立てた。
 
@@ -894,7 +894,7 @@ $C\,S\,K$
 
 ---
 
-# <span class="slide-kind">講義</span>LeanでのSKI簡約
+# <span class="slide-kind">Lean 導入</span>SKI項の入力と簡約
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-02-combinators.lean)。
 
@@ -902,15 +902,15 @@ $C\,S\,K$
 #eval oneStep ski[I a]
 ```
 
-`ski[...]` の中では、講義と同じく空白で適用を表す。適用は左結合である。
+`ski[...]`では空白が適用を表し、適用は左結合である。
 
-`oneStep` は一手で進める候補をすべて表示する。上の行にカーソルを置くと、結果欄に `["a"]` が出る。
+`oneStep`は一手で進める候補をすべて表示する。例題の出力は`["a"]`。
 
-イオタの記号 `ι` は、`\iota` と入力してスペースキーを押すと入る。
+`\iota`の後にスペースキーを押すと、`ι`を入力できる。
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>手計算した簡約を確かめる
+# <span class="slide-kind exercise">Lean 演習</span>一手の簡約候補
 
 一手で進める候補を予想し、各行を `end Lecture02` の直前に入力せよ。
 
@@ -923,7 +923,7 @@ $C\,S\,K$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>簡約する場所を照合する
+# <span class="slide-kind answer">Lean 解答</span>一手の簡約候補
 
 $K\,(I\,a)\,b$ の候補は `["I a", "K a b"]` である。
 
@@ -934,7 +934,7 @@ $S\,I\,I\,a$ の候補は `["I a (I a)"]` である。$S$ の規則によって�
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>イオタだけで恒等関数を組み立てる
+# <span class="slide-kind exercise">Lean 演習</span>イオタによる恒等関数の構成
 
 講義で作った $C$ と $D$ を使い、$D\,C\,C\,a$ の結果を予想せよ。
 
@@ -942,13 +942,13 @@ $S\,I\,I\,a$ の候補は `["I a (I a)"]` である。$S$ の規則によって�
 #eval IO.println (reductionTrace 80 ski[{D} {C} {C} a])
 ```
 
-`{D}` と `{C}` には、イオタで定義した項が入る。`reductionTrace` は外側から調べ、左右の部分項では左を先に調べる。最初に見つけた箇所を簡約し、最大80手を表示する。
+`{D}`と`{C}`にはイオタで定義した項が入る。`reductionTrace`は外側、左、右の順に簡約箇所を探し、最初の箇所を簡約する。出力は最大80手である。
 
-簡約列を見て、$S$ の規則で $a$ が二か所に現れる行と、$K$ の規則で片方が捨てられる行を探せ。
+$S$ が $a$ を複製する手と、$K$ が片方を捨てる手を探せ。
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>引数が二か所に現れ、最後に一つ残る
+# <span class="slide-kind answer">Lean 解答</span>イオタによる恒等関数の構成
 
 $D$ は $S$ に、$C$ は $K$ に簡約できる。手計算で確かめた $S\,K\,K\,a$ と同じく、結果は $a$ になる。
 

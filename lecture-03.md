@@ -12,7 +12,7 @@ title: 第3回　真偽値・組・リスト
 
 第3回　真偽値・組・リスト
 
-データを受け取った側が、どんな操作を渡せるかに注目する。
+データに対して、どう処理するかを関数として渡す。
 
 <!--
 チャーチ数は操作と初期値を受け取っていたと振り返る。今日は、選び方や畳み込み方を渡すと中身が使えるような関数を作る。
@@ -173,7 +173,7 @@ $t$ が真の場合の候補、$f$ が偽の場合の候補である。
 
 ---
 
-# <span class="slide-kind exercise">演習</span>偽の場合の if 式
+# <span class="slide-kind exercise">演習</span>偽の場合のif式
 
 <div class="split">
 <div>
@@ -201,7 +201,7 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 
 ---
 
-# <span class="slide-kind answer">解答</span>偽の場合の if 式（1）　条件を渡す
+# <span class="slide-kind answer">解答</span>偽の場合のif式（1）　条件の適用
 
 <div class="steps compact">
 <div class="step">
@@ -253,7 +253,7 @@ $(\lambda f.\,\mathrm{FALSE}\,u\,f)\,v$
 
 ---
 
-# <span class="slide-kind answer">解答</span>偽の場合の if 式（2）　候補を選ぶ
+# <span class="slide-kind answer">解答</span>偽の場合のif式（2）　候補の選択
 
 <div class="steps compact">
 <div class="step">
@@ -428,7 +428,7 @@ $(\lambda k.\,k\,a\,b)\,\mathrm{FALSE}$
 
 # <span class="slide-kind">講義</span>一つ前の数を覚える
 
-チャーチ数を使って、順序対の状態を更新する。初期状態は $(0,0)$。各手で現在の値を一つ前の欄に移す。
+チャーチ数を使って順序対を更新する。初期状態は $(0,0)$。各手で第2要素を第1要素に移し、第2要素を1増やす。
 $$
 (0,0)\to(0,1)\to(1,2)\to(2,3)\to\cdots
 $$
@@ -458,7 +458,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>前者関数を3に適用する
+# <span class="slide-kind exercise">演習</span>3の前者
 
 <div class="split">
 <div>
@@ -487,7 +487,7 @@ $(a,b)\mapsto(b,b+1)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>前者関数を3に適用する（1）　3回の更新を作る
+# <span class="slide-kind answer">解答</span>3の前者（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -523,7 +523,7 @@ $(\lambda n.\,\mathrm{FST}\,(n\,\mathrm{STEP}\,\mathrm{START}))\,\overline{3}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>前者関数を3に適用する（2）　数の展開
+# <span class="slide-kind answer">解答</span>3の前者（2）　チャーチ数の展開
 
 <div class="steps compact">
 <div class="step">
@@ -532,7 +532,7 @@ $(\lambda n.\,\mathrm{FST}\,(n\,\mathrm{STEP}\,\mathrm{START}))\,\overline{3}$
 
 $\mathrm{FST}\,(\overline{3}\,T\,P)$
 
-<span class="note">前ページの式。更新を $T$、初期状態を $P$ と略記</span>
+<span class="note">前ページの式（略記）</span>
 
 </div>
 <div class="step">
@@ -568,7 +568,7 @@ $T\mathrel{:=}\mathrm{STEP},\quad P\mathrel{:=}\mathrm{START}$。次は内側の
 
 ---
 
-# <span class="slide-kind answer">解答</span>前者関数を3に適用する（3）　状態を追う
+# <span class="slide-kind answer">解答</span>3の前者（3）　状態の推移
 
 <div class="steps compact">
 <div class="step">
@@ -623,7 +623,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>0 まで引く
+# <span class="slide-kind exercise">演習</span>0を下限とする減算
 
 <div class="split">
 <div>
@@ -654,7 +654,7 @@ $\mathrm{PRED}\,\overline{0}\xrightarrow{\beta *}\overline{0}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0 まで引く（1）　引く数を渡す
+# <span class="slide-kind answer">解答</span>0を下限とする減算（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -697,7 +697,7 @@ $(\lambda n.\,n\,\mathrm{PRED}\,\overline{2})\,\overline{3}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0 まで引く（2）　チャーチ数3を展開する
+# <span class="slide-kind answer">解答</span>0を下限とする減算（2）　チャーチ数の展開
 
 <div class="steps compact">
 <div class="step">
@@ -706,7 +706,7 @@ $(\lambda n.\,n\,\mathrm{PRED}\,\overline{2})\,\overline{3}$
 
 $\overline{3}\,P\,\overline{2}$
 
-<span class="note">前ページの式。前者関数を $P$ と略記</span>
+<span class="note">前ページの式（略記）</span>
 
 </div>
 <div class="step">
@@ -742,7 +742,7 @@ $P\mathrel{:=}\mathrm{PRED}$。続いて前者関数を内側から適用する�
 
 ---
 
-# <span class="slide-kind answer">解答</span>0 まで引く（3）　前者を内側から適用する
+# <span class="slide-kind answer">解答</span>0を下限とする減算（3）　前者関数の適用
 
 <div class="steps compact">
 <div class="step">
@@ -872,7 +872,7 @@ $g\mathrel{:=}\lambda u.\,\mathrm{FALSE}$ と略記した。次にこの操作�
 
 ---
 
-# <span class="slide-kind answer">解答</span>0判定で残る値（2）　初期値が残る
+# <span class="slide-kind answer">解答</span>0判定で残る値（2）　真
 
 <div class="steps compact">
 <div class="step">
@@ -949,7 +949,7 @@ $\overline{2}\,g\,\mathrm{TRUE}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0判定で残る値（4）　偽が残る
+# <span class="slide-kind answer">解答</span>0判定で残る値（4）　偽
 
 <div class="steps compact">
 <div class="step">
@@ -1015,17 +1015,16 @@ $h$ は先頭、$t$ は残りのリスト。$t\,c\,z$ が残りを処理した�
 
 ---
 
-# <span class="slide-kind">講義</span>空リストを畳み込む
+# <span class="slide-kind">講義</span>空リストの畳み込み
 
-
-$
+$$
 \begin{aligned}
 \mathrm{NIL}\,c\,z
 &\equiv_{\mathrm{def}}(\lambda d.\lambda e.\,e)\,c\,z\\
 &\xrightarrow{\beta}(\lambda e.\,e)\,z\\
 &\xrightarrow{\beta}z
 \end{aligned}
-$
+$$
 空リストでは操作 $c$ が捨てられ、初期値 $z$ が残る。
 
 <!--
@@ -1034,10 +1033,9 @@ $
 
 ---
 
-# <span class="slide-kind">講義</span>先頭のあるリストを畳み込む
+# <span class="slide-kind">講義</span>空でないリストの畳み込み
 
-
-$
+$$
 \begin{aligned}
 (\mathrm{CONS}\,h\,t)\,c\,z
 &\equiv_{\mathrm{def}}(\lambda a.\lambda b.\lambda d.\lambda e.\,d\,a\,(b\,d\,e))\,h\,t\,c\,z\\
@@ -1046,7 +1044,7 @@ $
 &\xrightarrow{\beta}(\lambda e.\,c\,h\,(t\,c\,e))\,z\\
 &\xrightarrow{\beta}c\,h\,(t\,c\,z)
 \end{aligned}
-$
+$$
 上から順に、先頭 $h$、残り $t$、操作 $c$、初期値 $z$ を渡した。
 
 <!--
@@ -1055,7 +1053,7 @@ $
 
 ---
 
-# <span class="slide-kind exercise">演習</span>二要素のリストを畳み込む
+# <span class="slide-kind exercise">演習</span>2要素リストの畳み込み
 
 <div class="split">
 <div>
@@ -1089,7 +1087,7 @@ $(\mathrm{CONS}\,h\,t)\,c\,z\xrightarrow{\beta *}c\,h\,(t\,c\,z)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>二要素のリストを畳み込む
+# <span class="slide-kind answer">解答</span>2要素リストの畳み込み
 
 <div class="steps compact">
 <div class="step">
@@ -1098,7 +1096,7 @@ $(\mathrm{CONS}\,h\,t)\,c\,z\xrightarrow{\beta *}c\,h\,(t\,c\,z)$
 
 $(\mathrm{CONS}\,a\,(\mathrm{CONS}\,b\,\mathrm{NIL}))\,c\,z$
 
-<span class="note">二要素のリスト</span>
+<span class="note">2要素リスト</span>
 
 </div>
 <div class="step">
@@ -1181,7 +1179,7 @@ map では $g$ に $\mathrm{SUCC}$ を入れ、この $c$ と $z$ を渡す。
 
 ---
 
-# <span class="slide-kind answer">解答</span>sum（1）　リストに加算を渡す
+# <span class="slide-kind answer">解答</span>sum（1）　加算の指定
 
 <div class="steps compact">
 <div class="step">
@@ -1233,7 +1231,7 @@ $\mathrm{ADD}\,\overline{1}\,(\mathrm{ADD}\,\overline{2}\,([]\,\mathrm{ADD}\,\ov
 
 ---
 
-# <span class="slide-kind answer">解答</span>sum（2）　内側から足す
+# <span class="slide-kind answer">解答</span>sum（2）　内側からの加算
 
 <div class="steps compact">
 <div class="step">
@@ -1276,7 +1274,7 @@ $\mathrm{ADD}\,\overline{1}\,(\mathrm{ADD}\,\overline{2}\,\overline{0})$
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（1）　リストに変換を渡す
+# <span class="slide-kind answer">解答</span>map（1）　変換の指定
 
 <div class="steps compact">
 <div class="step">
@@ -1321,7 +1319,7 @@ $C_g\mathrel{:=}\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r$ は、変換し�
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（2）　空リストから積み直す
+# <span class="slide-kind answer">解答</span>map（2）　空リストからの再構成
 
 <div class="steps compact">
 <div class="step">
@@ -1366,7 +1364,7 @@ $C\mathrel{:=}C_{\mathrm{SUCC}}$ と略記した。次に内側の $C$ から適
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（3）　内側の要素を追加する
+# <span class="slide-kind answer">解答</span>map（3）　内側の要素の追加
 
 <div class="steps compact">
 <div class="step">
@@ -1384,7 +1382,7 @@ $C\,\overline{1}\,(C\,\overline{2}\,\mathrm{NIL})$
 
 $C\,\overline{1}\,(\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{2})\,\mathrm{NIL})$
 
-<span class="note">内側の $C$ の本体で $h$ に2、$r$ に空リストを渡す</span>
+<span class="note">内側の $C$ を適用</span>
 
 </div>
 <div class="step key">
@@ -1409,7 +1407,7 @@ $C\,\overline{1}\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（4）　外側の要素を追加する
+# <span class="slide-kind answer">解答</span>map（4）　外側の要素の追加
 
 <div class="steps compact">
 <div class="step">
@@ -1460,7 +1458,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind">講義</span>Leanでのチャーチリスト
+# <span class="slide-kind">Lean 導入</span>チャーチリストの表示
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-03-church-list.lean)。
 
@@ -1474,7 +1472,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>手計算した sum と map を確かめる
+# <span class="slide-kind exercise">Lean 演習</span>sumとmapの検算
 
 第3回で求めた $\mathrm{SUM}\,[\overline{1},\overline{2}]$ と $\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$ の結果を思い出し、次の行を `end Lecture03` の直前に入力せよ。
 
@@ -1487,7 +1485,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>リストの合計と要素の変換
+# <span class="slide-kind answer">Lean 解答</span>sumとmapの検算
 
 - `sum xs` は $1+(2+0)=3$ になる。
 - `map succ xs` は、各要素に1を足した `[2, 3]` になる。要素の順序は保たれる。
@@ -1500,7 +1498,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>各要素に1を足して合計する
+# <span class="slide-kind exercise">Lean 演習</span>加算と合計の順序
 
 チャーチ数のリスト $[\overline{1},\overline{2},\overline{3}]$ を `cons` と `nil` で作れ。次の二つの手順で結果を予想し、Leanで確かめよ。
 
@@ -1511,7 +1509,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>1を足す回数を数える
+# <span class="slide-kind answer">Lean 解答</span>加算と合計の順序
 
 ```lean
 def ys : ChurchList := cons one (cons two (cons three nil))

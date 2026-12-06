@@ -48,7 +48,7 @@ $$
 
 ---
 
-# <span class="slide-kind">講義</span>簡約しても同じ式に戻る項
+# <span class="slide-kind">講義</span>循環する項 $\Omega$
 
 
 $$
@@ -62,7 +62,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>捨てる引数は先に計算するか
+# <span class="slide-kind exercise">演習</span>捨てる引数の評価順序
 
 <div class="split">
 <div>
@@ -91,7 +91,7 @@ $\Omega \xrightarrow{\beta} \Omega$
 
 ---
 
-# <span class="slide-kind answer">解答</span>捨てる引数は先に計算するか
+# <span class="slide-kind answer">解答</span>捨てる引数の評価順序
 
 
 $$
@@ -103,7 +103,7 @@ $$
 
 ---
 
-# <span class="slide-kind">講義</span>再帰の呼び出し先を引数にする
+# <span class="slide-kind">講義</span>再帰と不動点
 
 再帰する関数の本体を作るとき、呼び出し先を引数として受け取る。たとえば $F$ に再帰の候補 $r$ を渡せば、$F\,r$ が階乗の一段分を表す。
 
@@ -135,7 +135,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>自己適用を一手進める
+# <span class="slide-kind exercise">演習</span>自己適用のβ簡約
 
 <div class="split">
 <div>
@@ -152,8 +152,8 @@ $W_F\,W_F$
 <aside class="ref-box">
 <h2 class="ref-title">使う定義</h2>
 
-$Y:=\lambda f.\,W_f\,W_f$  
-$W_f:=\lambda x.\,f\,(x\,x)$
+$Y\mathrel{:=}\lambda f.\,W_f\,W_f$<br>
+$W_f\mathrel{:=}\lambda x.\,f\,(x\,x)$
 
 必要なら束縛名を付け替える。
 
@@ -258,9 +258,9 @@ $Y\,F$ と $F\,(Y\,F)$ は同じ項にたどり着く。よって $Y\,F=_{\beta}
 
 ---
 
-# <span class="slide-kind">講義</span>値呼びで再帰を遅らせる
+# <span class="slide-kind">講義</span>値呼びの不動点コンビネータ $Z$
 
-値呼びで $Y\,F$ を使うと、$F$ に入る前に自己適用を繰り返す。$Z$ は自己適用を λ の本体に置き、実際の引数が来るまで待つ。
+値呼びで $Y\,F$ を使うと、$F$ の本体に進む前に自己適用を繰り返す。$Z$ は自己適用をλの本体に置き、引数が渡されるまで簡約を遅らせる。
 $$
 Z \mathrel{:=} \lambda f.\,(\lambda x.\,f\,(\lambda v.\,x\,x\,v))\,(\lambda x.\,f\,(\lambda v.\,x\,x\,v))
 $$
@@ -268,7 +268,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>Z が値として渡す引数
+# <span class="slide-kind exercise">演習</span>$Z$が渡す再帰関数
 
 <div class="split">
 <div>
@@ -299,7 +299,7 @@ F に渡る引数の外側が λ になったところで止める。ここで�
 
 ---
 
-# <span class="slide-kind answer">解答</span>Z が値として渡す引数（1）
+# <span class="slide-kind answer">解答</span>$Z$が渡す再帰関数（1）
 
 <div class="steps compact">
 <div class="step">
@@ -335,7 +335,7 @@ $H_f\mathrel{:=}\lambda x.\,f\,(\lambda v.\,x\,x\,v)$ と略記した。右の $
 
 ---
 
-# <span class="slide-kind answer">解答</span>Z が値として渡す引数（2）
+# <span class="slide-kind answer">解答</span>$Z$が渡す再帰関数（2）
 
 <div class="steps compact">
 <div class="step">
@@ -371,9 +371,9 @@ $(\lambda x.\,F\,(\lambda v.\,x\,x\,v))\,H_F$
 
 ---
 
-# <span class="slide-kind">講義</span>値呼びで分岐も遅らせる
+# <span class="slide-kind">講義</span>値呼びでの分岐の遅延
 
-第3回の if 式に計算途中の項を直接渡すと、値呼びは両方の候補を値にしようとする。
+第3回のif式を値呼びで実行するには、二つの候補がともに値になっている必要がある。
 
 計算をそれぞれ λ の本体に入れ、選ばれた方にだけダミー引数 $I$ を渡す。
 $$
@@ -401,7 +401,7 @@ $\mathrm{FAC}\mathrel{:=}Y\,F_{\mathrm{fac}}$ とすると、$\mathrm{FAC}\,\ove
 
 ---
 
-# <span class="slide-kind exercise">演習</span>階乗　3!
+# <span class="slide-kind exercise">演習</span>階乗　$3!$
 
 <div class="split">
 <div>
@@ -432,7 +432,7 @@ $\begin{aligned}\mathrm{FAC}\,\overline{n}\ =_{\beta}{}&\mathrm{MUL}\,\overline{
 
 ---
 
-# <span class="slide-kind answer">解答</span>階乗　3!（1）　0 で止まる理由
+# <span class="slide-kind answer">解答</span>階乗　$3!$（1）　基底の場合
 
 <div class="steps compact">
 <div class="step">
@@ -486,7 +486,7 @@ $Q_n\mathrel{:=}\mathrm{MUL}\,\overline{n}\,(\mathrm{FAC}\,(\mathrm{PRED}\,\over
 
 ---
 
-# <span class="slide-kind answer">解答</span>階乗　3!（2）　正の入力で展開する
+# <span class="slide-kind answer">解答</span>階乗　$3!$（2）　再帰の展開
 
 <div class="steps compact wide">
 <div class="step">
@@ -504,7 +504,7 @@ $\mathrm{FAC}\,\overline{3}$
 
 $\mathrm{MUL}\,\overline{3}\,(\mathrm{FAC}\,\overline{2})$
 
-<span class="note">0判定が偽。前者は2</span>
+<span class="note">入力3の展開（前者は2）</span>
 
 </div>
 <div class="step">
@@ -513,7 +513,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{FAC}\,\overline{2})$
 
 $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{FAC}\,\overline{1}))$
 
-<span class="note">内側の入力2を展開。前者は1</span>
+<span class="note">入力2の展開（前者は1）</span>
 
 </div>
 <div class="step key">
@@ -522,7 +522,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{FAC}\,\overli
 
 <mark class="redex">$\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overline{1}\,(\mathrm{FAC}\,\overline{0})))$</mark>
 
-<span class="note">さらに入力1を展開。前者は0</span>
+<span class="note">入力1の展開（前者は0）</span>
 
 </div>
 </div>
@@ -531,7 +531,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{FAC}\,\overli
 
 ---
 
-# <span class="slide-kind answer">解答</span>階乗　3!（3）　内側の積から値を求める
+# <span class="slide-kind answer">解答</span>階乗　$3!$（3）　内側の積の計算
 
 <div class="steps compact wide">
 <div class="step">
@@ -595,7 +595,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>フィボナッチ数　F₄
+# <span class="slide-kind exercise">演習</span>フィボナッチ数　$F_4$
 
 <div class="split">
 <div>
@@ -625,7 +625,7 @@ F₄ の下に F₃ と F₂ を書き、F₃ の下にも F₂ が現れると�
 
 ---
 
-# <span class="slide-kind answer">解答</span>フィボナッチ数（1）　4 からの呼び出し
+# <span class="slide-kind answer">解答</span>フィボナッチ数　$F_4$（1）　再帰呼び出し
 
 <div class="steps compact">
 <div class="step">
@@ -661,7 +661,7 @@ $\mathrm{FIB}\,\overline{2}$ が二か所に現れる。同じ値を再利用す
 
 ---
 
-# <span class="slide-kind answer">解答</span>フィボナッチ数（2）　基底から戻る
+# <span class="slide-kind answer">解答</span>フィボナッチ数　$F_4$（2）　基底からの計算
 
 
 $$
@@ -678,7 +678,7 @@ $$
 
 ---
 
-# <span class="slide-kind">講義</span>式の合成として処理を書く
+# <span class="slide-kind">講義</span>第4回のまとめ
 
 チャーチ数では適用する操作を、リストでは畳み込む操作を、再帰では呼び出し先を関数として渡した。
 
@@ -686,7 +686,7 @@ $$
 
 ---
 
-# <span class="slide-kind">講義</span>Leanでの簡約順序
+# <span class="slide-kind">Lean 導入</span>簡約順序の指定
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-04-evaluation.lean)。
 
@@ -696,7 +696,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>捨てる引数の簡約を確かめる
+# <span class="slide-kind exercise">Lean 演習</span>評価戦略による停止性の違い
 
 `discard` は講義で手計算した $(\lambda x.\lambda u.\,u)\,\Omega$ である。各方式が最初にどこを簡約するかを規則に沿って説明せよ。各行を `end Lecture04` の直前に入力せよ。
 
@@ -709,31 +709,29 @@ $$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>引数を捨てる場合と先に簡約する場合
+# <span class="slide-kind answer">Lean 解答</span>評価戦略による停止性の違い
 
 - 正規順序は式全体を一手で簡約し、`λ u. u` に到達する。
 - 値呼びは引数の $\Omega$ を先に簡約する。毎回同じ項に戻り、3手で演習用コードの上限に達する。
 
-値呼びが停止しない理由は、一手進めるたびに同じ項に戻り、同じ箇所がまた選ばれるためである。
+一手進めても元の項に戻り、同じ箇所が繰り返し選ばれるため、値呼びでは停止しない。
 
 ---
 
 # <span class="slide-kind exercise">Lean 演習</span>階乗とフィボナッチ数の計算
 
-手計算した $3!$ と $F_4$ を確かめる。`lc[{FAC} {THREE}]` は $\mathrm{FAC}\,\overline{3}$ を表す。`evalNat` は正規順序で簡約し、結果を自然数として表示する。
-
-`50000` は簡約回数の上限である。5万手で正規形に達しなければ、上限に達したことを表示する。
+`lc[{FAC} {THREE}]`は $\mathrm{FAC}\,\overline{3}$ を表す。`evalNat`は正規順序で簡約し、結果を自然数で表示する。`50000`手で正規形に達しなければ上限到達を表示する。
 
 ```lean
 #eval evalNat 50000 lc[{FAC} {THREE}]
 #eval evalNat 50000 lc[{FIB} {FOUR}]
 ```
 
-次に、式の引数を変更して $4!$ と $F_5$ を求めよ。`FOUR` と `FIVE` は演習用コードで定義してある。
+まず手計算の $3!$ と $F_4$ を確かめよ。次に引数を`FOUR`と`FIVE`に変え、$4!$ と $F_5$ を求めよ。
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>計算結果を再帰式と照合する
+# <span class="slide-kind answer">Lean 解答</span>階乗とフィボナッチ数の計算
 
 手計算と同じく、$3!=6$、$F_4=3$ になる。
 
