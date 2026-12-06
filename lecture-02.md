@@ -965,19 +965,6 @@ $C\,S\,K$
 
 ---
 
-<!-- header: "第2回 › まとめ" -->
-
-# <span class="slide-kind">講義</span>第2回のまとめ
-
-1. **コンビネータとSKI**　有限個の規則で引数の選択と複製を表した。
-2. **λの除去**　ブラケット抽象で閉じたλ項をSとKの式に変換できる。
-3. **イオタコンビネータ**　イオタと適用だけでSとKを組み立てた。
-4. **Leanでの検算**　一手の簡約候補を確かめ、イオタだけの式を簡約する。
-
-次回は、この書き換えで真偽値やリストを組み立てる。
-
----
-
 <!-- _header: "" -->
 <!-- _class: section -->
 
@@ -985,12 +972,13 @@ $C\,S\,K$
 
 # Leanでの検算
 
-- 4.1 一手の簡約候補
-- 4.2 イオタによる恒等関数
+- 4.1 SKI項の入力と簡約
+- 4.2 一手の簡約候補
+- 4.3 イオタによる恒等関数
 
 ---
 
-<!-- header: "第2回 › 4. Leanでの検算 › 4.1 一手の簡約候補" -->
+<!-- header: "第2回 › 4. Leanでの検算 › 4.1 SKI項の入力と簡約" -->
 
 
 # <span class="slide-kind">Lean 導入</span>SKI項の入力と簡約
@@ -1009,7 +997,10 @@ $C\,S\,K$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習 4.1</span>一手の簡約候補
+<!-- header: "第2回 › 4. Leanでの検算 › 4.2 一手の簡約候補" -->
+
+
+# <span class="slide-kind exercise">Lean 演習 4.2</span>一手の簡約候補
 
 一手で進める候補を予想し、各行を `end Lecture02` の直前に入力せよ。
 
@@ -1022,7 +1013,7 @@ $C\,S\,K$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答 4.1</span>一手の簡約候補
+# <span class="slide-kind answer">Lean 解答 4.2</span>一手の簡約候補
 
 $K\,(I\,a)\,b$ の候補は `["I a", "K a b"]` である。
 
@@ -1033,10 +1024,10 @@ $S\,I\,I\,a$ の候補は `["I a (I a)"]` である。$S$ の規則によって�
 
 ---
 
-<!-- header: "第2回 › 4. Leanでの検算 › 4.2 イオタによる恒等関数" -->
+<!-- header: "第2回 › 4. Leanでの検算 › 4.3 イオタによる恒等関数" -->
 
 
-# <span class="slide-kind exercise">Lean 演習 4.2</span>イオタによる恒等関数の構成
+# <span class="slide-kind exercise">Lean 演習 4.3</span>イオタによる恒等関数の構成
 
 講義で作った $C$ と $D$ を使い、$D\,C\,C\,a$ の結果を予想せよ。
 
@@ -1050,7 +1041,7 @@ $S$ が $a$ を複製する手と、$K$ が片方を捨てる手を探せ。
 
 ---
 
-# <span class="slide-kind answer">Lean 解答 4.2</span>イオタによる恒等関数の構成
+# <span class="slide-kind answer">Lean 解答 4.3</span>イオタによる恒等関数の構成
 
 $D$ は $S$ に、$C$ は $K$ に簡約できる。手計算で確かめた $S\,K\,K\,a$ と同じく、結果は $a$ になる。
 
@@ -1061,5 +1052,18 @@ $$
 Leanの表示では $C$ がイオタの式に展開されている。この一手で $a$ が二か所に現れ、最後の $K\,a\,(C\,a)\to a$ で右側が捨てられる。
 
 <!-- 実演: node lecture-demo.mjs でイオタ演習の簡約列を一手ずつ確認できる。 -->
+
+---
+
+<!-- header: "第2回 › まとめ" -->
+
+# <span class="slide-kind">講義</span>第2回のまとめ
+
+1. **コンビネータとSKI**　有限個の規則で引数の選択と複製を表した。
+2. **λの除去**　ブラケット抽象で閉じたλ項をSとKの式に変換できる。
+3. **イオタコンビネータ**　イオタと適用だけでSとKを組み立てた。
+4. **Leanでの検算**　簡約候補を列挙し、イオタだけの式を簡約した。
+
+次回は、この書き換えで真偽値やリストを組み立てる。
 
 <!-- 参考: Selinger §5.2, https://arxiv.org/abs/0804.3434 / Ben Lynn, Crazy L, https://theory.stanford.edu/~blynn/lambda/crazyl.html -->
