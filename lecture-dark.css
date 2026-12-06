@@ -39,6 +39,43 @@ section h2 {
   font-size: 1.04em;
 }
 
+section:has(> header) {
+  padding-top: 60px;
+}
+
+section header {
+  color: var(--slide-muted);
+  font-size: 19px;
+  left: 64px;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  right: 64px;
+  top: 18px;
+}
+
+section.section {
+  justify-content: center;
+}
+
+section.section .section-num {
+  color: var(--slide-accent);
+  font-size: 0.9em;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+section.section h1 {
+  border-bottom: 0;
+  font-size: 1.7em;
+  margin: 0 0 24px;
+  padding-bottom: 0;
+}
+
+section.section > ul {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
 section p,
 section ul,
 section ol {

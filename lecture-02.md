@@ -38,6 +38,48 @@ $$
 
 ---
 
+<!-- _header: "" -->
+
+# 第2回の見通し
+
+<div class="split">
+<div>
+
+## 今回理解したい点
+
+- S・K・Iの簡約規則で、変数を含まない式を計算する
+- ブラケット抽象で、閉じたλ項をコンビネータの式に変換する
+- イオタの適用だけでKとSを組み立てる
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">今回の構成</h2>
+
+1. コンビネータとSKI
+2. λの除去
+3. イオタコンビネータ
+4. Leanでの検算
+
+</aside>
+</div>
+
+---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第1章</p>
+
+# コンビネータとSKI
+
+- 1.1 閉じた項
+- 1.2 SKIの規則と簡約
+
+---
+
+<!-- header: "第2回 › 1. コンビネータとSKI › 1.1 閉じた項" -->
+
+
 # <span class="slide-kind">講義</span>閉じた λ項
 
 自由変数が一つもない λ項を**閉じた項**、またはこの講義では**コンビネータ**と呼ぶ。
@@ -48,7 +90,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>自由変数を探す
+# <span class="slide-kind exercise">演習 1.1</span>自由変数を探す
 
 <div class="split">
 <div>
@@ -76,13 +118,16 @@ $\lambda x.\lambda y.\,x\,y$
 
 ---
 
-# <span class="slide-kind answer">解答</span>自由変数を探す
+# <span class="slide-kind answer">解答 1.1</span>自由変数を探す
 
 $\lambda x.\,x\,y$ では $y$ が自由である。$x$ は束縛されている。
 
 $\lambda x.\lambda y.\,x\,y$ では $x$ と $y$ の両方が束縛されている。こちらが閉じた項である。
 
 ---
+
+<!-- header: "第2回 › 1. コンビネータとSKI › 1.2 SKIの規則と簡約" -->
+
 
 # <span class="slide-kind">講義</span>λ項としての $I$ と $K$
 
@@ -128,7 +173,7 @@ $S\,x\,y\,z\to x\,z\,(y\,z)$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>簡約できる部分を選ぶ
+# <span class="slide-kind exercise">演習 1.2-1</span>簡約できる部分を選ぶ
 
 <div class="split">
 <div>
@@ -161,7 +206,7 @@ $S\,x\,y\,z\to x\,z\,(y\,z)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>簡約できる部分を選ぶ（1）
+# <span class="slide-kind answer">解答 1.2-1</span>簡約できる部分を選ぶ（1）
 
 <div class="steps compact">
 <div class="step">
@@ -195,7 +240,7 @@ $K\,(I\,a)\,b$
 
 ---
 
-# <span class="slide-kind answer">解答</span>簡約できる部分を選ぶ（2）
+# <span class="slide-kind answer">解答 1.2-1</span>簡約できる部分を選ぶ（2）
 
 <div class="steps compact">
 <div class="step">
@@ -222,7 +267,7 @@ $S\,f\,g\,a$
 
 ---
 
-# <span class="slide-kind answer">解答</span>簡約できる部分を選ぶ（3）
+# <span class="slide-kind answer">解答 1.2-1</span>簡約できる部分を選ぶ（3）
 
 <div class="steps compact">
 <div class="step">
@@ -249,7 +294,7 @@ $S$ の第3引数がないので、ここで止まる。
 
 ---
 
-# <span class="slide-kind exercise">演習</span>複製と恒等
+# <span class="slide-kind exercise">演習 1.2-2</span>複製と恒等
 
 <div class="split">
 <div>
@@ -281,7 +326,7 @@ $S\,x\,y\,z\to x\,z\,(y\,z)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>複製と恒等（1）
+# <span class="slide-kind answer">解答 1.2-2</span>複製と恒等（1）
 
 <div class="steps">
 <div class="step">
@@ -324,7 +369,7 @@ $a\,(I\,a)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>複製と恒等（2）
+# <span class="slide-kind answer">解答 1.2-2</span>複製と恒等（2）
 
 <div class="steps">
 <div class="step">
@@ -360,6 +405,21 @@ $S\,K\,K$ はどの引数もそのまま返す。$I$ の働きを $S$ と $K$ �
 
 ---
 
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第2章</p>
+
+# λの除去
+
+- 2.1 ブラケット抽象
+- 2.2 SKへの変換
+
+---
+
+<!-- header: "第2回 › 2. λの除去 › 2.1 ブラケット抽象" -->
+
+
 # <span class="slide-kind">講義</span>λ を取り除くブラケット抽象
 
 $[x]M$ は $\lambda x.\,M$ と同じ働きをする式を表す。$M$ は変数、コンビネータ、適用からなる。上から順に当てはまる規則を使う。
@@ -374,7 +434,7 @@ $[x](M\,N) \mathrel{:=} S\,([x]M)\,([x]N)$　それ以外の適用。
 
 ---
 
-# <span class="slide-kind exercise">演習</span>自己適用から λ を取り除く
+# <span class="slide-kind exercise">演習 2.1</span>自己適用から λ を取り除く
 
 <div class="split">
 <div>
@@ -402,7 +462,7 @@ $[x](M\,N) \mathrel{:=} S\,([x]M)\,([x]N)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>自己適用から λ を取り除く
+# <span class="slide-kind answer">解答 2.1</span>自己適用から λ を取り除く
 
 <div class="steps">
 <div class="step">
@@ -447,6 +507,9 @@ $S\,I\,([x]x)$
 
 ---
 
+<!-- header: "第2回 › 2. λの除去 › 2.2 SKへの変換" -->
+
+
 # <span class="slide-kind">講義</span>閉じた λ項から SK へ
 
 内側の λ から順にブラケット抽象を適用すると、束縛されていた変数が消える。閉じた λ項では最後に自由変数も残らない。
@@ -458,6 +521,21 @@ $I$ の代わりに $S\,K\,K$ を使えば、閉じた λ項の計算を $S$ と
 -->
 
 ---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第3章</p>
+
+# イオタコンビネータ
+
+- 3.1 自己適用
+- 3.2 KとSの構成
+
+---
+
+<!-- header: "第2回 › 3. イオタコンビネータ › 3.1 自己適用" -->
+
 
 # <span class="slide-kind">講義</span>イオタコンビネータ
 
@@ -473,7 +551,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>イオタを自分自身に適用する
+# <span class="slide-kind exercise">演習 3.1</span>イオタを自分自身に適用する
 
 <div class="split">
 <div>
@@ -504,7 +582,7 @@ $S\,x\,y\,z\to x\,z\,(y\,z)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>イオタを自分自身に適用する（1）
+# <span class="slide-kind answer">解答 3.1</span>イオタを自分自身に適用する（1）
 
 <div class="steps">
 <div class="step">
@@ -549,7 +627,7 @@ $S\,S\,K\,K$
 
 ---
 
-# <span class="slide-kind answer">解答</span>イオタを自分自身に適用する（2）
+# <span class="slide-kind answer">解答 3.1</span>イオタを自分自身に適用する（2）
 
 <div class="steps">
 <div class="step">
@@ -589,6 +667,9 @@ $\iota\,\iota$ は、引数を一つ渡したときに $I$ と同じ働きをす
 
 ---
 
+<!-- header: "第2回 › 3. イオタコンビネータ › 3.2 KとSの構成" -->
+
+
 # <span class="slide-kind">講義</span>イオタを重ねる記法
 
 前の演習の結果を $A$ と呼び、イオタを一つずつ足す。
@@ -599,7 +680,7 @@ $A\,a\xrightarrow{*}a$ を任意の $a$ について使える。$\xrightarrow{*}
 
 ---
 
-# <span class="slide-kind exercise">演習</span>イオタをもう一つ重ねる
+# <span class="slide-kind exercise">演習 3.2-1</span>イオタをもう一つ重ねる
 
 <div class="split">
 <div>
@@ -630,7 +711,7 @@ $B\mathrel{:=}\iota\,A,\quad A\,a\xrightarrow{*}a$
 
 ---
 
-# <span class="slide-kind answer">解答</span>イオタをもう一つ重ねる（1）
+# <span class="slide-kind answer">解答 3.2-1</span>イオタをもう一つ重ねる（1）
 
 <div class="steps compact">
 <div class="step">
@@ -673,7 +754,7 @@ $\iota\,S\,K\,S\,K$
 
 ---
 
-# <span class="slide-kind answer">解答</span>イオタをもう一つ重ねる（2）
+# <span class="slide-kind answer">解答 3.2-1</span>イオタをもう一つ重ねる（2）
 
 <div class="steps compact">
 <div class="step">
@@ -727,7 +808,7 @@ $S\,K\,(K\,K)\,S\,K$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>イオタによる $K$ の構成
+# <span class="slide-kind exercise">演習 3.2-2</span>イオタによる $K$ の構成
 
 <div class="split">
 <div>
@@ -758,7 +839,7 @@ $C\mathrel{:=}\iota\,B,\quad B\xrightarrow{*}S\,K$
 
 ---
 
-# <span class="slide-kind answer">解答</span>イオタによる $K$ の構成
+# <span class="slide-kind answer">解答 3.2-2</span>イオタによる $K$ の構成
 
 <div class="steps compact">
 <div class="step">
@@ -810,7 +891,7 @@ $S\,K\,S\,K$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>イオタによる $S$ の構成
+# <span class="slide-kind exercise">演習 3.2-3</span>イオタによる $S$ の構成
 
 <div class="split wide-target">
 <div>
@@ -841,7 +922,7 @@ $D\mathrel{:=}\iota\,C,\quad C\xrightarrow{*}K$
 
 ---
 
-# <span class="slide-kind answer">解答</span>イオタによる $S$ の構成
+# <span class="slide-kind answer">解答 3.2-3</span>イオタによる $S$ の構成
 
 <div class="steps">
 <div class="step">
@@ -884,15 +965,33 @@ $C\,S\,K$
 
 ---
 
+<!-- header: "第2回 › まとめ" -->
+
 # <span class="slide-kind">講義</span>第2回のまとめ
 
-閉じた λ項の計算は $S$ と $K$ で表せる。その二つも、実際にイオタと適用だけで組み立てた。
-
-**有限の項を、有限個の規則で書き換える。** これで λ計算が表せる範囲の計算を記述できる。
+1. **コンビネータとSKI**　有限個の規則で引数の選択と複製を表した。
+2. **λの除去**　ブラケット抽象で閉じたλ項をSとKの式に変換できる。
+3. **イオタコンビネータ**　イオタと適用だけでSとKを組み立てた。
+4. **Leanでの検算**　一手の簡約候補を確かめ、イオタだけの式を簡約する。
 
 次回は、この書き換えで真偽値やリストを組み立てる。
 
 ---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第4章</p>
+
+# Leanでの検算
+
+- 4.1 一手の簡約候補
+- 4.2 イオタによる恒等関数
+
+---
+
+<!-- header: "第2回 › 4. Leanでの検算 › 4.1 一手の簡約候補" -->
+
 
 # <span class="slide-kind">Lean 導入</span>SKI項の入力と簡約
 
@@ -910,7 +1009,7 @@ $C\,S\,K$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>一手の簡約候補
+# <span class="slide-kind exercise">Lean 演習 4.1</span>一手の簡約候補
 
 一手で進める候補を予想し、各行を `end Lecture02` の直前に入力せよ。
 
@@ -923,7 +1022,7 @@ $C\,S\,K$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>一手の簡約候補
+# <span class="slide-kind answer">Lean 解答 4.1</span>一手の簡約候補
 
 $K\,(I\,a)\,b$ の候補は `["I a", "K a b"]` である。
 
@@ -934,7 +1033,10 @@ $S\,I\,I\,a$ の候補は `["I a (I a)"]` である。$S$ の規則によって�
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>イオタによる恒等関数の構成
+<!-- header: "第2回 › 4. Leanでの検算 › 4.2 イオタによる恒等関数" -->
+
+
+# <span class="slide-kind exercise">Lean 演習 4.2</span>イオタによる恒等関数の構成
 
 講義で作った $C$ と $D$ を使い、$D\,C\,C\,a$ の結果を予想せよ。
 
@@ -948,7 +1050,7 @@ $S$ が $a$ を複製する手と、$K$ が片方を捨てる手を探せ。
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>イオタによる恒等関数の構成
+# <span class="slide-kind answer">Lean 解答 4.2</span>イオタによる恒等関数の構成
 
 $D$ は $S$ に、$C$ は $K$ に簡約できる。手計算で確かめた $S\,K\,K\,a$ と同じく、結果は $a$ になる。
 

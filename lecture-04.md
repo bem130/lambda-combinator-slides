@@ -38,6 +38,48 @@ $$
 
 ---
 
+<!-- _header: "" -->
+
+# 第4回の見通し
+
+<div class="split">
+<div>
+
+## 今回理解したい点
+
+- 正規順序と値呼びで簡約箇所を選び、停止するかを調べる
+- YとZを使って再帰の呼び出し先を組み立てる
+- 値呼びで再帰と分岐の評価を遅らせる理由を説明する
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">今回の構成</h2>
+
+1. 評価戦略と停止性
+2. 不動点コンビネータと再帰
+3. 再帰関数の計算
+4. Leanでの検算
+
+</aside>
+</div>
+
+---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第1章</p>
+
+# 評価戦略と停止性
+
+- 1.1 正規順序と値呼び
+- 1.2 循環する項Ω
+
+---
+
+<!-- header: "第4回 › 1. 評価戦略と停止性 › 1.1 正規順序と値呼び" -->
+
+
 # <span class="slide-kind">講義</span>簡約箇所の選び方
 
 **正規順序**は、外側を先に調べ、左右の部分項では左から調べて、最初に見つかった β簡約箇所を選ぶ。必要なら λ の本体にも入る。
@@ -47,6 +89,9 @@ $$
 β簡約できる箇所が残っていないλ項を**正規形**と呼ぶ。
 
 ---
+
+<!-- header: "第4回 › 1. 評価戦略と停止性 › 1.2 循環する項Ω" -->
+
 
 # <span class="slide-kind">講義</span>循環する項 $\Omega$
 
@@ -62,7 +107,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>捨てる引数の評価順序
+# <span class="slide-kind exercise">演習 1.2</span>捨てる引数の評価順序
 
 <div class="split">
 <div>
@@ -91,7 +136,7 @@ $\Omega \xrightarrow{\beta} \Omega$
 
 ---
 
-# <span class="slide-kind answer">解答</span>捨てる引数の評価順序
+# <span class="slide-kind answer">解答 1.2</span>捨てる引数の評価順序
 
 
 $$
@@ -102,6 +147,22 @@ $$
 **値呼び**では、引数の $\Omega$ が値になるまで簡約する。毎回同じ形に戻るので、この適用は終わらない。
 
 ---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第2章</p>
+
+# 不動点コンビネータと再帰
+
+- 2.1 正規順序とY
+- 2.2 値呼びとZ
+- 2.3 分岐の遅延
+
+---
+
+<!-- header: "第4回 › 2. 不動点コンビネータと再帰 › 2.1 正規順序とY" -->
+
 
 # <span class="slide-kind">講義</span>再帰と不動点
 
@@ -135,7 +196,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>自己適用のβ簡約
+# <span class="slide-kind exercise">演習 2.1</span>自己適用のβ簡約
 
 <div class="split">
 <div>
@@ -166,7 +227,7 @@ $W_f\mathrel{:=}\lambda x.\,f\,(x\,x)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>自己適用のβ簡約
+# <span class="slide-kind answer">解答 2.1</span>自己適用のβ簡約
 
 <div class="steps compact">
 <div class="step">
@@ -218,7 +279,7 @@ $(\lambda x.\,F\,(x\,x))\,W_F$
 
 ---
 
-# <span class="slide-kind answer">補足</span>不動点の式の右辺
+# <span class="slide-kind answer">補足 2.1</span>不動点の式の右辺
 
 <div class="steps compact">
 <div class="step">
@@ -258,6 +319,9 @@ $Y\,F$ と $F\,(Y\,F)$ は同じ項にたどり着く。よって $Y\,F=_{\beta}
 
 ---
 
+<!-- header: "第4回 › 2. 不動点コンビネータと再帰 › 2.2 値呼びとZ" -->
+
+
 # <span class="slide-kind">講義</span>値呼びの不動点コンビネータ $Z$
 
 値呼びで $Y\,F$ を使うと、$F$ の本体に進む前に自己適用を繰り返す。$Z$ は自己適用をλの本体に置き、引数が渡されるまで簡約を遅らせる。
@@ -268,7 +332,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>$Z$が渡す再帰関数
+# <span class="slide-kind exercise">演習 2.2</span>$Z$が渡す再帰関数
 
 <div class="split">
 <div>
@@ -299,7 +363,7 @@ F に渡る引数の外側が λ になったところで止める。ここで�
 
 ---
 
-# <span class="slide-kind answer">解答</span>$Z$が渡す再帰関数（1）
+# <span class="slide-kind answer">解答 2.2</span>$Z$が渡す再帰関数（1）
 
 <div class="steps compact">
 <div class="step">
@@ -335,7 +399,7 @@ $H_f\mathrel{:=}\lambda x.\,f\,(\lambda v.\,x\,x\,v)$ と略記した。右の $
 
 ---
 
-# <span class="slide-kind answer">解答</span>$Z$が渡す再帰関数（2）
+# <span class="slide-kind answer">解答 2.2</span>$Z$が渡す再帰関数（2）
 
 <div class="steps compact">
 <div class="step">
@@ -371,6 +435,9 @@ $(\lambda x.\,F\,(\lambda v.\,x\,x\,v))\,H_F$
 
 ---
 
+<!-- header: "第4回 › 2. 不動点コンビネータと再帰 › 2.3 分岐の遅延" -->
+
+
 # <span class="slide-kind">講義</span>値呼びでの分岐の遅延
 
 第3回のif式を値呼びで実行するには、二つの候補がともに値になっている必要がある。
@@ -387,6 +454,21 @@ if の二つの候補をそのまま渡す場合と、λ で包んで渡す場�
 
 ---
 
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第3章</p>
+
+# 再帰関数の計算
+
+- 3.1 階乗
+- 3.2 フィボナッチ数
+
+---
+
+<!-- header: "第4回 › 3. 再帰関数の計算 › 3.1 階乗" -->
+
+
 # <span class="slide-kind">講義</span>階乗の再帰式
 
 自然数の階乗は、$0!=1$ と $n!=n\cdot(n-1)!\ (n>0)$ で定義する。
@@ -401,7 +483,7 @@ $\mathrm{FAC}\mathrel{:=}Y\,F_{\mathrm{fac}}$ とすると、$\mathrm{FAC}\,\ove
 
 ---
 
-# <span class="slide-kind exercise">演習</span>階乗　$3!$
+# <span class="slide-kind exercise">演習 3.1</span>階乗　$3!$
 
 <div class="split">
 <div>
@@ -432,7 +514,7 @@ $\begin{aligned}\mathrm{FAC}\,\overline{n}\ =_{\beta}{}&\mathrm{MUL}\,\overline{
 
 ---
 
-# <span class="slide-kind answer">解答</span>階乗　$3!$（1）　基底の場合
+# <span class="slide-kind answer">解答 3.1</span>階乗　$3!$（1）　基底の場合
 
 <div class="steps compact">
 <div class="step">
@@ -486,7 +568,7 @@ $Q_n\mathrel{:=}\mathrm{MUL}\,\overline{n}\,(\mathrm{FAC}\,(\mathrm{PRED}\,\over
 
 ---
 
-# <span class="slide-kind answer">解答</span>階乗　$3!$（2）　再帰の展開
+# <span class="slide-kind answer">解答 3.1</span>階乗　$3!$（2）　再帰の展開
 
 <div class="steps compact wide">
 <div class="step">
@@ -531,7 +613,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{FAC}\,\overli
 
 ---
 
-# <span class="slide-kind answer">解答</span>階乗　$3!$（3）　内側の積の計算
+# <span class="slide-kind answer">解答 3.1</span>階乗　$3!$（3）　内側の積の計算
 
 <div class="steps compact wide">
 <div class="step">
@@ -583,6 +665,9 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,\overline{1})$
 
 ---
 
+<!-- header: "第4回 › 3. 再帰関数の計算 › 3.2 フィボナッチ数" -->
+
+
 # <span class="slide-kind">講義</span>フィボナッチ数の再帰式
 
 通常の再帰式は $F_0=0$、$F_1=1$、$F_n=F_{n-1}+F_{n-2}\ (n\ge 2)$ である。
@@ -595,7 +680,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>フィボナッチ数　$F_4$
+# <span class="slide-kind exercise">演習 3.2</span>フィボナッチ数　$F_4$
 
 <div class="split">
 <div>
@@ -625,7 +710,7 @@ F₄ の下に F₃ と F₂ を書き、F₃ の下にも F₂ が現れると�
 
 ---
 
-# <span class="slide-kind answer">解答</span>フィボナッチ数　$F_4$（1）　再帰呼び出し
+# <span class="slide-kind answer">解答 3.2</span>フィボナッチ数　$F_4$（1）　再帰呼び出し
 
 <div class="steps compact">
 <div class="step">
@@ -661,7 +746,7 @@ $\mathrm{FIB}\,\overline{2}$ が二か所に現れる。同じ値を再利用す
 
 ---
 
-# <span class="slide-kind answer">解答</span>フィボナッチ数　$F_4$（2）　基底からの計算
+# <span class="slide-kind answer">解答 3.2</span>フィボナッチ数　$F_4$（2）　基底からの計算
 
 
 $$
@@ -678,13 +763,33 @@ $$
 
 ---
 
+<!-- header: "第4回 › まとめ" -->
+
 # <span class="slide-kind">講義</span>第4回のまとめ
 
-チャーチ数では適用する操作を、リストでは畳み込む操作を、再帰では呼び出し先を関数として渡した。
+1. **評価戦略と停止性**　簡約箇所の選び方で、同じ項でも停止するかが変わる。
+2. **不動点コンビネータと再帰**　Yで再帰を作り、値呼びではZと分岐の遅延を使う。
+3. **再帰関数の計算**　階乗とフィボナッチ数の再帰式をλ項で表した。
+4. **Leanでの検算**　簡約列と、階乗・フィボナッチ数の値を確かめる。
 
-普段のコードでも、「入力をどう変換し、その結果を次のどの関数に渡すか」を式として組み立てられる。
+チャーチ数には操作、リストには畳み込み方、再帰には呼び出し先を関数として渡した。
 
 ---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第4章</p>
+
+# Leanでの検算
+
+- 4.1 簡約順序と停止性
+- 4.2 階乗とフィボナッチ数
+
+---
+
+<!-- header: "第4回 › 4. Leanでの検算 › 4.1 簡約順序と停止性" -->
+
 
 # <span class="slide-kind">Lean 導入</span>簡約順序の指定
 
@@ -696,7 +801,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>評価戦略による停止性の違い
+# <span class="slide-kind exercise">Lean 演習 4.1</span>評価戦略による停止性の違い
 
 `discard` は講義で手計算した $(\lambda x.\lambda u.\,u)\,\Omega$ である。各方式が最初にどこを簡約するかを規則に沿って説明せよ。各行を `end Lecture04` の直前に入力せよ。
 
@@ -709,7 +814,7 @@ $$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>評価戦略による停止性の違い
+# <span class="slide-kind answer">Lean 解答 4.1</span>評価戦略による停止性の違い
 
 - 正規順序は式全体を一手で簡約し、`λ u. u` に到達する。
 - 値呼びは引数の $\Omega$ を先に簡約する。毎回同じ項に戻り、3手で演習用コードの上限に達する。
@@ -718,7 +823,10 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>階乗とフィボナッチ数の計算
+<!-- header: "第4回 › 4. Leanでの検算 › 4.2 階乗とフィボナッチ数" -->
+
+
+# <span class="slide-kind exercise">Lean 演習 4.2</span>階乗とフィボナッチ数の計算
 
 `lc[{FAC} {THREE}]`は $\mathrm{FAC}\,\overline{3}$ を表す。`evalNat`は正規順序で簡約し、結果を自然数で表示する。`50000`手で正規形に達しなければ上限到達を表示する。
 
@@ -731,7 +839,7 @@ $$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>階乗とフィボナッチ数の計算
+# <span class="slide-kind answer">Lean 解答 4.2</span>階乗とフィボナッチ数の計算
 
 手計算と同じく、$3!=6$、$F_4=3$ になる。
 

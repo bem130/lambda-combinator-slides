@@ -37,6 +37,48 @@ $K$ は二つの候補から第1引数を選ぶ。第2引数を選ぶ関数も�
 
 ---
 
+<!-- _header: "" -->
+
+# 第3回の見通し
+
+<div class="split">
+<div>
+
+## 今回理解したい点
+
+- 真偽値、順序対、リストを関数で表し、それぞれの引数の役割を説明する
+- 順序対を更新して前者関数を作り、自然数の減算に使う
+- 右畳み込みでリストの合計と各要素の変換を行う
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">今回の構成</h2>
+
+1. 真偽値と分岐
+2. 組と自然数の操作
+3. リストと畳み込み
+4. Leanでの検算
+
+</aside>
+</div>
+
+---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第1章</p>
+
+# 真偽値と分岐
+
+- 1.1 チャーチブール
+- 1.2 if式
+
+---
+
+<!-- header: "第3回 › 1. 真偽値と分岐 › 1.1 チャーチブール" -->
+
+
 # <span class="slide-kind">講義</span>真偽値は二択
 
 真偽値を、二つの候補から一つを選ぶ関数として表す。この表現を**チャーチブール**と呼ぶ。
@@ -46,7 +88,7 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>真と偽の選び方
+# <span class="slide-kind exercise">演習 1.1</span>真と偽の選び方
 
 <div class="split">
 <div>
@@ -75,7 +117,7 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 
 ---
 
-# <span class="slide-kind answer">解答</span>真と偽の選び方（1）
+# <span class="slide-kind answer">解答 1.1</span>真と偽の選び方（1）
 
 <div class="steps compact">
 <div class="step">
@@ -118,7 +160,7 @@ $(\lambda x.\lambda y.\,x)\,a\,b$
 
 ---
 
-# <span class="slide-kind answer">解答</span>真と偽の選び方（2）
+# <span class="slide-kind answer">解答 1.1</span>真と偽の選び方（2）
 
 <div class="steps compact">
 <div class="step">
@@ -161,6 +203,9 @@ $(\lambda y.\,y)\,b$
 
 ---
 
+<!-- header: "第3回 › 1. 真偽値と分岐 › 1.2 if式" -->
+
+
 # <span class="slide-kind">講義</span>if 式
 
 条件の真偽値に二つの候補を渡す。
@@ -173,7 +218,7 @@ $t$ が真の場合の候補、$f$ が偽の場合の候補である。
 
 ---
 
-# <span class="slide-kind exercise">演習</span>偽の場合のif式
+# <span class="slide-kind exercise">演習 1.2</span>偽の場合のif式
 
 <div class="split">
 <div>
@@ -201,7 +246,7 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 
 ---
 
-# <span class="slide-kind answer">解答</span>偽の場合のif式（1）　条件の適用
+# <span class="slide-kind answer">解答 1.2</span>偽の場合のif式（1）　条件の適用
 
 <div class="steps compact">
 <div class="step">
@@ -253,7 +298,7 @@ $(\lambda f.\,\mathrm{FALSE}\,u\,f)\,v$
 
 ---
 
-# <span class="slide-kind answer">解答</span>偽の場合のif式（2）　候補の選択
+# <span class="slide-kind answer">解答 1.2</span>偽の場合のif式（2）　候補の選択
 
 <div class="steps compact">
 <div class="step">
@@ -296,6 +341,23 @@ $(\lambda x.\lambda y.\,y)\,u\,v$
 
 ---
 
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第2章</p>
+
+# 組と自然数の操作
+
+- 2.1 順序対
+- 2.2 前者関数
+- 2.3 減算
+- 2.4 0判定
+
+---
+
+<!-- header: "第3回 › 2. 組と自然数の操作 › 2.1 順序対" -->
+
+
 # <span class="slide-kind">講義</span>順序対
 
 順序対を表す関数は、取り出しに使う関数 $k$ を受け取り、要素 $a$、$b$ をこの順に $k$ に渡す。
@@ -309,7 +371,7 @@ $\mathrm{SND} \mathrel{:=} \lambda p.\,p\,\mathrm{FALSE}$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>順序対から第2要素を取り出す
+# <span class="slide-kind exercise">演習 2.1</span>順序対から第2要素を取り出す
 
 <div class="split">
 <div>
@@ -338,7 +400,7 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 
 ---
 
-# <span class="slide-kind answer">解答</span>順序対から第2要素を取り出す（1）
+# <span class="slide-kind answer">解答 2.1</span>順序対から第2要素を取り出す（1）
 
 <div class="steps compact">
 <div class="step">
@@ -381,7 +443,7 @@ $(\mathrm{PAIR}\,a\,b)\,\mathrm{FALSE}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>順序対から第2要素を取り出す（2）
+# <span class="slide-kind answer">解答 2.1</span>順序対から第2要素を取り出す（2）
 
 <div class="steps compact">
 <div class="step">
@@ -426,6 +488,9 @@ $(\lambda k.\,k\,a\,b)\,\mathrm{FALSE}$
 
 ---
 
+<!-- header: "第3回 › 2. 組と自然数の操作 › 2.2 前者関数" -->
+
+
 # <span class="slide-kind">講義</span>一つ前の数を覚える
 
 チャーチ数を使って順序対を更新する。初期状態は $(0,0)$。各手で第2要素を第1要素に移し、第2要素を1増やす。
@@ -458,7 +523,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>3の前者
+# <span class="slide-kind exercise">演習 2.2</span>3の前者
 
 <div class="split">
 <div>
@@ -487,7 +552,7 @@ $(a,b)\mapsto(b,b+1)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>3の前者（1）　引数の代入
+# <span class="slide-kind answer">解答 2.2</span>3の前者（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -523,7 +588,7 @@ $(\lambda n.\,\mathrm{FST}\,(n\,\mathrm{STEP}\,\mathrm{START}))\,\overline{3}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>3の前者（2）　チャーチ数の展開
+# <span class="slide-kind answer">解答 2.2</span>3の前者（2）　チャーチ数の展開
 
 <div class="steps compact">
 <div class="step">
@@ -568,7 +633,7 @@ $T\mathrel{:=}\mathrm{STEP},\quad P\mathrel{:=}\mathrm{START}$。次は内側の
 
 ---
 
-# <span class="slide-kind answer">解答</span>3の前者（3）　状態の推移
+# <span class="slide-kind answer">解答 2.2</span>3の前者（3）　状態の推移
 
 <div class="steps compact">
 <div class="step">
@@ -613,6 +678,9 @@ $\mathrm{FST}\,(\mathrm{PAIR}\,\overline{2}\,\overline{3})$ は第1要素の $\o
 
 ---
 
+<!-- header: "第3回 › 2. 組と自然数の操作 › 2.3 減算" -->
+
+
 # <span class="slide-kind">講義</span>自然数の減算
 
 引く数を、前者関数の適用回数として使う。
@@ -623,7 +691,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>0を下限とする減算
+# <span class="slide-kind exercise">演習 2.3</span>0を下限とする減算
 
 <div class="split">
 <div>
@@ -654,7 +722,7 @@ $\mathrm{PRED}\,\overline{0}\xrightarrow{\beta *}\overline{0}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0を下限とする減算（1）　引数の代入
+# <span class="slide-kind answer">解答 2.3</span>0を下限とする減算（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -697,7 +765,7 @@ $(\lambda n.\,n\,\mathrm{PRED}\,\overline{2})\,\overline{3}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0を下限とする減算（2）　チャーチ数の展開
+# <span class="slide-kind answer">解答 2.3</span>0を下限とする減算（2）　チャーチ数の展開
 
 <div class="steps compact">
 <div class="step">
@@ -742,7 +810,7 @@ $P\mathrel{:=}\mathrm{PRED}$。続いて前者関数を内側から適用する�
 
 ---
 
-# <span class="slide-kind answer">解答</span>0を下限とする減算（3）　前者関数の適用
+# <span class="slide-kind answer">解答 2.3</span>0を下限とする減算（3）　前者関数の適用
 
 <div class="steps compact">
 <div class="step">
@@ -787,6 +855,9 @@ $\mathrm{PRED}\,(\mathrm{PRED}\,\overline{1})$
 
 ---
 
+<!-- header: "第3回 › 2. 組と自然数の操作 › 2.4 0判定" -->
+
+
 # <span class="slide-kind">講義</span>チャーチ数の0判定
 
 
@@ -797,7 +868,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>0判定で残る値
+# <span class="slide-kind exercise">演習 2.4</span>0判定で残る値
 
 <div class="split">
 <div>
@@ -827,7 +898,7 @@ $\begin{aligned}\mathrm{ISZERO}&\mathrel{:=}\lambda n.\,n\,g\,\mathrm{TRUE}\\ g&
 
 ---
 
-# <span class="slide-kind answer">解答</span>0判定で残る値（1）　0回の場合
+# <span class="slide-kind answer">解答 2.4</span>0判定で残る値（1）　0回の場合
 
 <div class="steps compact">
 <div class="step">
@@ -872,7 +943,7 @@ $g\mathrel{:=}\lambda u.\,\mathrm{FALSE}$ と略記した。次にこの操作�
 
 ---
 
-# <span class="slide-kind answer">解答</span>0判定で残る値（2）　真
+# <span class="slide-kind answer">解答 2.4</span>0判定で残る値（2）　真
 
 <div class="steps compact">
 <div class="step">
@@ -906,7 +977,7 @@ $(\lambda f.\lambda x.\,x)\,g\,\mathrm{TRUE}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0判定で残る値（3）　2回の場合
+# <span class="slide-kind answer">解答 2.4</span>0判定で残る値（3）　2回の場合
 
 <div class="steps compact">
 <div class="step">
@@ -949,7 +1020,7 @@ $\overline{2}\,g\,\mathrm{TRUE}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>0判定で残る値（4）　偽
+# <span class="slide-kind answer">解答 2.4</span>0判定で残る値（4）　偽
 
 <div class="steps compact">
 <div class="step">
@@ -1000,6 +1071,21 @@ $g\,(g\,\mathrm{TRUE})$
 </div>
 
 ---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第3章</p>
+
+# リストと畳み込み
+
+- 3.1 チャーチリスト
+- 3.2 sumとmap
+
+---
+
+<!-- header: "第3回 › 3. リストと畳み込み › 3.1 チャーチリスト" -->
+
 
 # <span class="slide-kind">講義</span>チャーチリスト
 
@@ -1053,7 +1139,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>2要素リストの畳み込み
+# <span class="slide-kind exercise">演習 3.1</span>2要素リストの畳み込み
 
 <div class="split">
 <div>
@@ -1087,7 +1173,7 @@ $(\mathrm{CONS}\,h\,t)\,c\,z\xrightarrow{\beta *}c\,h\,(t\,c\,z)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>2要素リストの畳み込み
+# <span class="slide-kind answer">解答 3.1</span>2要素リストの畳み込み
 
 <div class="steps compact">
 <div class="step">
@@ -1132,6 +1218,9 @@ $c\,a\,((\mathrm{CONS}\,b\,\mathrm{NIL})\,c\,z)$
 
 ---
 
+<!-- header: "第3回 › 3. リストと畳み込み › 3.2 sumとmap" -->
+
+
 # <span class="slide-kind">講義</span>構造に沿った処理　sum と map
 
 空リストで返す値と、先頭の要素と残りの畳み込み結果を組み合わせる関数を渡す。これを**右畳み込み**と呼ぶ。
@@ -1146,7 +1235,7 @@ map は空リストから始め、変換した先頭を追加する。
 
 ---
 
-# <span class="slide-kind exercise">演習</span>同じリストに sum と map を使う
+# <span class="slide-kind exercise">演習 3.2</span>同じリストに sum と map を使う
 
 <div class="split">
 <div>
@@ -1179,7 +1268,7 @@ map では $g$ に $\mathrm{SUCC}$ を入れ、この $c$ と $z$ を渡す。
 
 ---
 
-# <span class="slide-kind answer">解答</span>sum（1）　加算の指定
+# <span class="slide-kind answer">解答 3.2</span>sum（1）　加算の指定
 
 <div class="steps compact">
 <div class="step">
@@ -1231,7 +1320,7 @@ $\mathrm{ADD}\,\overline{1}\,(\mathrm{ADD}\,\overline{2}\,([]\,\mathrm{ADD}\,\ov
 
 ---
 
-# <span class="slide-kind answer">解答</span>sum（2）　内側からの加算
+# <span class="slide-kind answer">解答 3.2</span>sum（2）　内側からの加算
 
 <div class="steps compact">
 <div class="step">
@@ -1274,7 +1363,7 @@ $\mathrm{ADD}\,\overline{1}\,(\mathrm{ADD}\,\overline{2}\,\overline{0})$
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（1）　変換の指定
+# <span class="slide-kind answer">解答 3.2</span>map（1）　変換の指定
 
 <div class="steps compact">
 <div class="step">
@@ -1319,7 +1408,7 @@ $C_g\mathrel{:=}\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r$ は、変換し�
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（2）　空リストからの再構成
+# <span class="slide-kind answer">解答 3.2</span>map（2）　空リストからの再構成
 
 <div class="steps compact">
 <div class="step">
@@ -1364,7 +1453,7 @@ $C\mathrel{:=}C_{\mathrm{SUCC}}$ と略記した。次に内側の $C$ から適
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（3）　内側の要素の追加
+# <span class="slide-kind answer">解答 3.2</span>map（3）　内側の要素の追加
 
 <div class="steps compact">
 <div class="step">
@@ -1407,7 +1496,7 @@ $C\,\overline{1}\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind answer">解答</span>map（4）　外側の要素の追加
+# <span class="slide-kind answer">解答 3.2</span>map（4）　外側の要素の追加
 
 <div class="steps compact">
 <div class="step">
@@ -1450,13 +1539,34 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
+<!-- header: "第3回 › まとめ" -->
+
 # <span class="slide-kind">講義</span>第3回のまとめ
 
-真偽値は候補を選び、順序対は取り出し方を受け取り、リストは畳み込み方を受け取る。
+1. **真偽値と分岐**　チャーチブールは二つの候補から一つを選ぶ。
+2. **組と自然数の操作**　順序対を使って前者関数を作り、減算と0判定を定義した。
+3. **リストと畳み込み**　右畳み込みでリストの合計と各要素の変換を表した。
+4. **Leanでの検算**　sumとmapの結果を確かめ、処理の順序を比べる。
 
 次回は、リストの構造で決まる処理から、関数自身を呼び出す再帰へ進む。
 
 ---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第4章</p>
+
+# Leanでの検算
+
+- 4.1 リストの表示
+- 4.2 sumとmap
+- 4.3 加算と合計の順序
+
+---
+
+<!-- header: "第3回 › 4. Leanでの検算 › 4.1 リストの表示" -->
+
 
 # <span class="slide-kind">Lean 導入</span>チャーチリストの表示
 
@@ -1472,7 +1582,10 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>sumとmapの検算
+<!-- header: "第3回 › 4. Leanでの検算 › 4.2 sumとmap" -->
+
+
+# <span class="slide-kind exercise">Lean 演習 4.2</span>sumとmapの検算
 
 第3回で求めた $\mathrm{SUM}\,[\overline{1},\overline{2}]$ と $\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$ の結果を思い出し、次の行を `end Lecture03` の直前に入力せよ。
 
@@ -1485,7 +1598,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>sumとmapの検算
+# <span class="slide-kind answer">Lean 解答 4.2</span>sumとmapの検算
 
 - `sum xs` は $1+(2+0)=3$ になる。
 - `map succ xs` は、各要素に1を足した `[2, 3]` になる。要素の順序は保たれる。
@@ -1498,7 +1611,10 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>加算と合計の順序
+<!-- header: "第3回 › 4. Leanでの検算 › 4.3 加算と合計の順序" -->
+
+
+# <span class="slide-kind exercise">Lean 演習 4.3</span>加算と合計の順序
 
 チャーチ数のリスト $[\overline{1},\overline{2},\overline{3}]$ を `cons` と `nil` で作れ。次の二つの手順で結果を予想し、Leanで確かめよ。
 
@@ -1509,7 +1625,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>加算と合計の順序
+# <span class="slide-kind answer">Lean 解答 4.3</span>加算と合計の順序
 
 ```lean
 def ys : ChurchList := cons one (cons two (cons three nil))

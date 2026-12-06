@@ -20,6 +20,59 @@ title: 第1回　λ計算と自然数
 
 ---
 
+<!-- _header: "" -->
+
+# シリーズの全体像
+
+1. **λ計算と自然数**　関数の適用回数で自然数を表す。
+2. **SKIとイオタ**　閉じたλ項をコンビネータの適用で表す。
+3. **真偽値・組・リスト**　関数でデータと処理を表す。
+4. **評価戦略と再帰**　簡約順序を選び、再帰を組み立てる。
+
+---
+
+<!-- _header: "" -->
+
+# 第1回の見通し
+
+<div class="split">
+<div>
+
+## 今回理解したい点
+
+- 入力と出力の対応から関数を定義し、計算を式の書き換えとして表す
+- β簡約で引数を代入し、α変換で変数の捕獲を避ける
+- 関数の適用回数で自然数を表し、加算と乗算を組み立てる
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">今回の構成</h2>
+
+1. 関数と計算
+2. λ計算の規則
+3. チャーチ数と演算
+4. Leanでの検算
+
+</aside>
+</div>
+
+---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第1章</p>
+
+# 関数と計算
+
+- 1.1 関数の定義
+- 1.2 式の書き換えとしての計算
+
+---
+
+<!-- header: "第1回 › 1. 関数と計算 › 1.1 関数の定義" -->
+
+
 # <span class="slide-kind">講義</span>関数への入力と出力
 
 関数 $f$ に $3$ を入れると $4$ が返る。
@@ -60,7 +113,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>関数になる対応
+# <span class="slide-kind exercise">演習 1.1</span>関数になる対応
 
 <div class="split wide-target">
 <div>
@@ -91,7 +144,7 @@ $B=\{0,1,2\}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>関数になる対応
+# <span class="slide-kind answer">解答 1.1</span>関数になる対応
 
 $R_1$ は $0\mapsto 1,\ 1\mapsto 2$ の対応で、全域性と一意性を満たす。
 
@@ -109,6 +162,9 @@ $$
 
 ---
 
+<!-- header: "第1回 › 1. 関数と計算 › 1.2 式の書き換えとしての計算" -->
+
+
 # <span class="slide-kind">講義</span>式の書き換えとしての計算
 
 次の式では、括弧内の加算を先に済ませ、その結果を使って乗算している。
@@ -122,6 +178,22 @@ $$
 -->
 
 ---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第2章</p>
+
+# λ計算の規則
+
+- 2.1 構文と束縛
+- 2.2 β簡約
+- 2.3 α変換
+
+---
+
+<!-- header: "第1回 › 2. λ計算の規則 › 2.1 構文と束縛" -->
+
 
 # <span class="slide-kind">講義</span>λ項を作る三つの方法
 
@@ -162,6 +234,9 @@ $$
 
 ---
 
+<!-- header: "第1回 › 2. λ計算の規則 › 2.2 β簡約" -->
+
+
 # <span class="slide-kind">講義</span>β簡約の規則
 
 適用 $(\lambda x.\,M)\,N$ では、本体 $M$ に自由に現れる $x$ を引数 $N$ で置き換える。
@@ -174,7 +249,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>引数を使う場合と捨てる場合
+# <span class="slide-kind exercise">演習 2.2-1</span>引数を使う場合と捨てる場合
 
 <div class="split">
 <div>
@@ -204,7 +279,7 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 
 ---
 
-# <span class="slide-kind answer">解答</span>引数を使う場合と捨てる場合
+# <span class="slide-kind answer">解答 2.2-1</span>引数を使う場合と捨てる場合
 
 
 $$
@@ -218,7 +293,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>引数を二つ順に渡す
+# <span class="slide-kind exercise">演習 2.2-2</span>引数を二つ順に渡す
 
 <div class="split">
 <div>
@@ -248,7 +323,7 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 
 ---
 
-# <span class="slide-kind answer">解答</span>引数を二つ順に渡す（1）
+# <span class="slide-kind answer">解答 2.2-2</span>引数を二つ順に渡す（1）
 
 <div class="steps">
 <div class="step">
@@ -284,7 +359,7 @@ $((\lambda x.\lambda y.\,x)\,a)\,b$
 
 ---
 
-# <span class="slide-kind answer">解答</span>引数を二つ順に渡す（2）
+# <span class="slide-kind answer">解答 2.2-2</span>引数を二つ順に渡す（2）
 
 <div class="steps">
 <div class="step">
@@ -320,7 +395,7 @@ $(\lambda y.\,y)\,b$
 
 ---
 
-# <span class="slide-kind exercise">演習</span>関数を引数として渡す
+# <span class="slide-kind exercise">演習 2.2-3</span>関数を引数として渡す
 
 <div class="split wide-target">
 <div>
@@ -350,7 +425,7 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 
 ---
 
-# <span class="slide-kind answer">解答</span>関数を引数として渡す（1）
+# <span class="slide-kind answer">解答 2.2-3</span>関数を引数として渡す（1）
 
 <div class="steps">
 <div class="step">
@@ -384,7 +459,7 @@ $(\lambda f.\,f\,a)\,(\lambda x.\,x)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>関数を引数として渡す（2）
+# <span class="slide-kind answer">解答 2.2-3</span>関数を引数として渡す（2）
 
 <div class="steps">
 <div class="step">
@@ -420,6 +495,9 @@ $(\lambda f.\lambda x.\,f\,(f\,x))\,g\,a$
 
 ---
 
+<!-- header: "第1回 › 2. λ計算の規則 › 2.3 α変換" -->
+
+
 # <span class="slide-kind">講義</span>束縛名の付け替え
 
 束縛名と、その λ が束縛する出現を新しい名前に替えてよい。これを **α変換**と呼ぶ。
@@ -430,7 +508,7 @@ $\equiv_{\alpha}$ は束縛名だけが違うことを表す。新しい名前�
 
 ---
 
-# <span class="slide-kind exercise">演習</span>自由な変数を保つ
+# <span class="slide-kind exercise">演習 2.3</span>自由な変数を保つ
 
 <div class="split">
 <div>
@@ -459,7 +537,7 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 
 ---
 
-# <span class="slide-kind answer">解答</span>自由な変数を保つ
+# <span class="slide-kind answer">解答 2.3</span>自由な変数を保つ
 
 <div class="steps">
 <div class="step">
@@ -493,6 +571,22 @@ $(\lambda x.\lambda y.\,x)\,y$
 
 ---
 
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第3章</p>
+
+# チャーチ数と演算
+
+- 3.1 チャーチ数
+- 3.2 加算
+- 3.3 乗算
+
+---
+
+<!-- header: "第1回 › 3. チャーチ数と演算 › 3.1 チャーチ数" -->
+
+
 # <span class="slide-kind">講義</span>チャーチ数
 
 数を、関数 $f$ を初期値 $x$ に何回適用するかで表す。$\overline{n}$ は自然数 $n$ のチャーチ数である。
@@ -506,7 +600,7 @@ $\equiv_{\mathrm{def}}$ は、定義を使って式を書き換えたことを�
 
 ---
 
-# <span class="slide-kind exercise">演習</span>チャーチ数を読み取る
+# <span class="slide-kind exercise">演習 3.1</span>チャーチ数を読み取る
 
 <div class="split">
 <div>
@@ -535,7 +629,7 @@ g に具体的な定義を与えずに進める。g(g(a)) が出たら、次ペ�
 
 ---
 
-# <span class="slide-kind answer">解答</span>チャーチ数を読み取る
+# <span class="slide-kind answer">解答 3.1</span>チャーチ数を読み取る
 
 <div class="steps">
 <div class="step">
@@ -580,6 +674,9 @@ $g(t)\mathrel{:=}t+1$、$a\mathrel{:=}0$ とすると、$g\,(g\,a)$ の値は2�
 
 ---
 
+<!-- header: "第1回 › 3. チャーチ数と演算 › 3.2 加算" -->
+
+
 # <span class="slide-kind">講義</span>加算
 
 二つのチャーチ数を順に使って、適用回数を足す。
@@ -590,7 +687,7 @@ $n\,f\,x$ で $n$ 回、そこから $m\,f$ でさらに $m$ 回適用する。
 
 ---
 
-# <span class="slide-kind exercise">演習</span>加算　1 + 2
+# <span class="slide-kind exercise">演習 3.2</span>加算　1 + 2
 
 <div class="split">
 <div>
@@ -620,7 +717,7 @@ $\overline{2} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,x)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>加算　1 + 2（1）　引数の代入
+# <span class="slide-kind answer">解答 3.2</span>加算　1 + 2（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -665,7 +762,7 @@ $(\lambda n.\lambda f.\lambda x.\,\overline{1}\,f\,(n\,f\,x))\,\overline{2}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>加算　1 + 2（2）　内側の2回
+# <span class="slide-kind answer">解答 3.2</span>加算　1 + 2（2）　内側の2回
 
 <div class="steps compact">
 <div class="step">
@@ -714,7 +811,7 @@ $\lambda f.\lambda x.\,\overline{1}\,f\,((\lambda g.\lambda y.\,g\,(g\,y))\,f\,x
 
 ---
 
-# <span class="slide-kind answer">解答</span>加算　1 + 2（3）　外側の1回
+# <span class="slide-kind answer">解答 3.2</span>加算　1 + 2（3）　外側の1回
 
 <div class="steps compact">
 <div class="step">
@@ -766,6 +863,9 @@ $\lambda f.\lambda x.\,f\,(f\,(f\,x))$
 
 ---
 
+<!-- header: "第1回 › 3. チャーチ数と演算 › 3.3 乗算" -->
+
+
 # <span class="slide-kind">講義</span>乗算
 
 1回分の操作を、すでに $n$ 回繰り返す操作に置き換える。
@@ -776,7 +876,7 @@ $n\,f$ をひとまとまりの操作として $m$ 回使う。
 
 ---
 
-# <span class="slide-kind exercise">演習</span>乗算　2 × 3
+# <span class="slide-kind exercise">演習 3.3</span>乗算　2 × 3
 
 <div class="split">
 <div>
@@ -806,7 +906,7 @@ $\overline{3} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,(f\,x))$
 
 ---
 
-# <span class="slide-kind answer">解答</span>乗算　2 × 3（1）　引数の代入
+# <span class="slide-kind answer">解答 3.3</span>乗算　2 × 3（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -849,7 +949,7 @@ $(\lambda n.\lambda f.\,\overline{2}\,(n\,f))\,\overline{3}$
 
 ---
 
-# <span class="slide-kind answer">解答</span>乗算　2 × 3（2）　3回分の操作の複製
+# <span class="slide-kind answer">解答 3.3</span>乗算　2 × 3（2）　3回分の操作の複製
 
 <div class="steps compact">
 <div class="step">
@@ -885,7 +985,7 @@ $\lambda f.\,(\lambda g.\lambda x.\,g\,(g\,x))\,(\overline{3}\,f)$
 
 ---
 
-# <span class="slide-kind answer">解答</span>乗算　2 × 3（3）　内側の3回
+# <span class="slide-kind answer">解答 3.3</span>乗算　2 × 3（3）　内側の3回
 
 <div class="steps compact">
 <div class="step">
@@ -928,7 +1028,7 @@ $\lambda f.\lambda x.\,(\overline{3}\,f)\,((\lambda g.\lambda y.\,g\,(g\,(g\,y))
 
 ---
 
-# <span class="slide-kind answer">解答</span>乗算　2 × 3（4）　外側の3回
+# <span class="slide-kind answer">解答 3.3</span>乗算　2 × 3（4）　外側の3回
 
 <div class="steps compact wide">
 <div class="step">
@@ -998,13 +1098,34 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 
 ---
 
+<!-- header: "第1回 › まとめ" -->
+
 # <span class="slide-kind">講義</span>第1回のまとめ
 
-β簡約の規則で式を書き換え、チャーチ数の加算と乗算を求めた。
+1. **関数と計算**　入力と出力の対応を関数として定め、式の書き換えで計算を記述した。
+2. **λ計算の規則**　束縛を確かめ、β簡約とα変換で項を書き換えた。
+3. **チャーチ数と演算**　関数の適用回数を使って加算と乗算を組み立てた。
+4. **Leanでの検算**　手計算の結果を確かめ、分配法則の例を計算する。
 
 次回は、変数名の管理を避けながら同じ計算を表す方法を調べる。
 
 ---
+
+<!-- _header: "" -->
+<!-- _class: section -->
+
+<p class="section-num">第4章</p>
+
+# Leanでの検算
+
+- 4.1 入力方法と部分適用
+- 4.2 加算と乗算
+- 4.3 分配法則
+
+---
+
+<!-- header: "第1回 › 4. Leanでの検算 › 4.1 入力方法と部分適用" -->
+
 
 # <span class="slide-kind">Lean 導入</span>Leanの入力方法
 
@@ -1041,7 +1162,10 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>チャーチ数の加算と乗算
+<!-- header: "第1回 › 4. Leanでの検算 › 4.2 加算と乗算" -->
+
+
+# <span class="slide-kind exercise">Lean 演習 4.2</span>チャーチ数の加算と乗算
 
 手計算した $1+2$ と $2\times3$ を確かめる。各コマンドを `end Lecture01` の直前に入力せよ。
 
@@ -1057,7 +1181,7 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>チャーチ数の加算と乗算
+# <span class="slide-kind answer">Lean 解答 4.2</span>チャーチ数の加算と乗算
 
 `#check add one` が表示する型は `ChurchNat → ChurchNat` である。
 
@@ -1072,7 +1196,10 @@ fun f x => f (f (f (f (f (f x)))))
 
 ---
 
-# <span class="slide-kind exercise">Lean 演習</span>分配法則の検算
+<!-- header: "第1回 › 4. Leanでの検算 › 4.3 分配法則" -->
+
+
+# <span class="slide-kind exercise">Lean 演習 4.3</span>分配法則の検算
 
 次の二つの式をチャーチ数の式に書き換え、`#eval toNat (...)` で結果を比べよ。
 
@@ -1088,7 +1215,7 @@ $$
 
 ---
 
-# <span class="slide-kind answer">Lean 解答</span>分配法則の検算
+# <span class="slide-kind answer">Lean 解答 4.3</span>分配法則の検算
 
 共通する $2+3$ に `b` という名前を付ける。
 
