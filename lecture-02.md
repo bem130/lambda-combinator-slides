@@ -785,7 +785,7 @@ $B\,S\,K$
 
 $S\,K\,S\,K$
 
-<span class="note">Bの簡約（前問）</span>
+<span class="note">$B$の簡約（前問）</span>
 
 </div>
 <div class="step key">
@@ -868,7 +868,7 @@ $C\,S\,K$
 
 <mark class="redex">$K\,S\,K$</mark>
 
-<span class="note">Cの簡約（前問）</span>
+<span class="note">$C$の簡約（前問）</span>
 
 </div>
 <div class="step">

@@ -1024,7 +1024,7 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 
 ---
 
-# <span class="slide-kind">講義</span>加算の部分適用
+# <span class="slide-kind">Lean 導入</span>加算の部分適用
 
 $$
 \mathrm{ADD} \mathrel{:=} \lambda m.\lambda n.\lambda f.\lambda x.\, m\,f\,(n\,f\,x)
