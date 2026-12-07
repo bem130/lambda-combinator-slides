@@ -54,7 +54,7 @@ $$
 ## 今回理解したい点
 
 - S・K・Iの簡約規則で、変数を含まない式を計算する
-- ブラケット抽象で、閉じたλ項をコンビネータの式に変換する
+- ブラケット抽象と定義の展開で、閉じたλ項とSKI式を相互に変換する
 - イオタの適用だけでKとSを組み立てる
 
 </div>
@@ -62,7 +62,7 @@ $$
 <h2 class="ref-title">今回の構成</h2>
 
 1. コンビネータとSKI
-2. λの除去
+2. λ項とSKI式の変換
 3. イオタコンビネータ
 4. Leanでの検算
 
@@ -443,14 +443,15 @@ $S\,K\,K$はどの引数もそのまま返す。$I$の働きを$S$と$K$だけ�
 
 <p class="section-num">第2章</p>
 
-# λの除去
+# λ項とSKI式の変換
 
 - 2.1 ブラケット抽象
 - 2.2 SKへの変換
+- 2.3 SKI式からλ項への変換
 
 ---
 
-<!-- header: "第2回 › 2. λの除去 › 2.1 ブラケット抽象" -->
+<!-- header: "第2回 › 2. λ項とSKI式の変換 › 2.1 ブラケット抽象" -->
 
 
 # <span class="slide-kind">講義</span>ブラケット抽象によるλ除去
@@ -469,6 +470,9 @@ $[x](M\,N) \mathrel{:=} S\,([x]M)\,([x]N)$　それ以外の適用。
 用語:
 - ブラケット抽象 = bracket abstraction /ˈbrækət æbˈstrækʃən/
 - λの除去 = lambda elimination /ˈlæmdə ɪˌlɪməˈneɪʃən/
+
+補足:
+[x]Mに引数Nを渡すと、MのxをNで置き換えた式まで簡約できる。Mがx自身ならIの規則、xを含まないならKの規則を使う。適用ならSの規則で左右にNを渡し、それぞれで同じ処理を行う。
 -->
 
 ---
@@ -547,7 +551,7 @@ $S\,I\,([x]x)$
 
 ---
 
-<!-- header: "第2回 › 2. λの除去 › 2.2 SKへの変換" -->
+<!-- header: "第2回 › 2. λ項とSKI式の変換 › 2.2 SKへの変換" -->
 
 
 # <span class="slide-kind">講義</span>閉じたλ項のSKへの変換
@@ -560,6 +564,132 @@ $I$の代わりに$S\,K\,K$を使えば、閉じたλ項の計算を$S$と$K$の
 補足:
 変換は内側の抽象から進める。途中の項には自由変数が現れることがある。変換対象が閉じた項なら、変換後の項に自由変数は残らない。
 -->
+
+---
+
+<!-- header: "第2回 › 2. λ項とSKI式の変換 › 2.3 SKI式からλ項への変換" -->
+
+# <span class="slide-kind">講義</span>SKI式からλ項への変換
+
+SKI式の$S$、$K$、$I$をそれぞれのλ項に置き換える。適用では関数側と引数側を変換し、括弧の組み方を保つ。
+
+$$
+\begin{aligned}
+I&\mathrel{:=}\lambda x.\,x\\
+K&\mathrel{:=}\lambda x.\lambda y.\,x\\
+S&\mathrel{:=}\lambda f.\lambda g.\lambda x.\,f\,x\,(g\,x)
+\end{aligned}
+$$
+
+たとえば$K\,I$は$(\lambda x.\lambda y.\,x)\,(\lambda u.\,u)$になる。変換後はβ簡約で計算できる。
+
+<!--
+補足:
+展開したλ項の外側に引数を渡すと、Iの一手は1回、Kは2回、Sは3回のβ簡約で再現できる。たとえばKに二つの引数を順に代入すると、SKIの規則と同じく第1引数が残る。
+展開する定義はすべて閉じたλ項である。IをS K Kで表せるように、一つの働きを複数の式で表せる。
+-->
+
+---
+
+# <span class="slide-kind exercise">演習 2.3</span>自己適用への往復変換
+
+<div class="split">
+<div>
+
+演習2.1では、$\lambda x.\,x\,x$から$S\,I\,I$を得た。今度は$S\,I\,I$をλ項に戻せ。
+
+1. $S$と二つの$I$をλ項で置き換えよ。
+2. $S$に二つの引数を順に渡し、残ったλの本体もβ簡約せよ。結果を元の$\lambda x.\,x\,x$と比べよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う定義</h2>
+
+$S\mathrel{:=}\lambda f.\lambda g.\lambda x.\,f\,x\,(g\,x)$
+
+$I\mathrel{:=}\lambda u.\,u$
+
+束縛変数名はα変換で替えられる。
+
+</aside>
+</div>
+
+<!--
+進行:
+S I Iの適用は左結合なので、まずSが第1引数のIを受け取る。二つのIは異なる束縛変数名で書いてもよい。
+-->
+
+---
+
+# <span class="slide-kind answer">解答 2.3</span>自己適用への往復変換（1）
+
+$S\,I\,I$を展開し、$S$の最初の二つの仮引数に順に代入する。
+
+<div class="steps compact wide">
+<div class="step">
+
+<span class="arrow">$\equiv_{\mathrm{def}}$</span>
+
+$(\lambda f.\lambda g.\lambda x.\,f\,x\,(g\,x))\,(\lambda u.\,u)\,(\lambda v.\,v)$
+
+<span class="note">$S$と二つの$I$を展開</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$(\lambda g.\lambda x.\,(\lambda u.\,u)\,x\,(g\,x))\,(\lambda v.\,v)$
+
+<span class="note">第1引数を$f$へ代入</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$\lambda x.\,(\lambda u.\,u)\,x\,((\lambda v.\,v)\,x)$
+
+<span class="note">第2引数を$g$へ代入</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答 2.3</span>自己適用への往復変換（2）
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow"></span>
+
+$\lambda x.\,(\lambda u.\,u)\,x\,((\lambda v.\,v)\,x)$
+
+<span class="note">前のページの式</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$\lambda x.\,x\,((\lambda v.\,v)\,x)$
+
+<span class="note">左の恒等関数を適用</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">$\xrightarrow{\beta}$</span>
+
+$\lambda x.\,x\,x$
+
+<span class="note">右の恒等関数を適用</span>
+
+</div>
+</div>
+
+ブラケット抽象で得た$S\,I\,I$をλ項に展開して簡約すると、元の自己適用の項に戻る。
 
 ---
 
@@ -588,6 +718,8 @@ $$
 $$
 \iota\,x\to x\,S\,K
 $$
+
+$\iota$をλ項だけで書くには、定義の右辺にある$S$と$K$もλ項に展開する。
 
 <!--
 用語:
@@ -1115,7 +1247,7 @@ Leanの表示では$C$がイオタの式に展開されている。この一手�
 # <span class="slide-kind">講義</span>第2回のまとめ
 
 1. **コンビネータとSKI**　有限個の規則で引数の選択と複製を表した。
-2. **λの除去**　ブラケット抽象で閉じたλ項をSとKの式に変換できる。
+2. **λ項とSKI式の変換**　ブラケット抽象でλを除き、逆向きにはコンビネータの定義を展開した。
 3. **イオタコンビネータ**　イオタと適用だけでSとKを組み立てた。
 4. **Leanでの検算**　簡約候補を列挙し、イオタだけの式を簡約した。
 
@@ -1123,6 +1255,6 @@ Leanの表示では$C$がイオタの式に展開されている。この一手�
 
 <!--
 参考:
-- Peter Selinger, Lecture Notes on the Lambda Calculus, §5.2. https://arxiv.org/abs/0804.3434
+- Peter Selinger, Lecture Notes on the Lambda Calculus, §§5.2–5.3. https://arxiv.org/abs/0804.3434
 - Ben Lynn, Crazy L. https://theory.stanford.edu/~blynn/lambda/crazyl.html
 -->
