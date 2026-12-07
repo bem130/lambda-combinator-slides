@@ -88,6 +88,12 @@ $$
 $$
 左右とも、各変数は項の内側にあるλに束縛されている。
 
+<!--
+用語:
+- 閉じた項 = closed term /kloʊzd tɝm/
+- コンビネータ = combinator /ˈkɑmbɪˌneɪtɚ/
+-->
+
 ---
 
 # <span class="slide-kind exercise">演習 1.1</span>自由変数の判定
@@ -139,6 +145,12 @@ $I$は入力を返す。$K$は引数を二つ受け取り、第1引数を返す�
 
 どちらの動きも第1回のβ簡約で確かめた。
 
+<!--
+用語:
+- 恒等コンビネータ = identity combinator /aɪˈdɛntəti ˈkɑmbɪˌneɪtɚ/ (I /aɪ/)
+- 定数コンビネータ = constant combinator /ˈkɑnstənt ˈkɑmbɪˌneɪtɚ/ (K /keɪ/)
+-->
+
 ---
 
 # <span class="slide-kind">講義</span>引数の複製
@@ -159,6 +171,12 @@ S\mathrel{:=}\lambda x.\lambda y.\lambda z.\,x\,z\,(y\,z)
 $$
 $S$は第3引数$z$を$x$と$y$の両方に渡し、結果$x\,z$を$y\,z$に適用する。
 
+<!--
+用語:
+- Sコンビネータ = S combinator /ɛs ˈkɑmbɪˌneɪtɚ/
+- 引数の複製 = argument duplication /ˈɑrɡjəmənt ˌdupləˈkeɪʃən/
+-->
+
 ---
 
 # <span class="slide-kind">講義</span>SKIの式と簡約規則
@@ -170,6 +188,12 @@ $K\,x\,y\to x$
 $S\,x\,y\,z\to x\,z\,(y\,z)$
 
 規則の$x,y,z$は任意の式を表す。演習の$a,b,f,g$は書き換え規則を持たない。引数がどこに残るかを追うために使う。
+
+<!--
+用語:
+- SKIコンビネータ計算 = SKI combinator calculus /ˌɛs ˌkeɪ ˈaɪ ˈkɑmbɪˌneɪtɚ ˈkælkjələs/
+- 簡約規則 = reduction rule /rɪˈdʌkʃən rul/ (rewrite rule /ˈriraɪt rul/)
+-->
 
 ---
 
@@ -432,6 +456,12 @@ $[x](M\,N) \mathrel{:=} S\,([x]M)\,([x]N)$　それ以外の適用。
 
 たとえば$x$が$a$と異なるなら、$[x]a$は$K\,a$になる。どんな引数を渡しても$a$を返す。
 
+<!--
+用語:
+- ブラケット抽象 = bracket abstraction /ˈbrækət æbˈstrækʃən/
+- λの除去 = lambda elimination /ˈlæmdə ɪˌlɪməˈneɪʃən/
+-->
+
 ---
 
 # <span class="slide-kind exercise">演習 2.1</span>自己適用からのλ除去
@@ -547,6 +577,12 @@ $$
 $$
 \iota\,x\to x\,S\,K
 $$
+
+<!--
+用語:
+- イオタコンビネータ = iota combinator /aɪˈoʊtə ˈkɑmbɪˌneɪtɚ/
+- 自己適用 = self-application /sɛlf ˌæpləˈkeɪʃən/
+-->
 
 
 ---

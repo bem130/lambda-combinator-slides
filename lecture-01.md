@@ -96,6 +96,11 @@ $$
 
 <!--
 順序対は第1成分を入力、第2成分を出力候補として読む。たとえば (0, 2) が直積に含まれても、実際に0を2に対応させるかは別途選べると確認する。
+用語:
+- 定義域 = domain /doʊˈmeɪn/
+- 終域 = codomain /ˌkoʊdoʊˈmeɪn/
+- 直積 = Cartesian product /kɑrˈtiʒən ˈprɑdəkt/
+- 順序対 = ordered pair /ˈɔrdɚd pɛr/
 -->
 
 ---
@@ -109,6 +114,13 @@ $$
 $$
 \forall a\in A,\quad \exists!\,b\in B\ \text{ such that }\ (a,b)\in R
 $$
+
+<!--
+用語:
+- 関係 = relation /rɪˈleɪʃən/
+- 全域性 = totality /toʊˈtæləti/
+- 一意性 = uniqueness /juˈniknəs/
+-->
 
 
 ---
@@ -160,6 +172,11 @@ $$
 $$
 関数のグラフが表すのは各入力に対応する出力である。計算を扱うには、出力に至る操作も記述したい。
 
+<!--
+用語:
+- 関数のグラフ = graph of a function /ɡræf əv ə ˈfʌŋkʃən/
+-->
+
 ---
 
 <!-- header: "第1回 › 1. 関数と計算 › 1.2 式の書き換えとしての計算" -->
@@ -175,6 +192,10 @@ $$
 
 <!--
 「最初の矢印で式のどこだけが変わったか」と問う。足し算を済ませた部分を指してから、残りの形が保たれていることを確認する。後の簡約でも同じ見方を使う。
+用語:
+- 項 = term /tɝm/
+- 書き換え = rewriting /ˌriˈraɪtɪŋ/
+- 項の書き換え = term rewriting /tɝm ˌriˈraɪtɪŋ/
 -->
 
 ---
@@ -194,6 +215,13 @@ $$
 質問が出たら、自然数を入出力とする場合を例に説明する。すべての入力で停止して値を返せば全域関数を計算する。入力によって停止しない場合は、その入力で値が未定義の部分関数を計算する。
 第2回のλ項からSKIへの変換と、第4回末の「計算とは何か」でこの話に戻る。
 参考: Selinger §1.4. https://arxiv.org/abs/0804.3434
+用語:
+- 計算モデル = model of computation /ˈmɑdəl əv ˌkɑmpjəˈteɪʃən/
+- λ計算 = lambda calculus /ˈlæmdə ˈkælkjələs/
+- チューリングマシン = Turing machine /ˈtʊrɪŋ məˈʃin/
+- チャーチ＝チューリングの提唱 = Church–Turing thesis /tʃɝtʃ ˈtʊrɪŋ ˈθisɪs/
+- 全域関数 = total function /ˈtoʊtəl ˈfʌŋkʃən/
+- 部分関数 = partial function /ˈpɑrʃəl ˈfʌŋkʃən/
 -->
 
 ---
@@ -224,6 +252,15 @@ $$
 
 これらを有限回組み合わせて項を作る。
 
+<!--
+用語:
+- λ項 = lambda term /ˈlæmdə tɝm/
+- 変数 = variable /ˈvɛriəbəl/
+- 抽象 = abstraction /æbˈstrækʃən/ (lambda abstraction /ˈlæmdə æbˈstrækʃən/)
+- 本体 = body /ˈbɑdi/
+- 適用 = application /ˌæpləˈkeɪʃən/ (apply /əˈplaɪ/)
+-->
+
 ---
 
 # <span class="slide-kind">講義</span>括弧の省略
@@ -241,6 +278,11 @@ $$
 $$
 ここで$\equiv$は、括弧を補うと同じ構造になることを表す。
 
+<!--
+用語:
+- 左結合 = left associativity /lɛft əˌsoʊʃiəˈtɪvəti/ (left-associative /lɛft əˈsoʊʃiətɪv/)
+-->
+
 ---
 
 # <span class="slide-kind">講義</span>変数の束縛と代入
@@ -250,6 +292,16 @@ $$
 \lambda x.\,x\,y
 $$
 本体の$x$はこのλに**束縛**され、$y$は**自由**である。$M[x\mathrel{:=}N]$は、$M$内で自由に現れる$x$を$N$で置き換える。
+
+<!--
+用語:
+- 変数の束縛 = variable binding /ˈvɛriəbəl ˈbaɪndɪŋ/ (bind /baɪnd/)
+- 束縛変数 = bound variable /baʊnd ˈvɛriəbəl/
+- 束縛変数名 = name of a bound variable /neɪm əv ə baʊnd ˈvɛriəbəl/
+- 自由 = free /fri/
+- 自由変数 = free variable /fri ˈvɛriəbəl/
+- 代入 = substitution /ˌsʌbstəˈtuʃən/ (substitute /ˈsʌbstətut/)
+-->
 
 ---
 
@@ -265,6 +317,14 @@ $$
 λの本体や適用の引数など、式の一部分にもこの規則を使える。
 
 代入によって$N$の自由変数が束縛される場合は、先に$M$内の束縛変数名を変える。具体例は後の演習で扱う。
+
+<!--
+用語:
+- β簡約 = β-reduction /ˈbeɪtə rɪˈdʌkʃən/ (reduce /rɪˈdus/)
+- β簡約箇所 = β-redex /ˈbeɪtə ˈridɛks/ (reducible expression /rɪˈdusəbəl ɪkˈsprɛʃən/)
+- 変数捕獲 = variable capture /ˈvɛriəbəl ˈkæptʃɚ/ (capture /ˈkæptʃɚ/)
+- 捕獲回避代入 = capture-avoiding substitution /ˈkæptʃɚ əˈvɔɪdɪŋ ˌsʌbstəˈtuʃən/
+-->
 
 ---
 
@@ -412,6 +472,11 @@ $(\lambda y.\,y)\,b$
 
 複数の引数をまとめて取る関数を、このように引数を一つずつ受け取る形に変換することを**カリー化**という。
 
+<!--
+用語:
+- カリー化 = currying /ˈkɝiɪŋ/ (curry /ˈkɝi/)
+-->
+
 ---
 
 # <span class="slide-kind exercise">演習 2.2-3</span>高階関数の適用
@@ -476,6 +541,12 @@ $(\lambda f.\,f\,a)\,(\lambda x.\,x)$
 </div>
 </div>
 
+<!--
+用語:
+- 高階関数 = higher-order function /ˈhaɪɚ ˈɔrdɚ ˈfʌŋkʃən/
+- 恒等関数 = identity function /aɪˈdɛntəti ˈfʌŋkʃən/
+-->
+
 ---
 
 # <span class="slide-kind answer">解答 2.2-3</span>高階関数の適用（2）
@@ -524,6 +595,12 @@ $$
 \lambda x.\,x\,y\equiv_{\alpha}\lambda z.\,z\,y
 $$
 $\equiv_{\alpha}$は束縛変数名だけが違うことを表す。新しい名前には、衝突を避けるため式に現れていない名前を選べる。
+
+<!--
+用語:
+- α変換 = α-conversion /ˈælfə kənˈvɝʒən/ (α-renaming /ˈælfə ˌriˈneɪmɪŋ/)
+- α同値 = α-equivalence /ˈælfə ɪˈkwɪvələns/
+-->
 
 ---
 
@@ -617,6 +694,11 @@ $\overline{3} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,(f\,x))$
 
 $\equiv_{\mathrm{def}}$は、定義を使って式を書き換えたことを表す。
 
+<!--
+用語:
+- チャーチ数 = Church numeral /tʃɝtʃ ˈnumərəl/
+-->
+
 ---
 
 # <span class="slide-kind exercise">演習 3.1</span>チャーチ数の展開と読み取り
@@ -703,6 +785,11 @@ $$
 \mathrm{ADD} \mathrel{:=} \lambda m.\lambda n.\lambda f.\lambda x.\,m\,f\,(n\,f\,x)
 $$
 $n\,f\,x$で$n$回、そこから$m\,f$でさらに$m$回適用する。
+
+<!--
+用語:
+- 加算 = addition /əˈdɪʃən/ (add /æd/)
+-->
 
 ---
 
@@ -892,6 +979,11 @@ $$
 \mathrm{MUL} \mathrel{:=} \lambda m.\lambda n.\lambda f.\,m\,(n\,f)
 $$
 $n\,f$をひとまとまりの操作として$m$回使う。
+
+<!--
+用語:
+- 乗算 = multiplication /ˌmʌltəpləˈkeɪʃən/ (multiply /ˈmʌltəplaɪ/)
+-->
 
 ---
 
@@ -1165,6 +1257,11 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
 ```
 
 `add one`は、カリー化した加算に最初の引数を渡した**部分適用**である。チャーチ数をもう一つ渡すと、その数に1を加えたチャーチ数が返る。
+
+<!--
+用語:
+- 部分適用 = partial application /ˈpɑrʃəl ˌæpləˈkeɪʃən/
+-->
 
 ---
 

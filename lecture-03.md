@@ -86,6 +86,14 @@ $K$は二つの候補から第1引数を選ぶ。第2引数を選ぶ関数も作
 $\mathrm{TRUE} \mathrel{:=} \lambda x.\lambda y.\,x$  
 $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 
+<!--
+用語:
+- チャーチ符号化 = Church encoding /tʃɝtʃ ɪnˈkoʊdɪŋ/
+- チャーチブール = Church boolean /tʃɝtʃ ˈbuliən/
+- 真 = true /tru/
+- 偽 = false /fɔls/
+-->
+
 ---
 
 # <span class="slide-kind exercise">演習 1.1</span>真偽値による選択
@@ -215,6 +223,13 @@ $$
 $t$が真の場合の候補、$f$が偽の場合の候補である。
 
 以後、定義を展開した上でβ簡約をまとめるときは$\xrightarrow{\beta *}$と書く。
+
+<!--
+用語:
+- if式 = if-expression /ɪf ɪkˈsprɛʃən/ (conditional expression /kənˈdɪʃənəl ɪkˈsprɛʃən/)
+- 条件分岐 = conditional branching /kənˈdɪʃənəl ˈbræntʃɪŋ/
+- 多段階簡約 = multi-step reduction /ˈmʌlti stɛp rɪˈdʌkʃən/
+-->
 
 ---
 
@@ -369,6 +384,15 @@ $\mathrm{TRUE}$と$\mathrm{FALSE}$を使えば、それぞれの要素を取り�
 $\mathrm{FST} \mathrel{:=} \lambda p.\,p\,\mathrm{TRUE}$  
 $\mathrm{SND} \mathrel{:=} \lambda p.\,p\,\mathrm{FALSE}$
 
+<!--
+用語:
+- 順序対 = ordered pair /ˈɔrdɚd pɛr/
+- チャーチ符号化した順序対 = Church-encoded pair /tʃɝtʃ ɪnˈkoʊdɪd pɛr/
+- 射影 = projection /prəˈdʒɛkʃən/
+- 第1射影 = first projection /fɝst prəˈdʒɛkʃən/
+- 第2射影 = second projection /ˈsɛkənd prəˈdʒɛkʃən/
+-->
+
 ---
 
 # <span class="slide-kind exercise">演習 2.1</span>順序対の第2要素の取得
@@ -519,6 +543,12 @@ $$
 $$
 \mathrm{START} \mathrel{:=} \mathrm{PAIR}\,\overline{0}\,\overline{0},\qquad \mathrm{PRED} \mathrel{:=} \lambda n.\,\mathrm{FST}\,(n\,\mathrm{STEP}\,\mathrm{START})
 $$
+
+<!--
+用語:
+- 後者関数 = successor function /səkˈsɛsɚ ˈfʌŋkʃən/
+- 前者関数 = predecessor function /ˈprɛdəˌsɛsɚ ˈfʌŋkʃən/
+-->
 
 
 ---
@@ -688,6 +718,11 @@ $$
 \mathrm{SUB} \mathrel{:=} \lambda m.\lambda n.\,n\,\mathrm{PRED}\,m
 $$
 0で下げ止まるので、この定義は$\max(m-n,0)$を返す。
+
+<!--
+用語:
+- 0を下限とする減算 = truncated subtraction /ˈtrʌŋkeɪtɪd səbˈtrækʃən/ (monus /ˈmoʊnəs/〈読みの目安〉)
+-->
 
 ---
 
@@ -865,6 +900,11 @@ $$
 \mathrm{ISZERO} \mathrel{:=} \lambda n.\,n\,(\lambda u.\,\mathrm{FALSE})\,\mathrm{TRUE}
 $$
 繰り返す操作は、引数を捨てて偽を返す。$\overline{0}$はこの操作を一度も使わず、初期値の真を返す。
+
+<!--
+用語:
+- 0判定 = zero test /ˈzɪroʊ tɛst/ (is-zero predicate /ɪz ˈzɪroʊ ˈprɛdɪkət/)
+-->
 
 ---
 
@@ -1099,6 +1139,16 @@ $$
 $$
 $h$は先頭、$t$は残りのリスト。$t\,c\,z$が残りを処理した結果である。
 
+<!--
+用語:
+- チャーチリスト = Church-encoded list /tʃɝtʃ ɪnˈkoʊdɪd lɪst/ (Church list /tʃɝtʃ lɪst/)
+- 空リスト = empty list /ˈɛmpti lɪst/
+- 先頭 = head /hɛd/
+- 残り = tail /teɪl/
+- 空リストの構成子 = nil /nɪl/
+- 要素の追加 = cons /kɑnz/, /kɑns/
+-->
+
 ---
 
 # <span class="slide-kind">講義</span>空リストの畳み込み
@@ -1232,6 +1282,14 @@ $$
 \mathrm{MAP} \mathrel{:=} \lambda g.\lambda \ell.\,\ell\,(\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r)\,\mathrm{NIL}
 $$
 mapは空リストから始め、変換した先頭を追加する。
+
+<!--
+用語:
+- 右畳み込み = right fold /raɪt foʊld/ (foldr /foʊld ɑr/)
+- 構造的再帰 = structural recursion /ˈstrʌktʃɚəl rɪˈkɝʒən/
+- 合計 = sum /sʌm/
+- 要素ごとの変換 = map /mæp/
+-->
 
 ---
 

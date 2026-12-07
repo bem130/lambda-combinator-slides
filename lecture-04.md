@@ -88,6 +88,16 @@ $$
 
 β簡約できる箇所が残っていないλ項を**正規形**と呼ぶ。
 
+<!--
+用語:
+- 評価戦略 = evaluation strategy /ɪˌvæljuˈeɪʃən ˈstrætədʒi/
+- 簡約順序 = order of reduction /ˈɔrdɚ əv rɪˈdʌkʃən/
+- 正規順序 = normal order /ˈnɔrməl ˈɔrdɚ/ (leftmost-outermost reduction /ˈlɛftmoʊst ˈaʊtɚmoʊst rɪˈdʌkʃən/)
+- 値呼び = call by value /kɔl baɪ ˈvælju/ (CBV /ˌsi ˌbi ˈvi/)
+- 値 = value /ˈvælju/
+- 正規形 = normal form /ˈnɔrməl fɔrm/
+-->
+
 ---
 
 <!-- header: "第4回 › 1. 評価戦略と停止性 › 1.2 循環する項Ω" -->
@@ -103,6 +113,13 @@ $$
 $$
 (\lambda x.\,x\,x)\,(\lambda x.\,x\,x)\xrightarrow{\beta}(\lambda x.\,x\,x)\,(\lambda x.\,x\,x)
 $$
+
+<!--
+用語:
+- 停止性 = termination /ˌtɝməˈneɪʃən/
+- 発散 = divergence /dɪˈvɝdʒəns/ (diverge /dɪˈvɝdʒ/)
+- 発散する項 = diverging term /dɪˈvɝdʒɪŋ tɝm/
+-->
 
 
 ---
@@ -174,6 +191,14 @@ G = F\,G
 $$
 この関係を満たす$G$を$F$の不動点と呼ぶ。λ計算では、β簡約を順方向または逆方向に有限回つないで移り合えることを**β同値**といい、$=_{\beta}$と書く。
 
+<!--
+用語:
+- 再帰 = recursion /rɪˈkɝʒən/
+- 再帰呼び出し = recursive call /rɪˈkɝsɪv kɔl/
+- 不動点 = fixed point /fɪkst pɔɪnt/ (fixpoint /ˈfɪkspɔɪnt/)
+- β同値 = β-equivalence /ˈbeɪtə ɪˈkwɪvələns/ (β-convertibility /ˈbeɪtə kənˌvɝtəˈbɪləti/)
+-->
+
 ---
 
 # <span class="slide-kind">講義</span>不動点コンビネータ$Y$
@@ -192,6 +217,11 @@ $$
 
 <!--
 逆に、β同値な二つの項には共通の簡約先が存在する。これはチャーチ・ロッサーの定理による。
+用語:
+- 不動点コンビネータ = fixed-point combinator /fɪkst pɔɪnt ˈkɑmbɪˌneɪtɚ/
+- Yコンビネータ = Y combinator /waɪ ˈkɑmbɪˌneɪtɚ/
+- チャーチ・ロッサーの定理 = Church–Rosser theorem /tʃɝtʃ ˈrɑsɚ ˈθirəm/
+- 合流性 = confluence /ˈkɑnfluəns/
 -->
 
 ---
@@ -330,6 +360,13 @@ Z \mathrel{:=} \lambda f.\,(\lambda x.\,f\,(\lambda v.\,x\,x\,v))\,(\lambda x.\,
 $$
 再帰を遅らせるのは内側の$\lambda v$である。
 
+<!--
+用語:
+- Zコンビネータ = Z combinator /zi ˈkɑmbɪˌneɪtɚ/
+- η展開 = η-expansion /ˈeɪtə ɪkˈspænʃən/
+- η展開による遅延 = delaying evaluation via η-expansion /dɪˈleɪɪŋ ɪˌvæljuˈeɪʃən ˈvaɪə ˈeɪtə ɪkˈspænʃən/
+-->
+
 ---
 
 # <span class="slide-kind exercise">演習 2.2</span>$Z$による再帰関数の受け渡し
@@ -450,6 +487,9 @@ $$
 
 <!--
 ifの二つの候補をそのまま渡す場合と、λで包んで渡す場合を口頭で比べる。最後のダミー引数の役割は、選択済みの候補だけの本体に入ること。
+用語:
+- サンク = thunk /θʌŋk/（評価を遅らせるための関数）
+- ダミー引数 = dummy argument /ˈdʌmi ˈɑrɡjəmənt/
 -->
 
 ---
@@ -480,6 +520,13 @@ $$
 $\mathrm{FAC}\mathrel{:=}Y\,F_{\mathrm{fac}}$とすると、$\mathrm{FAC}\,\overline{n}$は$\overline{n!}$とβ同値になる。
 
 この後の手計算はβ同値を使い、Lean演習は正規順序を使う。値呼びで実行する場合は、前に示した$Z$と遅延した分岐を使う。
+
+<!--
+用語:
+- 基底の場合 = base case /beɪs keɪs/
+- 再帰の場合 = recursive case /rɪˈkɝsɪv keɪs/
+- 階乗 = factorial /fækˈtɔriəl/
+-->
 
 ---
 
@@ -677,6 +724,12 @@ $$
 \begin{aligned} B &\mathrel{:=}\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{0}\,(\mathrm{IF}\,(\mathrm{ISZERO}\,p)\,\overline{1}\,A) \\ A &\mathrel{:=}\mathrm{ADD}\,(r\,p)\,(r\,(\mathrm{PRED}\,p)),\qquad p\mathrel{:=}\mathrm{PRED}\,n \end{aligned}
 $$
 0判定は順に$n=0$と$n=1$に対応する。$n\ge 2$の分岐も再帰式に従うので、$\mathrm{FIB}\,\overline{n}$は$\overline{F_n}$とβ同値になる。
+
+<!--
+用語:
+- フィボナッチ数 = Fibonacci number /ˌfɪbəˈnɑtʃi ˈnʌmbɚ/
+- 呼び出し木 = call tree /kɔl tri/
+-->
 
 ---
 
