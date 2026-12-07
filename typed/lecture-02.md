@@ -13,7 +13,7 @@ image: https://bem130.github.io/lambda-combinator-slides/typed/lecture-02-ogp.pn
 <!-- _class: cover lecture-cover -->
 <!-- _paginate: false -->
 
-# 型とは何か
+# 型を置き換える条件
 
 型付きλ計算編　第2回　部分型と変性
 
@@ -104,7 +104,7 @@ $$
 
 # <span class="slide-kind">講義</span>部分型の使用規則
 
-項$e$が$S$型を持ち、$S<:T$なら、$e$を$T$型として使える。
+項$e$が$S$型を持ち、$S<:T$なら、$e$を$T$型として使える。この規則を**包摂**と呼ぶ。
 
 $$
 \frac{e:S\qquad S<:T}{e:T}
@@ -114,7 +114,7 @@ $f:\mathbb Z\to\mathbb Z$と$x:\mathrm{NonZero}$があれば、まず$x$を$\mat
 
 <!--
 用語:
-- 部分型を上位型として使う規則 = subsumption /səbˈsʌmpʃən/
+- 包摂 = subsumption /səbˈsʌmpʃən/
 -->
 
 ---
@@ -327,12 +327,7 @@ $$
 
 <!--
 補足:
-たとえば除数4では6 = 4 × 1 + 2なので、商は1である。この演習では、除数が0のときに式をどう計算するかではなく、関数の型で定めた入力の条件に着目する。
--->
-
-<!--
-補足:
-整数の商の仕様はここで問わない。問題は、非零の引数を要求する場所に条件を満たさない値が渡ることである。
+たとえば除数4では6 = 4 × 1 + 2なので、商は1である。反例を考えるときは、呼び出し側が渡せる値と、元の関数が受け取れる値の範囲を比べる。
 -->
 
 ---
@@ -605,11 +600,11 @@ def adapt : (Int → NonZero) → NonZero → Int :=
 
 演習2.5の置換を関数で書け。`h`に渡す関数を`f`から作る。
 
-~~~lean
+```lean
 def liftInput (h : (NonZero → Int) → Int)
     (f : Int → Int) : Int :=
   ?_
-~~~
+```
 
 `liftInput (fun g => g two) addOne`を実行せよ。
 
@@ -632,11 +627,11 @@ def liftInput (h : (NonZero → Int) → Int)
 
 `x`を非零整数と仮定し、`f`に渡すときに整数を取り出す。こうして作った関数を`h`に渡す。
 
-~~~lean
+```lean
 def liftInput (h : (NonZero → Int) → Int)
     (f : Int → Int) : Int :=
   h (fun x => f x.val)
-~~~
+```
 
 `h`が`two`を渡すと、`addOne 2`が計算されて結果は`3`になる。
 

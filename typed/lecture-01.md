@@ -217,7 +217,7 @@ $I$では$x:A$を仮定するので、本体$x$の型は$A$、抽象の型は$A\
 
 $x:A,y:B\vdash x:A$
 
-<span class="note">文脈にあるxの型を読む</span>
+<span class="note">文脈にある$x$の型を読む</span>
 
 </div>
 <div class="step">
@@ -226,7 +226,7 @@ $x:A,y:B\vdash x:A$
 
 $x:A\vdash\lambda y:B.\,x:B\to A$
 
-<span class="note">内側の仮引数yを抽象化</span>
+<span class="note">内側の仮引数$y$を抽象化</span>
 
 </div>
 <div class="step">
@@ -235,7 +235,7 @@ $x:A\vdash\lambda y:B.\,x:B\to A$
 
 $\varnothing\vdash K:A\to(B\to A)$
 
-<span class="note">外側の仮引数xも抽象化</span>
+<span class="note">外側の仮引数$x$も抽象化</span>
 
 </div>
 <div class="step">
@@ -244,7 +244,7 @@ $\varnothing\vdash K:A\to(B\to A)$
 
 $a:A\vdash K\,a:B\to A$
 
-<span class="note">aを最初の矢印に適用</span>
+<span class="note">$K$に引数$a$を渡す</span>
 
 </div>
 </div>
@@ -391,9 +391,9 @@ $$
 
 # <span class="slide-kind">講義</span>簡約と型保存
 
-$\Gamma\vdash M:A$で$M\to_\beta M'$なら、$\Gamma\vdash M':A$も成り立つ。これを**型保存**と呼ぶ。
+$\Gamma\vdash M:A$で$M\xrightarrow{\beta} M'$なら、$\Gamma\vdash M':A$も成り立つ。これを**型保存**と呼ぶ。
 
-$$ (\lambda x:\mathbb N.\,x)\,3\ \to_\beta\ 3 $$
+$$ (\lambda x:\mathbb N.\,x)\,3\ \xrightarrow{\beta}\ 3 $$
 
 この例は、簡約前後で$\mathbb N$型である。β簡約では、$A$型を仮定して調べた変数に同じ$A$型の項を代入する。型が合う代入が、簡約前の結果型を保つ。
 
@@ -548,11 +548,11 @@ Lean 4.36では「Function expected at x」と、xの型を表す未決定の記
 
 自然数の関数を二つ受け取る`composeNat`を書け。先に`g`、次に`f`を適用する。
 
-~~~lean
+```lean
 def composeNat :
     (Nat → Nat) → (Nat → Nat) → Nat → Nat :=
   fun f g x => ?_
-~~~
+```
 
 `composeNat addOne (twice addOne) 3`の結果を予想し、実行せよ。
 
@@ -577,11 +577,11 @@ $x:\mathbb N$
 
 `g x`の型は`Nat`なので、その結果を`f`に渡せる。
 
-~~~lean
+```lean
 def composeNat :
     (Nat → Nat) → (Nat → Nat) → Nat → Nat :=
   fun f g x => f (g x)
-~~~
+```
 
 `twice addOne 3`は`5`。その結果に`addOne`を適用して`6`になる。
 

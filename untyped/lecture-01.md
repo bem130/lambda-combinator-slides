@@ -3,6 +3,7 @@ marp: true
 theme: lecture-dark
 paginate: true
 size: 16:9
+lang: ja
 title: 第1回　λ計算と自然数
 description: 書き換えの規則から出発し、自然数の加算と乗算を組み立てる。
 url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-01.html

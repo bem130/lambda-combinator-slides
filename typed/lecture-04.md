@@ -13,7 +13,7 @@ image: https://bem130.github.io/lambda-combinator-slides/typed/lecture-04-ogp.pn
 <!-- _class: cover lecture-cover -->
 <!-- _paginate: false -->
 
-# 型とは何か
+# 値に依存する型
 
 型付きλ計算編　第4回　依存型と証明
 
@@ -391,6 +391,7 @@ $n$と$x$を渡すと、その値に対応した等式の証明が返る。た�
 <!--
 補足:
 含意P ⇒ Qに対応する型はP → Qである。Pの証明を受け取ってQの証明を返す。全称命題は、値を受け取って各値についての証明を返す依存関数として表せる。
+長さ付きベクトルを配列に変換すると、配列の型には長さが現れない。第3章では、変換後も要素数がnであることをLeanで等式として示す。
 
 用語:
 - カリー・ハワード対応 = Curry–Howard correspondence /ˈkɝi ˈhaʊərd ˌkɔrəˈspɑndəns/
@@ -398,6 +399,64 @@ $n$と$x$を渡すと、その値に対応した等式の証明が返る。た�
 参考:
 - Peter Selinger, Lecture Notes on the Lambda Calculus, §6.5. https://arxiv.org/pdf/0804.3434#page=60
 -->
+
+---
+
+# <span class="slide-kind exercise">演習 2.3</span>含意をつなぐλ項
+
+<div class="split wide-target">
+<div>
+
+仮定$f:P\to Q$、$g:Q\to R$、$p:P$の下で、$R$の証明に対応する項を作れ。
+
+次に$p$、$g$、$f$を順に抽象化し、次の型の項を書け。
+
+$$ (P\to Q)\to(Q\to R)\to P\to R $$
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う規則</h2>
+
+$P\to Q$の証明は、$P$の証明を受け取って$Q$の証明を返す関数。
+
+第1回の関数合成と同じ適用の規則を使う。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答 2.3</span>含意をつなぐλ項
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow">1</span>
+
+$f\,p:Q$
+
+<span class="note">$P$の証明を$f$に渡す</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">2</span>
+
+$g\,(f\,p):R$
+
+<span class="note">得た$Q$の証明を$g$に渡す</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">3</span>
+
+$\lambda f.\lambda g.\lambda p.\,g\,(f\,p)$
+
+<span class="note">$p$、$g$、$f$の順に抽象化</span>
+
+</div>
+</div>
 
 ---
 
@@ -458,7 +517,7 @@ def copies : (n : Nat) → Nat → Vector Nat n :=
 
 <!-- header: "型付きλ計算編 第4回 › 3. Leanでの確認 › 3.2 連結と添字の検査" -->
 
-# <span class="slide-kind exercise">Lean 演習 3.2</span>連結と添字の検査
+# <span class="slide-kind exercise">Lean 演習 3.2-1</span>連結と添字の検査
 
 `both`は`appendCopies 2 3 7 9`である。演習2.2の結果をLeanで確かめよ。
 
@@ -471,31 +530,29 @@ def copies : (n : Nat) → Nat → Vector Nat n :=
 
 ---
 
-# <span class="slide-kind answer">Lean 解答 3.2</span>連結と添字の検査
+# <span class="slide-kind answer">Lean 解答 3.2-1</span>連結と添字の検査
 
 長さは`2 + 3`であり、型注釈の`5`と計算で一致する。
 
 - 添字`2`は`9`を指す。添字`4`も`9`を指す。
 - 添字`5`には`5 < 5`の証明が必要になる。これは偽なので受理されない。
 
-末尾の型注釈`Vector Nat 2`を試すと、長さ3の列を長さ2としては渡せないことも確認できる。試した行はコメントに戻せ。
+Leanソースのコメントにある型注釈`Vector Nat 2`を試すと、長さ3の列を長さ2としては渡せないことも確認できる。試した行はコメントに戻せ。
 
 ---
 
-<!-- header: "型付きλ計算編 第4回 › 3. Leanでの確認 › 3.2 連結と添字の検査" -->
-
-# <span class="slide-kind exercise">Lean 演習 3.2-1</span>2番目の要素を返す関数
+# <span class="slide-kind exercise">Lean 演習 3.2-2</span>2番目の要素を返す関数
 
 <div class="split wide-target">
 <div>
 
 長さが少なくとも2の列から、添字`1`の要素を取り出す関数を書け。
 
-~~~lean
+```lean
 def second (n : Nat)
     (xs : Vector Nat (n + 2)) : Nat :=
   ?_
-~~~
+```
 
 `second 3 both`の値を予想し、確かめよ。
 
@@ -514,15 +571,15 @@ def second (n : Nat)
 
 ---
 
-# <span class="slide-kind answer">Lean 解答 3.2-1</span>2番目の要素を返す関数
+# <span class="slide-kind answer">Lean 解答 3.2-2</span>2番目の要素を返す関数
 
 添字は`1`。どの自然数`n`でも`1 < n + 2`なので、その証明を添えられる。
 
-~~~lean
+```lean
 def second (n : Nat)
     (xs : Vector Nat (n + 2)) : Nat :=
   xs.get ⟨1, by omega⟩
-~~~
+```
 
 `both`の長さは5で、`n = 3`のとき`n + 2 = 5`。添字`1`の値は`7`になる。
 
@@ -536,9 +593,9 @@ def second (n : Nat)
 
 変換後も要素数が`n`であることを、次の等式で表す。左辺の`.size`は配列の要素数を数える。
 
-~~~lean
+```lean
 (copies n x).toArray.size = n
-~~~
+```
 
 この等式の証明を、`copiesLength n x`で得られる。
 
@@ -587,76 +644,18 @@ example : (copies 3 7).toArray.size = 3 := rfl
 
 <!-- header: "型付きλ計算編 第4回 › 3. Leanでの確認 › 3.4 含意の証明" -->
 
-# <span class="slide-kind exercise">演習 3.4</span>含意をつなぐλ項
-
-<div class="split wide-target">
-<div>
-
-仮定$f:P\to Q$、$g:Q\to R$、$p:P$の下で、$R$の証明に対応する項を作れ。
-
-次に$p$、$g$、$f$を順に抽象化し、次の型の項を書け。
-
-$$ (P\to Q)\to(Q\to R)\to P\to R $$
-
-</div>
-<aside class="ref-box">
-<h2 class="ref-title">使う規則</h2>
-
-$P\to Q$の証明は、$P$の証明を受け取って$Q$の証明を返す関数。
-
-第1回の関数合成と同じ適用の規則を使う。
-
-</aside>
-</div>
-
----
-
-# <span class="slide-kind answer">解答 3.4</span>含意をつなぐλ項
-
-<div class="steps compact">
-<div class="step">
-
-<span class="arrow">1</span>
-
-$f\,p:Q$
-
-<span class="note">Pの証明をfに渡す</span>
-
-</div>
-<div class="step">
-
-<span class="arrow">2</span>
-
-$g\,(f\,p):R$
-
-<span class="note">得たQの証明をgに渡す</span>
-
-</div>
-<div class="step">
-
-<span class="arrow">3</span>
-
-$\lambda f.\lambda g.\lambda p.\,g\,(f\,p)$
-
-<span class="note">p、g、fの順に抽象化</span>
-
-</div>
-</div>
-
----
-
 # <span class="slide-kind exercise">Lean 演習 3.4</span>含意をつなぐ証明
 
 <div class="split wide-target">
 <div>
 
-手計算で得た項をLeanで書け。`?_`に証明を入れよ。
+演習2.3で得た項をLeanで書け。`?_`に証明を入れよ。
 
-~~~lean
+```lean
 theorem chain (P Q R : Prop) :
     (P → Q) → (Q → R) → P → R :=
   ?_
-~~~
+```
 
 次に、`P`と`R`を同じ命題にしても使える理由を述べよ。
 
@@ -677,11 +676,11 @@ theorem chain (P Q R : Prop) :
 
 型に従って、仮定から証明を順につなぐ。
 
-~~~lean
+```lean
 theorem chain (P Q R : Prop) :
     (P → Q) → (Q → R) → P → R :=
   fun f g p => g (f p)
-~~~
+```
 
 `P`と`R`が同じでも、二つの適用で要求する証明は揃っている。証明の型を調べる手順は、第1回の関数合成の型検査と同じである。
 
@@ -699,11 +698,11 @@ theorem chain (P Q R : Prop) :
 
 <!-- _header: "" -->
 
-<!-- _class: section -->
+<!-- _class: cover -->
 
-# 型とは何か
+# Q. 型とは何か
 
-**型は、値や関数が満たす条件を、検査できる形で表す。**
+**A. 値や関数が満たす条件を、検査できる形で表したもの。**
 
 引数と結果の型から始め、非零の条件、列の長さ、等式の証明まで型で表した。
 

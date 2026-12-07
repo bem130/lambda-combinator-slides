@@ -3,6 +3,7 @@ marp: true
 theme: lecture-dark
 paginate: true
 size: 16:9
+lang: ja
 title: 第3回　真偽値・組・リスト
 description: データに対して、どう処理するかを関数として渡す。
 url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-03.html

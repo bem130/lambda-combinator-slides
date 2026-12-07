@@ -3,6 +3,7 @@ marp: true
 theme: lecture-dark
 paginate: true
 size: 16:9
+lang: ja
 title: 第2回　SKIとイオタ
 description: 第1回のλ項を、定数記号の適用と書き換えで表す。
 url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-02.html
@@ -586,7 +587,7 @@ $$
 <!--
 補足:
 展開したλ項の外側に引数を渡すと、Iの一手は1回、Kは2回、Sは3回のβ簡約で再現できる。たとえばKに二つの引数を順に代入すると、SKIの規則と同じく第1引数が残る。
-展開する定義はすべて閉じたλ項である。IをS K Kで表せるように、一つの働きを複数の式で表せる。
+ここでのSは、1.2の定義の束縛変数名x、y、zを、それぞれf、g、xにα変換した表記である。展開する定義はすべて閉じたλ項である。IをS K Kで表せるように、一つの働きを複数の式で表せる。
 -->
 
 ---

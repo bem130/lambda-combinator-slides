@@ -13,7 +13,7 @@ image: https://bem130.github.io/lambda-combinator-slides/typed/lecture-03-ogp.pn
 <!-- _class: cover lecture-cover -->
 <!-- _paginate: false -->
 
-# 型とは何か
+# 型を述語で絞る
 
 型付きλ計算編　第3回　精緻型と述語
 
@@ -269,7 +269,7 @@ $$ x\ge2 \ \Longrightarrow\ x-1>0 $$
 
 # <span class="slide-kind">講義</span>Leanでの値と証明
 
-Leanでは、値とその値についての証明を一緒に持つ型を使える。
+Leanの部分型は、値とその値が条件を満たす証明を組にする。数式の縦線に当たる区切りは、Leanでは`//`と書く。
 
 ```lean
 abbrev Pos := {x : Int // x > 0}
@@ -474,13 +474,13 @@ $x\ge2$なら$x>0$であり、$x>0$なら$x\ne0$である。二段の変換を�
 
 手計算した分岐をLeanで書け。`?_`に入る式を考えよ。
 
-~~~lean
+```lean
 def tryDivideSix (d : Int) : Option Int :=
   if h : d ≠ 0 then
     ?_
   else
     none
-~~~
+```
 
 入力`3`と`0`の結果を確認せよ。
 
@@ -503,13 +503,13 @@ def tryDivideSix (d : Int) : Option Int :=
 
 真の分岐では`h : d ≠ 0`が使える。その証明を分岐の中で渡す。
 
-~~~lean
+```lean
 def tryDivideSix (d : Int) : Option Int :=
   if h : d ≠ 0 then
     some (divideSix ⟨d, h⟩)
   else
     none
-~~~
+```
 
 `tryDivideSix 3`は`some 2`、`tryDivideSix 0`は`none`になる。
 
@@ -526,10 +526,10 @@ def tryDivideSix (d : Int) : Option Int :=
 
 返す値と、その値が入力より大きい証明を組にせよ。
 
-~~~lean
+```lean
 def bump (x : Int) : {y : Int // x < y} :=
   ?_
-~~~
+```
 
 入力`-2`について、結果の値を取り出せ。負の結果を受け入れられる理由も考えよ。
 
@@ -550,12 +550,12 @@ def bump (x : Int) : {y : Int // x < y} :=
 
 値を`x + 1`にすると、要求された条件は`x < x + 1`になる。
 
-~~~lean
+```lean
 def bump (x : Int) : {y : Int // x < y} :=
   ⟨x + 1, by omega⟩
 
 #eval (bump (-2)).val
-~~~
+```
 
 結果は`-1`。`-2 < -1`なので、型が指定した条件を満たす。
 

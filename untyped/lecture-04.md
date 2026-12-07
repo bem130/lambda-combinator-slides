@@ -3,6 +3,7 @@ marp: true
 theme: lecture-dark
 paginate: true
 size: 16:9
+lang: ja
 title: 第4回　評価戦略と再帰
 description: 同じ式でも、簡約する順序によって結果に辿り着けるかが変わる。
 url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-04.html
@@ -747,6 +748,9 @@ $$
 0判定は順に$n=0$と$n=1$に対応する。$n\ge 2$の分岐も再帰式に従うので、$\mathrm{FIB}\,\overline{n}$は$\overline{F_n}$とβ同値になる。
 
 <!--
+補足:
+pはλnの本体に現れるPRED nの略記である。このnはλnに束縛される。Leanの項では、PRED nを補助のλ抽象の実引数として渡す。
+
 用語:
 - フィボナッチ数 = Fibonacci number /ˌfɪbəˈnɑtʃi ˈnʌmbɚ/
 - 呼び出し木 = call tree /kɔl tri/
