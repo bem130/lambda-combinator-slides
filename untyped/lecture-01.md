@@ -7,6 +7,110 @@ title: 第1回　λ計算と自然数
 description: 書き換えの規則から出発し、自然数の加算と乗算を組み立てる。
 url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-01.html
 image: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-01-ogp.png
+style: |
+  section .mapping-row {
+    display: flex;
+    gap: 20px;
+    margin-block: 12px;
+  }
+
+  section .mapping-card {
+    --mapping-scale: 1.5;
+    background: var(--slide-panel);
+    border: 1px solid var(--slide-border);
+    border-radius: 6px;
+    flex: 1;
+    margin: 0;
+    min-width: 0;
+    padding: 12px 10px 6px;
+    text-align: center;
+  }
+
+  section .mapping-row:has(> .mapping-card:nth-child(3)) > .mapping-card {
+    --mapping-scale: 1.4;
+  }
+
+  section .mapping-card figcaption {
+    color: var(--slide-text);
+    font-size: 0.83em;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  section .mapping-card figcaption p {
+    margin: 0;
+  }
+
+  section .mapping-head {
+    color: var(--slide-muted);
+    display: flex;
+    font-size: 0.86em;
+    justify-content: space-between;
+    margin-inline: auto;
+    width: calc(208px * var(--mapping-scale));
+  }
+
+  section .mapping-stage {
+    height: calc(124px * var(--mapping-scale));
+    margin-inline: auto;
+    position: relative;
+    width: calc(240px * var(--mapping-scale));
+  }
+
+  section .mapping-node {
+    background: #19222f;
+    border: 1px solid var(--slide-border);
+    border-radius: 5px;
+    font-size: calc(0.78em * var(--mapping-scale));
+    line-height: 1.2;
+    position: absolute;
+    top: calc(var(--y) * var(--mapping-scale));
+    transform: translateY(-50%);
+    width: calc(48px * var(--mapping-scale));
+  }
+
+  section .mapping-in { left: calc(18px * var(--mapping-scale)); }
+  section .mapping-out { right: calc(18px * var(--mapping-scale)); }
+
+  section .mapping-arrow {
+    background: var(--slide-accent);
+    color: var(--slide-accent);
+    height: 4px;
+    left: calc(72px * var(--mapping-scale));
+    position: absolute;
+    top: calc(var(--y) * var(--mapping-scale));
+    transform: rotate(var(--angle));
+    transform-origin: left center;
+    width: calc(var(--length) * var(--mapping-scale));
+  }
+
+  section .mapping-arrow::after {
+    border-bottom: 8px solid transparent;
+    border-left: 12px solid currentColor;
+    border-top: 8px solid transparent;
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  section .mapping-added {
+    background: #ffcc70;
+    color: #ffcc70;
+  }
+
+  section .mapping-y20 { --y: 20px; }
+  section .mapping-y41 { --y: 41px; }
+  section .mapping-y62 { --y: 62px; }
+  section .mapping-y83 { --y: 83px; }
+  section .mapping-y104 { --y: 104px; }
+  section .mapping-angle-m41p2 { --angle: -41.2deg; --length: 127.6px; }
+  section .mapping-angle-m33p3 { --angle: -33.3deg; --length: 114.8px; }
+  section .mapping-angle-12p3 { --angle: 12.3deg; --length: 98.3px; }
+  section .mapping-angle-23p6 { --angle: 23.6deg; --length: 104.8px; }
+  section .mapping-angle-33p3 { --angle: 33.3deg; --length: 114.8px; }
+  section .mapping-angle-41p2 { --angle: 41.2deg; --length: 127.6px; }
 ---
 
 <!-- _class: cover lecture-cover -->
@@ -98,18 +202,46 @@ $$
 
 # <span class="slide-kind">講義</span>入力と出力の組
 
+<div class="split wide-target">
+<div>
+
 定義域$A$は入力の集合、終域$B$は出力の候補の集合である。
+$$A\mathrel{:=}\{0,1\},\quad B\mathrel{:=}\{0,1,2\}$$
+直積$A\times B$には、入力と出力候補を組にした順序対がすべて入る。
 $$
-A\mathrel{:=}\{0,1\},\quad B\mathrel{:=}\{0,1,2\}
+\begin{aligned}
+A\times B=\{&(0,0),(0,1),(0,2),\\
+             &(1,0),(1,1),(1,2)\}
+\end{aligned}
 $$
-直積$A\times B$は、入力と出力候補を並べたすべての順序対の集合である。
-$$
-A\times B=\{(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)\}
-$$
+
+</div>
+<div>
+
+<figure class="mapping-card" role="img" aria-label="直積から選んだ順序対。入力は0、1。出力の候補は0、1、2。0から1、1から2への矢印。">
+<figcaption>
+
+選んだ組 $(0,1)$、$(1,2)$
+
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y41">0</span>
+<span class="mapping-node mapping-in mapping-y83">1</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y41 mapping-angle-12p3"></span>
+<span class="mapping-arrow mapping-y83 mapping-angle-12p3"></span>
+</div>
+</figure>
+
+</div>
+</div>
 
 <!--
 進行:
-順序対の第1成分を入力、第2成分を出力候補として読む。たとえば(0,2)が直積に含まれていても、関係に含める順序対は別に選ぶことを確認する。
+順序対の第1成分を左の入力、第2成分を右の出力候補として読み、選んだ組に矢印を引く。たとえば(0,2)が直積に含まれていても、関係に含める順序対は別に選ぶことを確認する。
 
 補足:
 集合では{1,2}と{2,1}は等しいが、順序対(1,2)と(2,1)は異なる。成分を順に並べたものを組またはタプルと呼び、2成分の組を順序対と呼ぶ。直積集合A×Bは、第1成分をAから、第2成分をBから選んでできる順序対すべての集合である。
@@ -148,28 +280,47 @@ $$
 
 # <span class="slide-kind exercise">演習 1.1-1</span>関数になる対応
 
-<div class="split wide-target">
-<div>
-<div class="target-expr">
+<div class="mapping-row">
 
-$R_1=\{(0,1),(1,2)\}$  
+<figure class="mapping-card" role="img" aria-label="R1。入力は0、1。出力の候補は0、1、2。0から1、1から2への矢印。">
+<figcaption>
+
+$R_1=\{(0,1),(1,2)\}$
+
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y41">0</span>
+<span class="mapping-node mapping-in mapping-y83">1</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y41 mapping-angle-12p3"></span>
+<span class="mapping-arrow mapping-y83 mapping-angle-12p3"></span>
+</div>
+</figure>
+
+<figure class="mapping-card" role="img" aria-label="R2。入力は0、1。出力の候補は0、1、2。0から1、0から2への矢印。">
+<figcaption>
+
 $R_2=\{(0,1),(0,2)\}$
 
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y41">0</span>
+<span class="mapping-node mapping-in mapping-y83">1</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y41 mapping-angle-12p3"></span>
+<span class="mapping-arrow mapping-y41 mapping-angle-33p3"></span>
+</div>
+</figure>
+
 </div>
 
-どちらが$A\to B$の関数の対応を表すか。
-
-</div>
-<aside class="ref-box">
-<h2 class="ref-title">判定に使う条件</h2>
-
-$A=\{0,1\}$  
-$B=\{0,1,2\}$
-
-全域性と一意性をそれぞれ確認する。
-
-</aside>
-</div>
+各入力から出る矢印を数えよ。どちらが$A\to B$の関数を表すか。全域性と一意性をそれぞれ確かめよ。
 
 <!--
 進行:
@@ -190,11 +341,62 @@ $R_2$は$1$の出力がなく、$0$の出力が二つある。どちらの条件
 
 各入力の出力が**高々一つ**の対応を**部分関数**と呼び、$A\rightharpoonup B$と書く。出力がない入力では値が**未定義**である。
 
-| 対応 | 入力$0$の出力 | 入力$1$の出力 | 判定 |
-|---|---|---|---|
-| $R_1$ | $1$ | $2$ | 全域関数 |
-| $R_3=\{(0,1)\}$ | $1$ | 未定義 | 部分関数 |
-| $R_2$ | $1$と$2$ | 未定義 | 一意性に反する |
+<div class="mapping-row">
+
+<figure class="mapping-card" role="img" aria-label="R1。入力は0、1。出力の候補は0、1、2。0から1、1から2への矢印。">
+<figcaption>
+
+全域関数 $R_1$
+
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y41">0</span>
+<span class="mapping-node mapping-in mapping-y83">1</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y41 mapping-angle-12p3"></span>
+<span class="mapping-arrow mapping-y83 mapping-angle-12p3"></span>
+</div>
+</figure>
+
+<figure class="mapping-card" role="img" aria-label="R3。入力は0、1。出力の候補は0、1、2。0から1への矢印。">
+<figcaption>
+
+部分関数 $R_3=\{(0,1)\}$
+
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y41">0</span>
+<span class="mapping-node mapping-in mapping-y83">1</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y41 mapping-angle-12p3"></span>
+</div>
+</figure>
+
+<figure class="mapping-card" role="img" aria-label="R2。入力は0、1。出力の候補は0、1、2。0から1、0から2への矢印。">
+<figcaption>
+
+一意性に反する $R_2$
+
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y41">0</span>
+<span class="mapping-node mapping-in mapping-y83">1</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y41 mapping-angle-12p3"></span>
+<span class="mapping-arrow mapping-y41 mapping-angle-33p3"></span>
+</div>
+</figure>
+
+</div>
 
 $R_3$で入力を値が定まる$\{0\}$に限れば、その集合上の全域関数になる。
 
@@ -221,44 +423,118 @@ Aは入力候補の集合である。部分関数の定義域dom(f)を値が定�
 <div class="split wide-target">
 <div>
 
-$$R=\{(0,1),(2,0)\}$$
+<figure class="mapping-card" role="img" aria-label="R。入力は0、1、2。出力の候補は0、1、2。0から1、2から0への矢印。">
+<figcaption>
 
-1. 値が未定義の入力を挙げよ。$R$を変えずに全域関数とするには、入力候補をどの集合に限ればよいか。
-2. $A$を変えずに全域関数とするには、$(1,2)$と$(0,2)$のどちらを$R$に加えればよいか。各候補で何が起こるか説明せよ。
+$R$
 
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y20">0</span>
+<span class="mapping-node mapping-in mapping-y62">1</span>
+<span class="mapping-node mapping-in mapping-y104">2</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y20 mapping-angle-23p6"></span>
+<span class="mapping-arrow mapping-y104 mapping-angle-m41p2"></span>
 </div>
+</figure>
+
 <aside class="ref-box">
 <h2 class="ref-title">判定に使う条件</h2>
 
-$A=\{0,1,2\}$<br>
-$B=\{0,1,2\}$
-
-部分関数の出力は各入力に高々一つ。<br>
-全域関数の出力は各入力にちょうど一つ。
+全域関数では各入力から矢印がちょうど1本出る。
 
 </aside>
+
+</div>
+<div>
+
+1. 値が未定義の入力を挙げよ。矢印を保ち、入力候補だけを変えて全域関数にせよ。
+2. 入力候補を保ち、$(1,2)$と$(0,2)$を別々に書き足せ。どちらで全域関数になるか。
+
+</div>
 </div>
 
 <!--
 進行:
-各順序対の第1成分に注目させる。第1問は入力候補を変え、第2問は入力候補を固定して対応だけを変える。
+出発する矢印がない入力に注目させる。第1問は入力候補を変え、第2問は入力候補を固定して矢印を加える。
 -->
 
 ---
 
 # <span class="slide-kind answer">解答 1.1-2</span>部分関数を全域関数にする
 
-1. $1$の出力がない。入力候補を$\{0,2\}$に限ると、残るどちらの入力にも出力がちょうど一つある。
-2. $A$をそのまま使う場合は、$1$の出力を補う。
+<div class="mapping-row">
 
-| 加える対 | 加えた後の対応 |
-|---|---|
-| $(1,2)$ | $1$の出力が$2$になり、全域性と一意性を満たす。 |
-| $(0,2)$ | $0$の出力が$1$と$2$になり、一意性に反する。$1$の値も未定義のままである。 |
+<figure class="mapping-card" role="img" aria-label="制限後の入力。入力は0、2。出力の候補は0、1、2。0から1、2から0への矢印。">
+<figcaption>
+
+入力を$\{0,2\}$に限る
+
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y41">0</span>
+<span class="mapping-node mapping-in mapping-y83">2</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y41 mapping-angle-12p3"></span>
+<span class="mapping-arrow mapping-y83 mapping-angle-m33p3"></span>
+</div>
+</figure>
+
+<figure class="mapping-card" role="img" aria-label="全域関数になる例。入力は0、1、2。出力の候補は0、1、2。0から1、2から0、1から2への矢印。">
+<figcaption>
+
+$(1,2)$を加える
+
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y20">0</span>
+<span class="mapping-node mapping-in mapping-y62">1</span>
+<span class="mapping-node mapping-in mapping-y104">2</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y20 mapping-angle-23p6"></span>
+<span class="mapping-arrow mapping-y104 mapping-angle-m41p2"></span>
+<span class="mapping-arrow mapping-added mapping-y62 mapping-angle-23p6"></span>
+</div>
+</figure>
+
+<figure class="mapping-card" role="img" aria-label="一意性に反する例。入力は0、1、2。出力の候補は0、1、2。0から1、2から0、0から2への矢印。">
+<figcaption>
+
+$(0,2)$を加える
+
+</figcaption>
+<div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
+<div class="mapping-stage" aria-hidden="true">
+<span class="mapping-node mapping-in mapping-y20">0</span>
+<span class="mapping-node mapping-in mapping-y62">1</span>
+<span class="mapping-node mapping-in mapping-y104">2</span>
+<span class="mapping-node mapping-out mapping-y20">0</span>
+<span class="mapping-node mapping-out mapping-y62">1</span>
+<span class="mapping-node mapping-out mapping-y104">2</span>
+<span class="mapping-arrow mapping-y20 mapping-angle-23p6"></span>
+<span class="mapping-arrow mapping-y104 mapping-angle-m41p2"></span>
+<span class="mapping-arrow mapping-added mapping-y20 mapping-angle-41p2"></span>
+</div>
+</figure>
+
+</div>
+
+1. 左の図では、出力が未定義の$1$を入力候補から外した。
+2. 中央の図は$1$の出力を補い、各入力から1本ずつ出る。右の図は$0$から2本出て、$1$からは0本のままである。
 
 <!--
 補足:
-第2問では(1,0)や(1,1)を加えても全域関数になる。すでに値が定まっている入力への対応を保ちながら、未定義の入力に出力を補うことが要点である。
+黄色で示した矢印が、第2問で加えた対応である。第2問では(1,0)や(1,1)を加えても全域関数になる。すでに値が定まっている入力への対応を保ちながら、未定義の入力に出力を補うことが要点である。
 -->
 
 ---
