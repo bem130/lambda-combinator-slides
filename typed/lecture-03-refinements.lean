@@ -19,6 +19,7 @@ def divideSix : NonZero → Int := fun d => 6 / d.val
 
 #eval (posToNonZero posThree).val  -- 3
 #eval divideSix (posToNonZero posThree)  -- 2
+#eval (6 : Int) / 4  -- 1（整数の商）
 #eval (6 : Int) / 0  -- 0
 
 -- 3.2 条件の追加と合成

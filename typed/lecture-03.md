@@ -426,9 +426,11 @@ def posThree : Pos := ⟨3, by decide⟩
 
 どちらも偽なので、定義は通らない。確認後は行頭の`--`を戻せ。
 
+Leanの整数除算では`(6 : Int) / 4`は商の`1`を返し、`(6 : Int) / 0`は仕様により`0`を返す。`divideSix`では除数の型を`NonZero`に制限している。
+
 <!--
 補足:
-Leanの整数除算では (6 : Int) / 0 は0を返す。divideSixの引数をNonZeroにすると、その関数を呼ぶ側に割る数が非零であることの証明を求められる。ソース内の二つの評価を見比べる。
+LeanのIntの / はユークリッド除法の商を返す。除数が非零なら、余りは0以上で除数の絶対値より小さい。divideSixの呼び出し側は非零の証明を与える。
 
 参考:
 - The Lean Language Reference, Integers. https://lean-lang.org/doc/reference/latest/Basic-Types/Integers/
@@ -510,6 +512,8 @@ def tryDivideSix (d : Int) : Option Int :=
 ~~~
 
 `tryDivideSix 3`は`some 2`、`tryDivideSix 0`は`none`になる。
+
+`divideSix`は非零整数の範囲で全域である。`tryDivideSix`はすべての整数を受け取り、商がない場合も`none`を返す全域関数である。
 
 ---
 
