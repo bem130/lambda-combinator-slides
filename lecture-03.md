@@ -22,17 +22,17 @@ title: 第3回　真偽値・組・リスト
 
 # <span class="slide-kind">講義</span>第2回の復習　組み合わせと選択
 
-- $S$・$K$・$I$ を適用で組み合わせ、それぞれの規則で簡約した。
-- イオタと適用だけでも、$S$ と $K$ を組み立てられた。
+- $S$・$K$・$I$を適用で組み合わせ、それぞれの規則で簡約した。
+- イオタと適用だけでも、$S$と$K$を組み立てられた。
 
 $$
 K\,a\,b \to a
 $$
 
-$K$ は二つの候補から第1引数を選ぶ。第2引数を選ぶ関数も作れば、二つの選び方で真と偽を表せる。
+$K$は二つの候補から第1引数を選ぶ。第2引数を選ぶ関数も作れば、二つの選び方で真と偽を表せる。
 
 <!--
-第1引数を返す動きを確認してから、第2引数を返すなら λ項のどこを変えるかと聞く。答えは次のスライドで扱う。
+第1引数を返す動きを確認してから、第2引数を返すならλ項のどこを変えるかと聞く。答えは次のスライドで扱う。
 -->
 
 ---
@@ -88,7 +88,7 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 
 ---
 
-# <span class="slide-kind exercise">演習 1.1</span>真と偽の選び方
+# <span class="slide-kind exercise">演習 1.1</span>真偽値による選択
 
 <div class="split">
 <div>
@@ -99,7 +99,7 @@ $\mathrm{FALSE}\,a\,b$
 
 </div>
 
-それぞれどちらの候補が残るか、二手の β簡約で確かめよ。
+それぞれどちらの候補が残るか、二手のβ簡約で確かめよ。
 
 </div>
 <aside class="ref-box">
@@ -112,12 +112,12 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 </div>
 
 <!--
-真と偽の定義を並べ、第1引数を代入する前に、本体が x と y のどちらを指すか予想させる。
+真と偽の定義を並べ、第1引数を代入する前に、本体がxとyのどちらを指すか予想させる。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 1.1</span>真と偽の選び方（1）
+# <span class="slide-kind answer">解答 1.1</span>真偽値による選択（1）
 
 <div class="steps compact">
 <div class="step">
@@ -144,7 +144,7 @@ $(\lambda x.\lambda y.\,x)\,a\,b$
 
 <mark class="redex">$(\lambda y.\,a)\,b$</mark>
 
-<span class="note">第1候補を $x$ に代入</span>
+<span class="note">第1候補を$x$に代入</span>
 
 </div>
 <div class="step">
@@ -160,7 +160,7 @@ $(\lambda x.\lambda y.\,x)\,a\,b$
 
 ---
 
-# <span class="slide-kind answer">解答 1.1</span>真と偽の選び方（2）
+# <span class="slide-kind answer">解答 1.1</span>真偽値による選択（2）
 
 <div class="steps compact">
 <div class="step">
@@ -187,7 +187,7 @@ $(\lambda x.\lambda y.\,y)\,a\,b$
 
 $(\lambda y.\,y)\,b$
 
-<span class="note">本体に $x$ がなく、第1候補を捨てる</span>
+<span class="note">本体に$x$がなく、第1候補を捨てる</span>
 
 </div>
 <div class="step">
@@ -196,7 +196,7 @@ $(\lambda y.\,y)\,b$
 
 <mark class="changed">$b$</mark>
 
-<span class="note">第2候補を $y$ に代入</span>
+<span class="note">第2候補を$y$に代入</span>
 
 </div>
 </div>
@@ -206,15 +206,15 @@ $(\lambda y.\,y)\,b$
 <!-- header: "第3回 › 1. 真偽値と分岐 › 1.2 if式" -->
 
 
-# <span class="slide-kind">講義</span>if 式
+# <span class="slide-kind">講義</span>if式
 
 条件の真偽値に二つの候補を渡す。
 $$
 \mathrm{IF} \mathrel{:=} \lambda b.\lambda t.\lambda f.\,b\,t\,f
 $$
-$t$ が真の場合の候補、$f$ が偽の場合の候補である。
+$t$が真の場合の候補、$f$が偽の場合の候補である。
 
-以後、定義を展開した上で β簡約をまとめるときは $\xrightarrow{\beta *}$ と書く。
+以後、定義を展開した上でβ簡約をまとめるときは$\xrightarrow{\beta *}$と書く。
 
 ---
 
@@ -241,7 +241,7 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 </div>
 
 <!--
-条件・真の候補・偽の候補の順に、三つの引数へ丸を付けてもらう。解答では前半の if 式への引数の受け渡しと、後半の真偽値による選択を分けて話す。
+条件・真の候補・偽の候補の順に、三つの引数へ丸を付けてもらう。解答では前半のif式への引数の受け渡しと、後半の真偽値による選択を分けて話す。
 -->
 
 ---
@@ -264,7 +264,7 @@ $\mathrm{IF}\,\mathrm{FALSE}\,u\,v$
 
 $(\lambda b.\lambda t.\lambda f.\,b\,t\,f)\,\mathrm{FALSE}\,u\,v$
 
-<span class="note">if 式の定義を展開</span>
+<span class="note">if式の定義を展開</span>
 
 </div>
 <div class="step key">
@@ -273,7 +273,7 @@ $(\lambda b.\lambda t.\lambda f.\,b\,t\,f)\,\mathrm{FALSE}\,u\,v$
 
 <mark class="redex">$(\lambda t.\lambda f.\,\mathrm{FALSE}\,t\,f)\,u\,v$</mark>
 
-<span class="note">条件 $\mathrm{FALSE}$ を $b$ に代入</span>
+<span class="note">条件$\mathrm{FALSE}$を$b$に代入</span>
 
 </div>
 <div class="step">
@@ -282,7 +282,7 @@ $(\lambda b.\lambda t.\lambda f.\,b\,t\,f)\,\mathrm{FALSE}\,u\,v$
 
 $(\lambda f.\,\mathrm{FALSE}\,u\,f)\,v$
 
-<span class="note">真の場合の候補を $t$ に代入</span>
+<span class="note">真の場合の候補を$t$に代入</span>
 
 </div>
 <div class="step">
@@ -291,7 +291,7 @@ $(\lambda f.\,\mathrm{FALSE}\,u\,f)\,v$
 
 <mark class="changed">$\mathrm{FALSE}\,u\,v$</mark>
 
-<span class="note">偽の場合の候補を $f$ に代入</span>
+<span class="note">偽の場合の候補を$f$に代入</span>
 
 </div>
 </div>
@@ -360,18 +360,18 @@ $(\lambda x.\lambda y.\,y)\,u\,v$
 
 # <span class="slide-kind">講義</span>順序対
 
-順序対を表す関数は、取り出しに使う関数 $k$ を受け取り、要素 $a$、$b$ をこの順に $k$ に渡す。
+順序対を表す関数は、取り出しに使う関数$k$を受け取り、要素$a$、$b$をこの順に$k$に渡す。
 $$
 \mathrm{PAIR} \mathrel{:=} \lambda a.\lambda b.\lambda k.\,k\,a\,b
 $$
-$\mathrm{TRUE}$ と $\mathrm{FALSE}$ を使えば、それぞれの要素を取り出せる。
+$\mathrm{TRUE}$と$\mathrm{FALSE}$を使えば、それぞれの要素を取り出せる。
 
 $\mathrm{FST} \mathrel{:=} \lambda p.\,p\,\mathrm{TRUE}$  
 $\mathrm{SND} \mathrel{:=} \lambda p.\,p\,\mathrm{FALSE}$
 
 ---
 
-# <span class="slide-kind exercise">演習 2.1</span>順序対から第2要素を取り出す
+# <span class="slide-kind exercise">演習 2.1</span>順序対の第2要素の取得
 
 <div class="split">
 <div>
@@ -395,12 +395,12 @@ $\mathrm{FALSE} \mathrel{:=} \lambda x.\lambda y.\,y$
 </div>
 
 <!--
-ヒントは、組が最後に受け取る k に何を渡すか。選択する関数は組の外から決まり、組の中では選択関数に二つの値を渡す。
+ヒントは、組が最後に受け取るkに何を渡すか。選択する関数は組の外から決まり、組の中では選択関数に二つの値を渡す。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 2.1</span>順序対から第2要素を取り出す（1）
+# <span class="slide-kind answer">解答 2.1</span>順序対の第2要素の取得（1）
 
 <div class="steps compact">
 <div class="step">
@@ -418,7 +418,7 @@ $\mathrm{SND}\,(\mathrm{PAIR}\,a\,b)$
 
 $(\lambda p.\,p\,\mathrm{FALSE})\,(\mathrm{PAIR}\,a\,b)$
 
-<span class="note">第2要素の取り出し方を展開</span>
+<span class="note">SNDの定義を展開</span>
 
 </div>
 <div class="step">
@@ -427,7 +427,7 @@ $(\lambda p.\,p\,\mathrm{FALSE})\,(\mathrm{PAIR}\,a\,b)$
 
 $(\mathrm{PAIR}\,a\,b)\,\mathrm{FALSE}$
 
-<span class="note">順序対を $p$ に代入</span>
+<span class="note">順序対を$p$に代入</span>
 
 </div>
 <div class="step key">
@@ -443,7 +443,7 @@ $(\mathrm{PAIR}\,a\,b)\,\mathrm{FALSE}$
 
 ---
 
-# <span class="slide-kind answer">解答 2.1</span>順序対から第2要素を取り出す（2）
+# <span class="slide-kind answer">解答 2.1</span>順序対の第2要素の取得（2）
 
 <div class="steps compact">
 <div class="step">
@@ -461,7 +461,7 @@ $(\lambda u.\lambda v.\lambda k.\,k\,u\,v)\,a\,b\,\mathrm{FALSE}$
 
 $(\lambda v.\lambda k.\,k\,a\,v)\,b\,\mathrm{FALSE}$
 
-<span class="note">第1要素を $u$ に代入</span>
+<span class="note">第1要素を$u$に代入</span>
 
 </div>
 <div class="step">
@@ -470,7 +470,7 @@ $(\lambda v.\lambda k.\,k\,a\,v)\,b\,\mathrm{FALSE}$
 
 $(\lambda k.\,k\,a\,b)\,\mathrm{FALSE}$
 
-<span class="note">第2要素を $v$ に代入</span>
+<span class="note">第2要素を$v$に代入</span>
 
 </div>
 <div class="step key">
@@ -479,25 +479,25 @@ $(\lambda k.\,k\,a\,b)\,\mathrm{FALSE}$
 
 <mark class="redex">$\mathrm{FALSE}\,a\,b$</mark>
 
-<span class="note">取り出し方を $k$ に代入</span>
+<span class="note">選択関数を$k$に代入</span>
 
 </div>
 </div>
 
-先ほど確かめた偽の選び方によって、$b$ が残る。
+$\mathrm{FALSE}$が第2引数を選ぶため、$b$が残る。
 
 ---
 
 <!-- header: "第3回 › 2. 組と自然数の操作 › 2.2 前者関数" -->
 
 
-# <span class="slide-kind">講義</span>一つ前の数を覚える
+# <span class="slide-kind">講義</span>直前の値の保持
 
-チャーチ数を使って順序対を更新する。初期状態は $(0,0)$。各手で第2要素を第1要素に移し、第2要素を1増やす。
+チャーチ数を使って順序対を更新する。初期状態は$(0,0)$。各手で第2要素を第1要素に移し、第2要素を1増やす。
 $$
 (0,0)\to(0,1)\to(1,2)\to(2,3)\to\cdots
 $$
-通常の整数で状態だけを書いた。$n$ 回更新したときの第1要素が、求めたい値である。
+通常の整数で状態だけを書いた。$n$回更新したときの第1要素が、求めたい値である。
 
 <!--
 表を板書するなら、列名を「一つ前」「現在」とする。各手で右の数をまず左へ写してから、右だけを1増やす。初期状態を (0,0) にした理由は、0で止めるため。
@@ -507,11 +507,11 @@ $$
 
 # <span class="slide-kind">講義</span>前者関数の定義
 
-$\mathrm{SUCC}$ は関数 $f$ の適用を1回増やす。
+$\mathrm{SUCC}$は関数$f$の適用を1回増やす。
 $$
 \mathrm{SUCC} \mathrel{:=} \lambda n.\lambda f.\lambda x.\,f\,(n\,f\,x)
 $$
-$\mathrm{STEP}$ は順序対を1回更新する。
+$\mathrm{STEP}$は順序対を1回更新する。
 $$
 \mathrm{STEP} \mathrel{:=} \lambda p.\,\mathrm{PAIR}\,(\mathrm{SND}\,p)\,(\mathrm{SUCC}\,(\mathrm{SND}\,p))
 $$
@@ -541,7 +541,7 @@ $\mathrm{PRED}\,\overline{3}$
 
 $(a,b)\mapsto(b,b+1)$
 
-初期状態は $(0,0)$。3回更新し、第1要素を選ぶ。
+初期状態は$(0,0)$。3回更新し、第1要素を選ぶ。
 
 </aside>
 </div>
@@ -579,7 +579,7 @@ $(\lambda n.\,\mathrm{FST}\,(n\,\mathrm{STEP}\,\mathrm{START}))\,\overline{3}$
 
 <mark class="redex">$\mathrm{FST}\,(\overline{3}\,\mathrm{STEP}\,\mathrm{START})$</mark>
 
-<span class="note">チャーチ数3を $n$ に代入</span>
+<span class="note">チャーチ数3を$n$に代入</span>
 
 </div>
 </div>
@@ -615,7 +615,7 @@ $\mathrm{FST}\,((\lambda f.\lambda x.\,f\,(f\,(f\,x)))\,T\,P)$
 
 <mark class="redex">$\mathrm{FST}\,((\lambda x.\,T\,(T\,(T\,x)))\,P)$</mark>
 
-<span class="note">更新を三つの $f$ に代入</span>
+<span class="note">更新を三つの$f$に代入</span>
 
 </div>
 <div class="step">
@@ -624,7 +624,7 @@ $\mathrm{FST}\,((\lambda f.\lambda x.\,f\,(f\,(f\,x)))\,T\,P)$
 
 <mark class="changed">$\mathrm{FST}\,(T\,(T\,(T\,P)))$</mark>
 
-<span class="note">初期状態を $x$ に代入</span>
+<span class="note">初期状態を$x$に代入</span>
 
 </div>
 </div>
@@ -674,7 +674,7 @@ $(1,2)$
 </div>
 </div>
 
-$\mathrm{FST}\,(\mathrm{PAIR}\,\overline{2}\,\overline{3})$ は第1要素の $\overline{2}$ を返す。0回なら初期状態の第1要素 $\overline{0}$ が残る。
+$\mathrm{FST}\,(\mathrm{PAIR}\,\overline{2}\,\overline{3})$は第1要素の$\overline{2}$を返す。0回なら初期状態の第1要素$\overline{0}$が残る。
 
 ---
 
@@ -687,7 +687,7 @@ $\mathrm{FST}\,(\mathrm{PAIR}\,\overline{2}\,\overline{3})$ は第1要素の $\o
 $$
 \mathrm{SUB} \mathrel{:=} \lambda m.\lambda n.\,n\,\mathrm{PRED}\,m
 $$
-0 で下げ止まるので、この定義は $\max(m-n,0)$ を返す。
+0で下げ止まるので、この定義は$\max(m-n,0)$を返す。
 
 ---
 
@@ -717,7 +717,7 @@ $\mathrm{PRED}\,\overline{0}\xrightarrow{\beta *}\overline{0}$
 </div>
 
 <!--
-最初の説明では通常の整数として 2、1、0、0 を並べてもよい。その後、右欄の前者関数の規則と対応させて、三度目も0にとどまる理由を聞く。
+最初の説明では通常の整数として2、1、0、0を並べてもよい。その後、右欄の前者関数の規則と対応させて、三度目も0にとどまる理由を聞く。
 -->
 
 ---
@@ -749,7 +749,7 @@ $(\lambda m.\lambda n.\,n\,\mathrm{PRED}\,m)\,\overline{2}\,\overline{3}$
 
 $(\lambda n.\,n\,\mathrm{PRED}\,\overline{2})\,\overline{3}$
 
-<span class="note">引かれる数を $m$ に代入</span>
+<span class="note">引かれる数を$m$に代入</span>
 
 </div>
 <div class="step key">
@@ -758,7 +758,7 @@ $(\lambda n.\,n\,\mathrm{PRED}\,\overline{2})\,\overline{3}$
 
 <mark class="redex">$\overline{3}\,\mathrm{PRED}\,\overline{2}$</mark>
 
-<span class="note">引く数を $n$ に代入</span>
+<span class="note">引く数を$n$に代入</span>
 
 </div>
 </div>
@@ -792,7 +792,7 @@ $(\lambda f.\lambda x.\,f\,(f\,(f\,x)))\,P\,\overline{2}$
 
 <mark class="redex">$(\lambda x.\,P\,(P\,(P\,x)))\,\overline{2}$</mark>
 
-<span class="note">前者関数を三つの $f$ に代入</span>
+<span class="note">前者関数を三つの$f$に代入</span>
 
 </div>
 <div class="step">
@@ -801,7 +801,7 @@ $(\lambda f.\lambda x.\,f\,(f\,(f\,x)))\,P\,\overline{2}$
 
 <mark class="changed">$P\,(P\,(P\,\overline{2}))$</mark>
 
-<span class="note">チャーチ数2を $x$ に代入</span>
+<span class="note">チャーチ数2を$x$に代入</span>
 
 </div>
 </div>
@@ -864,7 +864,7 @@ $\mathrm{PRED}\,(\mathrm{PRED}\,\overline{1})$
 $$
 \mathrm{ISZERO} \mathrel{:=} \lambda n.\,n\,(\lambda u.\,\mathrm{FALSE})\,\mathrm{TRUE}
 $$
-繰り返す操作は、引数を捨てて偽を返す。$\overline{0}$ はこの操作を一度も使わず、初期値の真を返す。
+繰り返す操作は、引数を捨てて偽を返す。$\overline{0}$はこの操作を一度も使わず、初期値の真を返す。
 
 ---
 
@@ -925,7 +925,7 @@ $(\lambda n.\,n\,g\,\mathrm{TRUE})\,\overline{0}$
 
 $\overline{0}\,g\,\mathrm{TRUE}$
 
-<span class="note">対象の数を $n$ に代入</span>
+<span class="note">対象の数を$n$に代入</span>
 
 </div>
 <div class="step">
@@ -939,7 +939,7 @@ $(\lambda f.\lambda x.\,x)\,g\,\mathrm{TRUE}$
 </div>
 </div>
 
-$g\mathrel{:=}\lambda u.\,\mathrm{FALSE}$ と略記した。次にこの操作が使われるかを見る。
+$g\mathrel{:=}\lambda u.\,\mathrm{FALSE}$と略記した。次にこの操作が使われるかを見る。
 
 ---
 
@@ -961,7 +961,7 @@ $(\lambda f.\lambda x.\,x)\,g\,\mathrm{TRUE}$
 
 <mark class="redex">$(\lambda x.\,x)\,\mathrm{TRUE}$</mark>
 
-<span class="note">操作 $g$ を捨てる</span>
+<span class="note">操作$g$を捨てる</span>
 
 </div>
 <div class="step">
@@ -970,7 +970,7 @@ $(\lambda f.\lambda x.\,x)\,g\,\mathrm{TRUE}$
 
 <mark class="changed">$\mathrm{TRUE}$</mark>
 
-<span class="note">初期値を $x$ に代入</span>
+<span class="note">初期値を$x$に代入</span>
 
 </div>
 </div>
@@ -1004,7 +1004,7 @@ $(\lambda n.\,n\,g\,\mathrm{TRUE})\,\overline{2}$
 
 $\overline{2}\,g\,\mathrm{TRUE}$
 
-<span class="note">対象の数を $n$ に代入</span>
+<span class="note">対象の数を$n$に代入</span>
 
 </div>
 <div class="step key">
@@ -1038,7 +1038,7 @@ $(\lambda f.\lambda x.\,f\,(f\,x))\,g\,\mathrm{TRUE}$
 
 $(\lambda x.\,g\,(g\,x))\,\mathrm{TRUE}$
 
-<span class="note">操作 $g$ を $f$ に代入</span>
+<span class="note">操作$g$を$f$に代入</span>
 
 </div>
 <div class="step">
@@ -1047,7 +1047,7 @@ $(\lambda x.\,g\,(g\,x))\,\mathrm{TRUE}$
 
 $g\,(g\,\mathrm{TRUE})$
 
-<span class="note">初期値を $x$ に代入</span>
+<span class="note">初期値を$x$に代入</span>
 
 </div>
 <div class="step key">
@@ -1056,7 +1056,7 @@ $g\,(g\,\mathrm{TRUE})$
 
 <mark class="redex">$(\lambda u.\,\mathrm{FALSE})\,(g\,\mathrm{TRUE})$</mark>
 
-<span class="note">外側の $g$ だけを展開</span>
+<span class="note">外側の$g$だけを展開</span>
 
 </div>
 <div class="step">
@@ -1089,7 +1089,7 @@ $g\,(g\,\mathrm{TRUE})$
 
 # <span class="slide-kind">講義</span>チャーチリスト
 
-空リストの結果 $z$ と、先頭と残りの結果を合成する操作 $c$ を渡す。
+空リストの結果$z$と、先頭と残りの結果を合成する操作$c$を渡す。
 $$
 \mathrm{NIL} \mathrel{:=} \lambda c.\lambda z.\,z
 $$
@@ -1097,7 +1097,7 @@ $$
 $$
 \mathrm{CONS} \mathrel{:=} \lambda h.\lambda t.\lambda c.\lambda z.\,c\,h\,(t\,c\,z)
 $$
-$h$ は先頭、$t$ は残りのリスト。$t\,c\,z$ が残りを処理した結果である。
+$h$は先頭、$t$は残りのリスト。$t\,c\,z$が残りを処理した結果である。
 
 ---
 
@@ -1111,10 +1111,10 @@ $$
 &\xrightarrow{\beta}z
 \end{aligned}
 $$
-空リストでは操作 $c$ が捨てられ、初期値 $z$ が残る。
+空リストでは操作$c$が捨てられ、初期値$z$が残る。
 
 <!--
-定義では束縛名が c と z だった。式の外から渡す c と z と区別するため、展開時に束縛名を d と e に α変換している。
+定義では束縛変数名がcとzだった。式の外から渡すcとzと区別するため、展開時に束縛変数名をdとeにα変換している。
 -->
 
 ---
@@ -1131,10 +1131,10 @@ $$
 &\xrightarrow{\beta}c\,h\,(t\,c\,z)
 \end{aligned}
 $$
-上から順に、先頭 $h$、残り $t$、操作 $c$、初期値 $z$ を渡した。
+上から順に、先頭$h$、残り$t$、操作$c$、初期値$z$を渡した。
 
 <!--
-定義の束縛名 h、t、c、z は、この式で渡す引数の名前と重なる。展開時に束縛名を a、b、d、e に α変換し、どの出現に代入するかを区別している。
+定義の束縛変数名h、t、c、zは、この式で渡す引数の名前と重なる。展開時に束縛変数名をa、b、d、eにα変換し、どの出現に代入するかを区別している。
 -->
 
 ---
@@ -1149,7 +1149,7 @@ $[a,b]\,c\,z$
 
 </div>
 
-定義から、$c$ の適用の入れ子を求めよ。
+定義から、$c$の適用の入れ子を求めよ。
 
 角括弧はリストの略記とする。
 
@@ -1221,21 +1221,21 @@ $c\,a\,((\mathrm{CONS}\,b\,\mathrm{NIL})\,c\,z)$
 <!-- header: "第3回 › 3. リストと畳み込み › 3.2 sumとmap" -->
 
 
-# <span class="slide-kind">講義</span>構造に沿った処理　sum と map
+# <span class="slide-kind">講義</span>構造に沿った処理　sumとmap
 
 空リストで返す値と、先頭の要素と残りの畳み込み結果を組み合わせる関数を渡す。これを**右畳み込み**と呼ぶ。
 $$
 \mathrm{SUM} \mathrel{:=} \lambda \ell.\,\ell\,\mathrm{ADD}\,\overline{0}
 $$
-sum は 0 から始め、先頭を足す。
+sumは0から始め、先頭を足す。
 $$
 \mathrm{MAP} \mathrel{:=} \lambda g.\lambda \ell.\,\ell\,(\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r)\,\mathrm{NIL}
 $$
-map は空リストから始め、変換した先頭を追加する。
+mapは空リストから始め、変換した先頭を追加する。
 
 ---
 
-# <span class="slide-kind exercise">演習 3.2</span>同じリストに sum と map を使う
+# <span class="slide-kind exercise">演習 3.2</span>リストに対するsumとmap
 
 <div class="split">
 <div>
@@ -1246,7 +1246,7 @@ $\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$
 
 </div>
 
-それぞれ右から畳み込め。角括弧は $\mathrm{CONS}$ と $\mathrm{NIL}$ で作ったリストの略記。
+それぞれ右から畳み込め。角括弧は$\mathrm{CONS}$と$\mathrm{NIL}$によるリストの略記である。
 
 </div>
 <aside class="ref-box">
@@ -1257,13 +1257,13 @@ $\mathrm{SUM} \mathrel{:=} \lambda \ell.\,\ell\,\mathrm{ADD}\,\overline{0}$
 $z\mathrel{:=}\mathrm{NIL}$  
 $c\mathrel{:=}\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r$
 
-map では $g$ に $\mathrm{SUCC}$ を入れ、この $c$ と $z$ を渡す。
+mapでは$g$に$\mathrm{SUCC}$を代入し、この$c$と$z$を渡す。
 
 </aside>
 </div>
 
 <!--
-先に sum を解かせ、次に初期値を0から空リストへ変えると何が違うかを尋ねる。map では後ろの要素から結果を作っても、先頭へ追加するので元の順序が保たれる。
+先にsumを解かせ、次に初期値を0から空リストへ変えると何が違うかを尋ねる。mapでは後ろの要素から結果を作っても、先頭へ追加するので元の順序が保たれる。
 -->
 
 ---
@@ -1286,7 +1286,7 @@ $\mathrm{SUM}\,[\overline{1},\overline{2}]$
 
 $(\lambda \ell.\,\ell\,\mathrm{ADD}\,\overline{0})\,[\overline{1},\overline{2}]$
 
-<span class="note">sum の定義を展開</span>
+<span class="note">sumの定義を展開</span>
 
 </div>
 <div class="step key">
@@ -1295,7 +1295,7 @@ $(\lambda \ell.\,\ell\,\mathrm{ADD}\,\overline{0})\,[\overline{1},\overline{2}]$
 
 <mark class="redex">$[\overline{1},\overline{2}]\,\mathrm{ADD}\,\overline{0}$</mark>
 
-<span class="note">リストを $\ell$ に代入</span>
+<span class="note">リストを$\ell$に代入</span>
 
 </div>
 <div class="step">
@@ -1381,7 +1381,7 @@ $\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$
 
 $(\lambda g.\lambda \ell.\,\ell\,C_g\,\mathrm{NIL})\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$
 
-<span class="note">map の定義を展開</span>
+<span class="note">mapの定義を展開</span>
 
 </div>
 <div class="step">
@@ -1390,7 +1390,7 @@ $(\lambda g.\lambda \ell.\,\ell\,C_g\,\mathrm{NIL})\,\mathrm{SUCC}\,[\overline{1
 
 $(\lambda \ell.\,\ell\,C_{\mathrm{SUCC}}\,\mathrm{NIL})\,[\overline{1},\overline{2}]$
 
-<span class="note">変換を $g$ に代入</span>
+<span class="note">変換を$g$に代入</span>
 
 </div>
 <div class="step key">
@@ -1399,12 +1399,12 @@ $(\lambda \ell.\,\ell\,C_{\mathrm{SUCC}}\,\mathrm{NIL})\,[\overline{1},\overline
 
 <mark class="redex">$[\overline{1},\overline{2}]\,C_{\mathrm{SUCC}}\,\mathrm{NIL}$</mark>
 
-<span class="note">リストを $\ell$ に代入</span>
+<span class="note">リストを$\ell$に代入</span>
 
 </div>
 </div>
 
-$C_g\mathrel{:=}\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r$ は、変換した先頭を処理済みの残りに追加する操作である。
+$C_g\mathrel{:=}\lambda h.\lambda r.\,\mathrm{CONS}\,(g\,h)\,r$は、変換した先頭を処理済みの残りに追加する操作である。
 
 ---
 
@@ -1449,7 +1449,7 @@ $C\,\overline{1}\,(C\,\overline{2}\,([]\,C\,\mathrm{NIL}))$
 </div>
 </div>
 
-$C\mathrel{:=}C_{\mathrm{SUCC}}$ と略記した。次に内側の $C$ から適用する。
+$C\mathrel{:=}C_{\mathrm{SUCC}}$と略記した。次に内側の$C$から適用する。
 
 ---
 
@@ -1471,7 +1471,7 @@ $C\,\overline{1}\,(C\,\overline{2}\,\mathrm{NIL})$
 
 $C\,\overline{1}\,(\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{2})\,\mathrm{NIL})$
 
-<span class="note">内側の $C$ を適用</span>
+<span class="note">内側の$C$を適用</span>
 
 </div>
 <div class="step key">
@@ -1514,7 +1514,7 @@ $C\,\overline{1}\,[\overline{3}]$
 
 $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
-<span class="note">外側の $C$ に1を渡す。残りは $[\overline{3}]$</span>
+<span class="note">外側の$C$に1を渡す。残りは$[\overline{3}]$</span>
 
 </div>
 <div class="step key">
@@ -1559,13 +1559,13 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-03-church-list.lean)。
 
-`nil`、`cons`、`sum` の右辺は、講義の $\mathrm{NIL}$、$\mathrm{CONS}$、$\mathrm{SUM}$ と同じλ項である。例題の `xs` は `cons one (cons two nil)` である。
+`nil`、`cons`、`sum`の右辺は、講義の$\mathrm{NIL}$、$\mathrm{CONS}$、$\mathrm{SUM}$と同じλ項である。例題の`xs`は`cons one (cons two nil)`である。
 
 ```lean
 #eval toNatList xs
 ```
 
-この行にカーソルを置くと、結果欄に `[1, 2]` が出る。`toNatList` は各チャーチ数をLeanの自然数に変換して表示するために使う。
+この行にカーソルを置くと、結果欄に`[1, 2]`が出る。`toNatList`は各チャーチ数をLeanの自然数に変換して表示するために使う。
 
 ---
 
@@ -1574,7 +1574,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 # <span class="slide-kind exercise">Lean 演習 4.2</span>sumとmapの検算
 
-第3回で求めた $\mathrm{SUM}\,[\overline{1},\overline{2}]$ と $\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$ の結果を思い出し、次の行を `end Lecture03` の直前に入力せよ。
+第3回で求めた$\mathrm{SUM}\,[\overline{1},\overline{2}]$と$\mathrm{MAP}\,\mathrm{SUCC}\,[\overline{1},\overline{2}]$の結果を思い出し、次の行を`end Lecture03`の直前に入力せよ。
 
 ```lean
 #eval toNat (sum xs)
@@ -1587,10 +1587,10 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 # <span class="slide-kind answer">Lean 解答 4.2</span>sumとmapの検算
 
-- `sum xs` は $1+(2+0)=3$ になる。
-- `map succ xs` は、各要素に1を足した `[2, 3]` になる。要素の順序は保たれる。
+- `sum xs`は$1+(2+0)=3$になる。
+- `map succ xs`は、各要素に1を足した`[2, 3]`になる。要素の順序は保たれる。
 
-`cons (g h) t` を `c` と `z` で畳み込むと、`c (g h) (t c z)` になる。`t` は残りのリストであり、下の `r` はその畳み込み結果である。
+`cons (g h) t`を`c`と`z`で畳み込むと、`c (g h) (t c z)`になる。`t`は残りのリストであり、下の`r`はその畳み込み結果である。
 
 ```lean
 λ g. λ l. λ c. λ z. l (λ h. λ r. c (g h) r) z
@@ -1603,12 +1603,12 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 # <span class="slide-kind exercise">Lean 演習 4.3</span>加算と合計の順序
 
-チャーチ数のリスト $[\overline{1},\overline{2},\overline{3}]$ を `cons` と `nil` で作れ。次の二つの手順で結果を予想し、Leanで確かめよ。
+チャーチ数のリスト$[\overline{1},\overline{2},\overline{3}]$を`cons`と`nil`で作れ。次の二つの手順で結果を予想し、Leanで確かめよ。
 
-1. `map succ` で各要素に1を足してから、`sum` で合計する。
-2. `sum` で合計してから、結果に `succ` を一度適用する。
+1. `map succ`で各要素に1を足してから、`sum`で合計する。
+2. `sum`で合計してから、結果に`succ`を一度適用する。
 
-リストの長さが $n$ のとき、二つの結果の差はどうなるか。空リストの場合も考えよ。
+リストの長さが$n$のとき、二つの結果の差はどうなるか。空リストの場合も考えよ。
 
 ---
 
@@ -1620,9 +1620,9 @@ def ys : ChurchList := cons one (cons two (cons three nil))
 #eval toNat (succ (sum ys))
 ```
 
-一つ目は $2+3+4=9$、二つ目は $(1+2+3)+1=7$ になる。
+一つ目は$2+3+4=9$、二つ目は$(1+2+3)+1=7$になる。
 
-元の合計を $s$ とすると、結果は順に $s+n$ と $s+1$ である。一つ目から二つ目を引いた差は $n-1$。空リストでは結果が順に $0$ と $1$ なので、差は $-1$ になる。
+元の合計を$s$とすると、結果は順に$s+n$と$s+1$である。一つ目から二つ目を引いた差は$n-1$。空リストでは結果が順に$0$と$1$なので、差は$-1$になる。
 
 ---
 

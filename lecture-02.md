@@ -12,10 +12,10 @@ title: 第2回　SKIとイオタ
 
 第2回　SKIとイオタ
 
-第1回の λ項を、定数記号の適用と書き換えで表す。
+第1回のλ項を、定数記号の適用と書き換えで表す。
 
 <!--
-第1回の代入で束縛名を付け替えた例を思い出してもらう。今日は各部品に決まった引数の個数と書き換え規則を与え、名前を管理する箇所を減らす。
+第1回の代入で束縛変数名を付け替えた例を思い出してもらう。今日は各部品に決まった引数の個数と書き換え規則を与え、名前を管理する箇所を減らす。
 -->
 
 ---
@@ -23,7 +23,7 @@ title: 第2回　SKIとイオタ
 # <span class="slide-kind">講義</span>第1回の復習　λ項の簡約
 
 - **β簡約**では、抽象の本体に引数を代入して一手進める。
-- **α変換**では、自由変数を捕まえないように束縛名を付け替える。
+- **α変換**では、自由変数の捕獲を避けるため、束縛変数名を付け替える。
 - **チャーチ数**は関数の適用回数を表す。適用を組み合わせて加算と乗算を作った。
 
 $$
@@ -33,7 +33,7 @@ $$
 $$
 
 <!--
-例の最初の代入だけを画面で指し、第2引数がなぜ消えるかを聞く。先頭の抽象 λx.λy.x を後で K として使う。
+例の最初の代入だけを画面で指し、第2引数がなぜ消えるかを聞く。先頭の抽象λx.λy.xを後でKとして使う。
 -->
 
 ---
@@ -80,17 +80,17 @@ $$
 <!-- header: "第2回 › 1. コンビネータとSKI › 1.1 閉じた項" -->
 
 
-# <span class="slide-kind">講義</span>閉じた λ項
+# <span class="slide-kind">講義</span>閉じたλ項
 
-自由変数が一つもない λ項を**閉じた項**、またはこの講義では**コンビネータ**と呼ぶ。
+自由変数が一つもないλ項を**閉じた項**、またはこの講義では**コンビネータ**と呼ぶ。
 $$
 \lambda x.\,x \qquad \lambda x.\lambda y.\,x
 $$
-左右とも、各変数は項の内側にある λ に束縛されている。
+左右とも、各変数は項の内側にあるλに束縛されている。
 
 ---
 
-# <span class="slide-kind exercise">演習 1.1</span>自由変数を探す
+# <span class="slide-kind exercise">演習 1.1</span>自由変数の判定
 
 <div class="split">
 <div>
@@ -107,73 +107,73 @@ $\lambda x.\lambda y.\,x\,y$
 <aside class="ref-box">
 <h2 class="ref-title">使う定義</h2>
 
-ある変数の出現を束縛する同名の λ が外側になければ、その出現は自由である。
+ある変数の出現を束縛する同名のλが外側になければ、その出現は自由である。
 
 </aside>
 </div>
 
 <!--
-式の左から順に λ を探し、各出現を結びつけてもらう。1問目の y が自由だと答えた人には、2問目では何が追加されたかを尋ねる。
+式の左から順にλを探し、各出現を結びつけてもらう。1問目のyが自由だと答えた人には、2問目では何が追加されたかを尋ねる。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 1.1</span>自由変数を探す
+# <span class="slide-kind answer">解答 1.1</span>自由変数の判定
 
-$\lambda x.\,x\,y$ では $y$ が自由である。$x$ は束縛されている。
+$\lambda x.\,x\,y$では$y$が自由である。$x$は束縛されている。
 
-$\lambda x.\lambda y.\,x\,y$ では $x$ と $y$ の両方が束縛されている。こちらが閉じた項である。
+$\lambda x.\lambda y.\,x\,y$では$x$と$y$の両方が束縛されている。こちらが閉じた項である。
 
 ---
 
 <!-- header: "第2回 › 1. コンビネータとSKI › 1.2 SKIの規則と簡約" -->
 
 
-# <span class="slide-kind">講義</span>λ項としての $I$ と $K$
+# <span class="slide-kind">講義</span>λ項としての$I$と$K$
 
 
 $$
 I\mathrel{:=}\lambda x.\,x \qquad K\mathrel{:=}\lambda x.\lambda y.\,x
 $$
-$I$ は入力を返す。$K$ は引数を二つ受け取り、第1引数を返す。
+$I$は入力を返す。$K$は引数を二つ受け取り、第1引数を返す。
 
-どちらの動きも第1回の β簡約で確かめた。
-
----
-
-# <span class="slide-kind">講義</span>引数を二か所で使う
-
-第1回では、引数 $x$ を二か所に置く式 $\lambda x.\,x\,x$ が作れた。
-
-$I$ と $K$ は引数を残すか捨てるだけである。最初に $a$ が一度だけ現れる式をこの二つの規則で簡約しても、$a\,a$ にはならない。
-
-引数を二か所に渡す部品として $S$ を導入する。
+どちらの動きも第1回のβ簡約で確かめた。
 
 ---
 
-# <span class="slide-kind">講義</span>λ項としての $S$
+# <span class="slide-kind">講義</span>引数の複製
+
+第1回では、引数$x$を二か所に置く式$\lambda x.\,x\,x$が作れた。
+
+$I$と$K$は引数を残すか捨てるだけである。最初に$a$が一度だけ現れる式をこの二つの規則で簡約しても、$a\,a$にはならない。
+
+引数を二か所に渡す部品として$S$を導入する。
+
+---
+
+# <span class="slide-kind">講義</span>λ項としての$S$
 
 
 $$
 S\mathrel{:=}\lambda x.\lambda y.\lambda z.\,x\,z\,(y\,z)
 $$
-$S$ は第3引数 $z$ を $x$ と $y$ の両方に渡し、結果 $x\,z$ を $y\,z$ に適用する。
+$S$は第3引数$z$を$x$と$y$の両方に渡し、結果$x\,z$を$y\,z$に適用する。
 
 ---
 
-# <span class="slide-kind">講義</span>SKI の式と簡約規則
+# <span class="slide-kind">講義</span>SKIの式と簡約規則
 
-式は定数 $S,K,I$ と適用から作れる。適用は左結合とする。
+式は定数$S,K,I$と適用から作れる。適用は左結合とする。
 
 $I\,x\to x$  
 $K\,x\,y\to x$  
 $S\,x\,y\,z\to x\,z\,(y\,z)$
 
-規則の $x,y,z$ は任意の式を表す。演習の $a,b,f,g$ は書き換え規則を持たない。引数がどこに残るかを追うために使う。
+規則の$x,y,z$は任意の式を表す。演習の$a,b,f,g$は書き換え規則を持たない。引数がどこに残るかを追うために使う。
 
 ---
 
-# <span class="slide-kind exercise">演習 1.2-1</span>簡約できる部分を選ぶ
+# <span class="slide-kind exercise">演習 1.2-1</span>簡約箇所の選択
 
 <div class="split">
 <div>
@@ -201,12 +201,12 @@ $S\,x\,y\,z\to x\,z\,(y\,z)$
 </div>
 
 <!--
-全問を一度に解説せず、まず第1問で選べる簡約箇所を挙げてもらう。第3問では、S が残ることと、S の規則を使えることを区別するために引数を数えさせる。
+全問を一度に解説せず、まず第1問で選べる簡約箇所を挙げてもらう。第3問では、Sが残ることと、Sの規則を使えることを区別するために引数を数えさせる。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 1.2-1</span>簡約できる部分を選ぶ（1）
+# <span class="slide-kind answer">解答 1.2-1</span>簡約箇所の選択（1）
 
 <div class="steps compact">
 <div class="step">
@@ -215,7 +215,7 @@ $S\,x\,y\,z\to x\,z\,(y\,z)$
 
 $K\,(I\,a)\,b$
 
-<span class="note">外側の $K$ の引数は $I\,a$ と $b$</span>
+<span class="note">外側の$K$の引数は$I\,a$と$b$</span>
 
 </div>
 <div class="step key">
@@ -224,7 +224,7 @@ $K\,(I\,a)\,b$
 
 <mark class="redex">$I\,a$</mark>
 
-<span class="note">第2引数 $b$ を捨てる</span>
+<span class="note">第2引数$b$を捨てる</span>
 
 </div>
 <div class="step">
@@ -233,14 +233,14 @@ $K\,(I\,a)\,b$
 
 <mark class="changed">$a$</mark>
 
-<span class="note">残った $I\,a$ に恒等の規則</span>
+<span class="note">残った$I\,a$に恒等の規則</span>
 
 </div>
 </div>
 
 ---
 
-# <span class="slide-kind answer">解答 1.2-1</span>簡約できる部分を選ぶ（2）
+# <span class="slide-kind answer">解答 1.2-1</span>簡約箇所の選択（2）
 
 <div class="steps compact">
 <div class="step">
@@ -249,7 +249,7 @@ $K\,(I\,a)\,b$
 
 $S\,f\,g\,a$
 
-<span class="note">第3引数は $a$</span>
+<span class="note">第3引数は$a$</span>
 
 </div>
 <div class="step key">
@@ -258,16 +258,16 @@ $S\,f\,g\,a$
 
 <mark class="redex">$(f\,a)\,(g\,a)$</mark>
 
-<span class="note">第3引数を $f$ と $g$ の両方に渡す</span>
+<span class="note">第3引数を$f$と$g$の両方に渡す</span>
 
 </div>
 </div>
 
-先頭の $f$ と右側の $g$ に簡約規則はない。
+先頭の$f$と右側の$g$に簡約規則はない。
 
 ---
 
-# <span class="slide-kind answer">解答 1.2-1</span>簡約できる部分を選ぶ（3）
+# <span class="slide-kind answer">解答 1.2-1</span>簡約箇所の選択（3）
 
 <div class="steps compact">
 <div class="step">
@@ -285,12 +285,12 @@ $((K\,S\,I)\,a)\,b$
 
 <mark class="redex">$(S\,a)\,b$</mark>
 
-<span class="note">先頭の $K\,S\,I$ だけを $S$ にする</span>
+<span class="note">先頭の$K\,S\,I$だけを$S$にする</span>
 
 </div>
 </div>
 
-$S$ の第3引数がないので、ここで止まる。
+$S$の第3引数がないので、ここで止まる。
 
 ---
 
@@ -305,7 +305,7 @@ $S\,K\,K\,a$
 
 </div>
 
-それぞれ一手ずつ簡約し、$a$ をどう使うか説明せよ。
+それぞれ一手ずつ簡約し、$a$をどう使うか説明せよ。
 
 </div>
 <aside class="ref-box">
@@ -321,7 +321,7 @@ $S\,x\,y\,z\to x\,z\,(y\,z)$
 </div>
 
 <!--
-初手の S だけ書かせ、a がどの二か所に現れるかを確認する。その後、I と K の違いで何が残るかを比べる。
+初手のSだけ書かせ、aがどの二か所に現れるかを確認する。その後、IとKの違いで何が残るかを比べる。
 -->
 
 ---
@@ -344,7 +344,7 @@ $S\,I\,I\,a$
 
 $I\,a\,(I\,a)$
 
-<span class="note">両方の $I$ に渡す</span>
+<span class="note">両方の$I$に渡す</span>
 
 </div>
 <div class="step">
@@ -353,7 +353,7 @@ $I\,a\,(I\,a)$
 
 $a\,(I\,a)$
 
-<span class="note">左の部分に $I$ の規則を使う</span>
+<span class="note">左の部分に$I$の規則を使う</span>
 
 </div>
 <div class="step">
@@ -387,7 +387,7 @@ $S\,K\,K\,a$
 
 <mark class="redex">$K\,a\,(K\,a)$</mark>
 
-<span class="note">次は外側の $K$ に注目</span>
+<span class="note">次は外側の$K$に注目</span>
 
 </div>
 <div class="step">
@@ -401,7 +401,7 @@ $S\,K\,K\,a$
 </div>
 </div>
 
-$S\,K\,K$ はどの引数もそのまま返す。$I$ の働きを $S$ と $K$ だけで表せた。
+$S\,K\,K$はどの引数もそのまま返す。$I$の働きを$S$と$K$だけで表せた。
 
 ---
 
@@ -420,21 +420,21 @@ $S\,K\,K$ はどの引数もそのまま返す。$I$ の働きを $S$ と $K$ �
 <!-- header: "第2回 › 2. λの除去 › 2.1 ブラケット抽象" -->
 
 
-# <span class="slide-kind">講義</span>λ を取り除くブラケット抽象
+# <span class="slide-kind">講義</span>ブラケット抽象によるλ除去
 
-$[x]M$ は $\lambda x.\,M$ と同じ働きをする式を表す。$M$ は変数、コンビネータ、適用からなる。上から順に当てはまる規則を使う。
+$[x]M$は$\lambda x.\,M$と同じ働きをする式を表す。$M$は変数、コンビネータ、適用からなる。上から順に当てはまる規則を使う。
 
 $[x]x \mathrel{:=} I$　自身を返す。
 
-$[x]M \mathrel{:=} K\,M$　$x$ が $M$ に自由に現れない場合。
+$[x]M \mathrel{:=} K\,M$　$x$が$M$に自由に現れない場合。
 
 $[x](M\,N) \mathrel{:=} S\,([x]M)\,([x]N)$　それ以外の適用。
 
-たとえば $x$ が $a$ と異なるなら、$[x]a$ は $K\,a$ になる。どんな引数を渡しても $a$ を返す。
+たとえば$x$が$a$と異なるなら、$[x]a$は$K\,a$になる。どんな引数を渡しても$a$を返す。
 
 ---
 
-# <span class="slide-kind exercise">演習 2.1</span>自己適用から λ を取り除く
+# <span class="slide-kind exercise">演習 2.1</span>自己適用からのλ除去
 
 <div class="split">
 <div>
@@ -444,7 +444,7 @@ $[x](x\,x)$
 
 </div>
 
-ブラケット抽象の定義を適用し、$x$ が消えるところまで進めよ。
+ブラケット抽象の定義を適用し、$x$が消えるところまで進めよ。
 
 </div>
 <aside class="ref-box">
@@ -457,12 +457,12 @@ $[x](M\,N) \mathrel{:=} S\,([x]M)\,([x]N)$
 </div>
 
 <!--
-止まったら、括弧の中の x x は適用だと示す。S の右側に残る二つの [x]x を一つずつ処理してもらう。
+止まったら、括弧の中のx xは適用だと示す。Sの右側に残る二つの [x]xを一つずつ処理してもらう。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 2.1</span>自己適用から λ を取り除く
+# <span class="slide-kind answer">解答 2.1</span>自己適用からのλ除去
 
 <div class="steps">
 <div class="step">
@@ -510,11 +510,11 @@ $S\,I\,([x]x)$
 <!-- header: "第2回 › 2. λの除去 › 2.2 SKへの変換" -->
 
 
-# <span class="slide-kind">講義</span>閉じた λ項から SK へ
+# <span class="slide-kind">講義</span>閉じたλ項のSKへの変換
 
-内側の λ から順にブラケット抽象を適用すると、束縛されていた変数が消える。閉じた λ項では最後に自由変数も残らない。
+内側のλから順にブラケット抽象を適用すると、束縛されていた変数が消える。閉じたλ項では最後に自由変数も残らない。
 
-$I$ の代わりに $S\,K\,K$ を使えば、閉じた λ項の計算を $S$ と $K$ の適用で表せる。
+$I$の代わりに$S\,K\,K$を使えば、閉じたλ項の計算を$S$と$K$の適用で表せる。
 
 <!--
 変換は内側の抽象から進める。自由変数のある途中の式で変数が残ってもよい。変換対象が閉じていれば最後には残らないと確認する。
@@ -543,7 +543,7 @@ $I$ の代わりに $S\,K\,K$ を使えば、閉じた λ項の計算を $S$ と
 $$
 \iota \mathrel{:=} \lambda f.\,f\,S\,K
 $$
-ここからは $S,K,I$ に加えて、次の書き換え規則を使う。
+ここからは$S,K,I$に加えて、次の書き換え規則を使う。
 $$
 \iota\,x\to x\,S\,K
 $$
@@ -551,7 +551,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習 3.1</span>イオタを自分自身に適用する
+# <span class="slide-kind exercise">演習 3.1</span>イオタの自己適用
 
 <div class="split">
 <div>
@@ -561,7 +561,7 @@ $\iota\,\iota$
 
 </div>
 
-まずこの項を簡約せよ。次に任意の引数 $a$ を渡すとどうなるか。
+まずこの項を簡約せよ。次に任意の引数$a$を渡すとどうなるか。
 
 </div>
 <aside class="ref-box">
@@ -571,18 +571,18 @@ $\iota\,x\to x\,S\,K$
 $K\,x\,y\to x$  
 $S\,x\,y\,z\to x\,z\,(y\,z)$
 
-最後に $S$ の引数がいくつあるか数える。
+最後に$S$の引数がいくつあるか数える。
 
 </aside>
 </div>
 
 <!--
-解答を出す前に、どの規則を使い、先頭に何個の引数があるか尋ねる。引数なしで止まる形を答えた後、任意の a を渡す問いに進む。
+解答を出す前に、どの規則を使い、先頭に何個の引数があるか尋ねる。引数なしで止まる形を答えた後、任意のaを渡す問いに進む。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 3.1</span>イオタを自分自身に適用する（1）
+# <span class="slide-kind answer">解答 3.1</span>イオタの自己適用（1）
 
 <div class="steps">
 <div class="step">
@@ -618,16 +618,16 @@ $S\,S\,K\,K$
 
 <mark class="changed">$S\,K\,(K\,K)$</mark>
 
-<span class="note">先頭の $S$ の規則</span>
+<span class="note">先頭の$S$の規則</span>
 
 </div>
 </div>
 
-先頭の $S$ には引数が二つある。ここで止まる。
+先頭の$S$には引数が二つある。ここで止まる。
 
 ---
 
-# <span class="slide-kind answer">解答 3.1</span>イオタを自分自身に適用する（2）
+# <span class="slide-kind answer">解答 3.1</span>イオタの自己適用（2）
 
 <div class="steps">
 <div class="step">
@@ -645,7 +645,7 @@ $S\,K\,(K\,K)\,a$
 
 <mark class="redex">$K\,a\,((K\,K)\,a)$</mark>
 
-<span class="note">先頭の $S$ の規則</span>
+<span class="note">先頭の$S$の規則</span>
 
 </div>
 <div class="step">
@@ -654,15 +654,15 @@ $S\,K\,(K\,K)\,a$
 
 <mark class="changed">$a$</mark>
 
-<span class="note">外側の $K$ の規則</span>
+<span class="note">外側の$K$の規則</span>
 
 </div>
 </div>
 
-$\iota\,\iota$ は、引数を一つ渡したときに $I$ と同じ働きをする。
+$\iota\,\iota$は、引数を一つ渡したときに$I$と同じ働きをする。
 
 <!--
-前のページで止まった形と記号 I を指し、同じ働きをどのように確かめたか尋ねる。任意の引数 a をどちらに渡しても a が返ることを確認する。
+前のページで止まった形と記号Iを指し、同じ働きをどのように確かめたか尋ねる。任意の引数aをどちらに渡してもaが返ることを確認する。
 -->
 
 ---
@@ -670,17 +670,17 @@ $\iota\,\iota$ は、引数を一つ渡したときに $I$ と同じ働きをす
 <!-- header: "第2回 › 3. イオタコンビネータ › 3.2 KとSの構成" -->
 
 
-# <span class="slide-kind">講義</span>イオタを重ねる記法
+# <span class="slide-kind">講義</span>イオタの反復適用の記法
 
-前の演習の結果を $A$ と呼び、イオタを一つずつ足す。
+前の演習の結果を$A$と呼び、イオタを一つずつ足す。
 $$
 A\mathrel{:=}\iota\,\iota,\quad B\mathrel{:=}\iota\,A,\quad C\mathrel{:=}\iota\,B,\quad D\mathrel{:=}\iota\,C
 $$
-$A\,a\xrightarrow{*}a$ を任意の $a$ について使える。$\xrightarrow{*}$ は0手以上の簡約をまとめた矢印である。
+$A\,a\xrightarrow{*}a$を任意の$a$について使える。$\xrightarrow{*}$は0手以上の簡約をまとめた矢印である。
 
 ---
 
-# <span class="slide-kind exercise">演習 3.2-1</span>イオタをもう一つ重ねる
+# <span class="slide-kind exercise">演習 3.2-1</span>イオタの多重適用
 
 <div class="split">
 <div>
@@ -690,7 +690,7 @@ $B\equiv_{\mathrm{def}}\iota\,(\iota\,\iota)$
 
 </div>
 
-先ほどの $A$ の働きを使って簡約せよ。
+先ほどの$A$の働きを使って簡約せよ。
 
 </div>
 <aside class="ref-box">
@@ -706,12 +706,12 @@ $B\mathrel{:=}\iota\,A,\quad A\,a\xrightarrow{*}a$
 </div>
 
 <!--
-最初に外側のイオタを適用し、A に何が渡るかを書かせる。途中の行を全部書ける受講者と、既知の A の働きを使う受講者の両方の答えを受け付ける。
+最初に外側のイオタを適用し、Aに何が渡るかを書かせる。途中の行を全部書ける受講者と、既知のAの働きを使う受講者の両方の答えを受け付ける。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 3.2-1</span>イオタをもう一つ重ねる（1）
+# <span class="slide-kind answer">解答 3.2-1</span>イオタの多重適用（1）
 
 <div class="steps compact">
 <div class="step">
@@ -738,7 +738,7 @@ $\iota\,A$
 
 $\iota\,\iota\,S\,K$
 
-<span class="note">略記 $A$ を展開</span>
+<span class="note">略記$A$を展開</span>
 
 </div>
 <div class="step">
@@ -747,14 +747,14 @@ $\iota\,\iota\,S\,K$
 
 $\iota\,S\,K\,S\,K$
 
-<span class="note">先頭の $\iota\,\iota$ を簡約</span>
+<span class="note">先頭の$\iota\,\iota$を簡約</span>
 
 </div>
 </div>
 
 ---
 
-# <span class="slide-kind answer">解答 3.2-1</span>イオタをもう一つ重ねる（2）
+# <span class="slide-kind answer">解答 3.2-1</span>イオタの多重適用（2）
 
 <div class="steps compact">
 <div class="step">
@@ -772,7 +772,7 @@ $\iota\,S\,K\,S\,K$
 
 $S\,S\,K\,K\,S\,K$
 
-<span class="note">先頭の $\iota\,S$ を $S\,S\,K$ にする</span>
+<span class="note">先頭の$\iota\,S$を$S\,S\,K$にする</span>
 
 </div>
 <div class="step">
@@ -781,7 +781,7 @@ $S\,S\,K\,K\,S\,K$
 
 $S\,K\,(K\,K)\,S\,K$
 
-<span class="note">先頭の $S\,S\,K\,K$ に $S$ の規則</span>
+<span class="note">先頭の$S\,S\,K\,K$に$S$の規則</span>
 
 </div>
 <div class="step key">
@@ -790,7 +790,7 @@ $S\,K\,(K\,K)\,S\,K$
 
 <mark class="redex">$K\,S\,((K\,K)\,S)\,K$</mark>
 
-<span class="note">次の $S$ にも引数が三つある</span>
+<span class="note">次の$S$にも引数が三つある</span>
 
 </div>
 <div class="step">
@@ -799,16 +799,16 @@ $S\,K\,(K\,K)\,S\,K$
 
 <mark class="changed">$S\,K$</mark>
 
-<span class="note">先頭の $K$ が第2引数を捨てる</span>
+<span class="note">先頭の$K$が第2引数を捨てる</span>
 
 </div>
 </div>
 
-この簡約列は、$A\,S$ が $S$ を返し、最後の $K$ が残ることを示す。
+この簡約列は、$A\,S$が$S$を返し、最後の$K$が残ることを示す。
 
 ---
 
-# <span class="slide-kind exercise">演習 3.2-2</span>イオタによる $K$ の構成
+# <span class="slide-kind exercise">演習 3.2-2</span>イオタによる$K$の構成
 
 <div class="split">
 <div>
@@ -834,12 +834,12 @@ $C\mathrel{:=}\iota\,B,\quad B\xrightarrow{*}S\,K$
 </div>
 
 <!--
-前の問題で得た B の形を右欄から拾う。式を書き換えたあとも末尾の S と K を消さず、先頭の S の三つの引数を順に読み上げる。
+前の問題で得たBの形を右欄から拾う。式を書き換えたあとも末尾のSとKを消さず、先頭のSの三つの引数を順に読み上げる。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 3.2-2</span>イオタによる $K$ の構成
+# <span class="slide-kind answer">解答 3.2-2</span>イオタによる$K$の構成
 
 <div class="steps compact">
 <div class="step">
@@ -875,7 +875,7 @@ $S\,K\,S\,K$
 
 <mark class="redex">$K\,K\,(S\,K)$</mark>
 
-<span class="note">先頭の $S$ の規則</span>
+<span class="note">先頭の$S$の規則</span>
 
 </div>
 <div class="step">
@@ -891,7 +891,7 @@ $S\,K\,S\,K$
 
 ---
 
-# <span class="slide-kind exercise">演習 3.2-3</span>イオタによる $S$ の構成
+# <span class="slide-kind exercise">演習 3.2-3</span>イオタによる$S$の構成
 
 <div class="split wide-target">
 <div>
@@ -917,12 +917,12 @@ $D\mathrel{:=}\iota\,C,\quad C\xrightarrow{*}K$
 </div>
 
 <!--
-まず前問の C の結果を使わせる。最後の K に二つの引数がそろったら、どちらを残すのかを答えてもらい、S と K が両方得られたことを確認する。
+まず前問のCの結果を使わせる。最後のKに二つの引数がそろったら、どちらを残すのかを答えてもらい、SとKが両方得られたことを確認する。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 3.2-3</span>イオタによる $S$ の構成
+# <span class="slide-kind answer">解答 3.2-3</span>イオタによる$S$の構成
 
 <div class="steps">
 <div class="step">
@@ -1002,25 +1002,25 @@ $C\,S\,K$
 
 # <span class="slide-kind exercise">Lean 演習 4.2</span>一手の簡約候補
 
-一手で進める候補を予想し、各行を `end Lecture02` の直前に入力せよ。
+一手で進める候補を予想し、各行を`end Lecture02`の直前に入力せよ。
 
 ```lean
 #eval oneStep ski[K (I a) b]
 #eval oneStep ski[S I I a]
 ```
 
-1問目の二つの候補を `ski[...]` に入れ、それぞれもう一手進めよ。2問目では、`a` が現れる場所を確かめよ。
+1問目の二つの候補を`ski[...]`に入れ、それぞれもう一手進めよ。2問目では、`a`が現れる場所を確かめよ。
 
 ---
 
 # <span class="slide-kind answer">Lean 解答 4.2</span>一手の簡約候補
 
-$K\,(I\,a)\,b$ の候補は `["I a", "K a b"]` である。
+$K\,(I\,a)\,b$の候補は`["I a", "K a b"]`である。
 
-- 外側の $K$ を簡約すると $I\,a$ になり、次の一手で $a$ になる。
-- 内側の $I$ を簡約すると $K\,a\,b$ になり、次の一手で $a$ になる。
+- 外側の$K$を簡約すると$I\,a$になり、次の一手で$a$になる。
+- 内側の$I$を簡約すると$K\,a\,b$になり、次の一手で$a$になる。
 
-$S\,I\,I\,a$ の候補は `["I a (I a)"]` である。$S$ の規則によって、第3引数の $a$ が二か所に現れる。
+$S\,I\,I\,a$の候補は`["I a (I a)"]`である。$S$の規則によって、第3引数の$a$が二か所に現れる。
 
 ---
 
@@ -1029,7 +1029,7 @@ $S\,I\,I\,a$ の候補は `["I a (I a)"]` である。$S$ の規則によって�
 
 # <span class="slide-kind exercise">Lean 演習 4.3</span>イオタによる恒等関数の構成
 
-講義で作った $C$ と $D$ を使い、$D\,C\,C\,a$ の結果を予想せよ。
+講義で作った$C$と$D$を使い、$D\,C\,C\,a$の結果を予想せよ。
 
 ```lean
 #eval IO.println (reductionTrace 80 ski[{D} {C} {C} a])
@@ -1037,19 +1037,19 @@ $S\,I\,I\,a$ の候補は `["I a (I a)"]` である。$S$ の規則によって�
 
 `{D}`と`{C}`にはイオタで定義した項が入る。`reductionTrace`は外側、左、右の順に簡約箇所を探し、最初の箇所を簡約する。出力は最大80手である。
 
-$S$ が $a$ を複製する手と、$K$ が片方を捨てる手を探せ。
+$S$が$a$を複製する手と、$K$が片方を捨てる手を探せ。
 
 ---
 
 # <span class="slide-kind answer">Lean 解答 4.3</span>イオタによる恒等関数の構成
 
-$D$ は $S$ に、$C$ は $K$ に簡約できる。手計算で確かめた $S\,K\,K\,a$ と同じく、結果は $a$ になる。
+$D$は$S$に、$C$は$K$に簡約できる。手計算で確かめた$S\,K\,K\,a$と同じく、結果は$a$になる。
 
 $$
 S\,C\,C\,a \to C\,a\,(C\,a)
 $$
 
-Leanの表示では $C$ がイオタの式に展開されている。この一手で $a$ が二か所に現れ、最後の $K\,a\,(C\,a)\to a$ で右側が捨てられる。
+Leanの表示では$C$がイオタの式に展開されている。この一手で$a$が二か所に現れ、最後の$K\,a\,(C\,a)\to a$で右側が捨てられる。
 
 <!-- 実演: node lecture-demo.mjs でイオタ演習の簡約列を一手ずつ確認できる。 -->
 

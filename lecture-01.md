@@ -75,34 +75,34 @@ title: 第1回　λ計算と自然数
 
 # <span class="slide-kind">講義</span>関数への入力と出力
 
-関数 $f$ に $3$ を入れると $4$ が返る。
+関数$f$に$3$を入力すると$4$が返る。
 $$
 f(x) \mathrel{:=} x+1 \qquad f(3)=4
 $$
-入力と出力の組として、この対応を $(3,4)$ と書ける。
+入力と出力の組として、この対応を$(3,4)$と書ける。
 
 ---
 
 # <span class="slide-kind">講義</span>入力と出力の組
 
-定義域 $A$ は入力の集合、終域 $B$ は出力の候補の集合である。
+定義域$A$は入力の集合、終域$B$は出力の候補の集合である。
 $$
 A\mathrel{:=}\{0,1\},\quad B\mathrel{:=}\{0,1,2\}
 $$
-直積 $A\times B$ は、入力と出力候補を並べたすべての順序対の集合である。
+直積$A\times B$は、入力と出力候補を並べたすべての順序対の集合である。
 $$
 A\times B=\{(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)\}
 $$
 
 <!--
-順序対は第1成分を入力、第2成分を出力候補として読む。たとえば (0, 2) が直積に含まれても、実際に 0 を 2 に対応させるかは別途選べると確認する。
+順序対は第1成分を入力、第2成分を出力候補として読む。たとえば (0, 2) が直積に含まれても、実際に0を2に対応させるかは別途選べると確認する。
 -->
 
 ---
 
 # <span class="slide-kind">講義</span>関数を定める二つの条件
 
-対応を表す関係を $R\subseteq A\times B$ とする。関数を $(A,B,R)$ という三つ組で表すとき、$R$ は次を満たす。
+対応を表す関係を$R\subseteq A\times B$とする。関数を$(A,B,R)$という三つ組で表すとき、$R$は次を満たす。
 
 1. **全域性**　どの入力にも出力がある。
 2. **一意性**　同じ入力に対応する出力は一つに決まる。
@@ -124,7 +124,7 @@ $R_2=\{(0,1),(0,2)\}$
 
 </div>
 
-どちらが $A\to B$ の関数の対応を表すか。
+どちらが$A\to B$の関数の対応を表すか。
 
 </div>
 <aside class="ref-box">
@@ -146,15 +146,15 @@ $B=\{0,1,2\}$
 
 # <span class="slide-kind answer">解答 1.1</span>関数になる対応
 
-$R_1$ は $0\mapsto 1,\ 1\mapsto 2$ の対応で、全域性と一意性を満たす。
+$R_1$は$0\mapsto 1,\ 1\mapsto 2$の対応で、全域性と一意性を満たす。
 
-$R_2$ は $1$ の出力がなく、$0$ の出力が二つある。どちらの条件も満たさない。
+$R_2$は$1$の出力がなく、$0$の出力が二つある。どちらの条件も満たさない。
 
 ---
 
-# <span class="slide-kind">講義</span>対応と求め方
+# <span class="slide-kind">講義</span>対応と計算手順
 
-同じ関数の値を、異なる手順で求められる。たとえば次の二つは、どちらも $7$ の二倍を求める。
+同じ関数の値を、異なる手順で求められる。たとえば次の二つは、どちらも$7$の二倍を求める。
 $$
 2\times 7 = 14,\qquad 7+7=14
 $$
@@ -214,13 +214,13 @@ $$
 <!-- header: "第1回 › 2. λ計算の規則 › 2.1 構文と束縛" -->
 
 
-# <span class="slide-kind">講義</span>λ項を作る三つの方法
+# <span class="slide-kind">講義</span>λ項の構文
 
-| 形 | 呼び方 | 読み方 |
+| 形式 | 名称 | 意味 |
 |---|---|---|
-| $x$ | 変数 | 名前 $x$ |
-| $\lambda x.\,M$ | 抽象 | $x$ を引数とする。$M$ が本体 |
-| $M\,N$ | 適用 | $M$ を $N$ に適用する |
+| $x$ | 変数 | 名前$x$ |
+| $\lambda x.\,M$ | 抽象 | $x$を引数とする。$M$が本体 |
+| $M\,N$ | 適用 | $M$を$N$に適用する |
 
 これらを有限回組み合わせて項を作る。
 
@@ -232,24 +232,24 @@ $$
 $$
 M\,N\,L \equiv (M\,N)\,L
 $$
-**λ の本体は右へできるだけ伸びる**
+**抽象の本体は右端まで**
 $$
 \begin{aligned}
 \lambda x.\,M\,N &\equiv \lambda x.\,(M\,N) \\
 \lambda x.\lambda y.\,M &\equiv \lambda x.\,(\lambda y.\,M)
 \end{aligned}
 $$
-ここで $\equiv$ は、括弧を補うと同じ構造になることを表す。
+ここで$\equiv$は、括弧を補うと同じ構造になることを表す。
 
 ---
 
 # <span class="slide-kind">講義</span>変数の束縛と代入
 
-変数の出現は、それを囲む同じ名前の λ のうち、最も内側のものに束縛される。該当する λ がなければ、その出現は自由である。
+変数の出現は、それを囲む同じ名前のλのうち、最も内側のものに束縛される。該当するλがなければ、その出現は自由である。
 $$
 \lambda x.\,x\,y
 $$
-本体の $x$ はこの λ に**束縛**され、$y$ は**自由**である。$M[x\mathrel{:=}N]$ は、$M$ 内で自由に現れる $x$ を $N$ で置き換える。
+本体の$x$はこのλに**束縛**され、$y$は**自由**である。$M[x\mathrel{:=}N]$は、$M$内で自由に現れる$x$を$N$で置き換える。
 
 ---
 
@@ -258,13 +258,13 @@ $$
 
 # <span class="slide-kind">講義</span>β簡約の規則
 
-適用 $(\lambda x.\,M)\,N$ では、本体 $M$ に自由に現れる $x$ を引数 $N$ で置き換える。
+適用$(\lambda x.\,M)\,N$では、本体$M$に自由に現れる$x$を引数$N$で置き換える。
 $$
 (\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]
 $$
 λの本体や適用の引数など、式の一部分にもこの規則を使える。
 
-代入によって $N$ の自由変数が束縛される場合は、先に $M$ 内の束縛名を変える。具体例は後の演習で扱う。
+代入によって$N$の自由変数が束縛される場合は、先に$M$内の束縛変数名を変える。具体例は後の演習で扱う。
 
 ---
 
@@ -279,7 +279,7 @@ $(\lambda x.\,y)\,a$
 
 </div>
 
-それぞれ β簡約を一手行え。
+それぞれβ簡約を一手行え。
 
 </div>
 <aside class="ref-box">
@@ -304,15 +304,15 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 $$
 (\lambda x.\,x)\,a \xrightarrow{\beta} a
 $$
-本体の $x$ を $a$ に置き換えた。
+本体の$x$を$a$に置き換える。
 $$
 (\lambda x.\,y)\,a \xrightarrow{\beta} y
 $$
-本体に $x$ の出現がないので、引数は捨てられる。
+本体に$x$が現れないので、引数$a$を捨てる。
 
 ---
 
-# <span class="slide-kind exercise">演習 2.2-2</span>引数を二つ順に渡す
+# <span class="slide-kind exercise">演習 2.2-2</span>2引数の順次適用
 
 <div class="split">
 <div>
@@ -342,7 +342,7 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 
 ---
 
-# <span class="slide-kind answer">解答 2.2-2</span>引数を二つ順に渡す（1）
+# <span class="slide-kind answer">解答 2.2-2</span>2引数の順次適用（1）
 
 <div class="steps">
 <div class="step">
@@ -378,7 +378,7 @@ $((\lambda x.\lambda y.\,x)\,a)\,b$
 
 ---
 
-# <span class="slide-kind answer">解答 2.2-2</span>引数を二つ順に渡す（2）
+# <span class="slide-kind answer">解答 2.2-2</span>2引数の順次適用（2）
 
 <div class="steps">
 <div class="step">
@@ -414,7 +414,7 @@ $(\lambda y.\,y)\,b$
 
 ---
 
-# <span class="slide-kind exercise">演習 2.2-3</span>関数を引数として渡す
+# <span class="slide-kind exercise">演習 2.2-3</span>高階関数の適用
 
 <div class="split wide-target">
 <div>
@@ -425,7 +425,7 @@ $(\lambda f.\lambda x.\,f\,(f\,x))\,g\,a$
 
 </div>
 
-それぞれ β簡約せよ。
+それぞれβ簡約せよ。
 
 </div>
 <aside class="ref-box">
@@ -439,12 +439,12 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 </div>
 
 <!--
-1問目で、抽象全体を一つの引数として括弧ごと代入する。2問目は最終式を言う前に、元の本体に f が何回現れるかを数えてもらう。
+1問目で、抽象全体を一つの引数として括弧ごと代入する。2問目は最終式を言う前に、元の本体にfが何回現れるかを数えてもらう。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 2.2-3</span>関数を引数として渡す（1）
+# <span class="slide-kind answer">解答 2.2-3</span>高階関数の適用（1）
 
 <div class="steps">
 <div class="step">
@@ -478,7 +478,7 @@ $(\lambda f.\,f\,a)\,(\lambda x.\,x)$
 
 ---
 
-# <span class="slide-kind answer">解答 2.2-3</span>関数を引数として渡す（2）
+# <span class="slide-kind answer">解答 2.2-3</span>高階関数の適用（2）
 
 <div class="steps">
 <div class="step">
@@ -496,7 +496,7 @@ $(\lambda f.\lambda x.\,f\,(f\,x))\,g\,a$
 
 <mark class="redex">$(\lambda x.\,g\,(g\,x))\,a$</mark>
 
-<span class="note">関数 $g$ を受け取る</span>
+<span class="note">関数$g$を受け取る</span>
 
 </div>
 <div class="step">
@@ -505,7 +505,7 @@ $(\lambda f.\lambda x.\,f\,(f\,x))\,g\,a$
 
 <mark class="changed">$g\,(g\,a)$</mark>
 
-<span class="note">初期値 $a$ から2回適用</span>
+<span class="note">初期値$a$から2回適用</span>
 
 </div>
 </div>
@@ -517,17 +517,17 @@ $(\lambda f.\lambda x.\,f\,(f\,x))\,g\,a$
 <!-- header: "第1回 › 2. λ計算の規則 › 2.3 α変換" -->
 
 
-# <span class="slide-kind">講義</span>束縛名の付け替え
+# <span class="slide-kind">講義</span>束縛変数名の付け替え
 
-束縛名と、その λ が束縛する出現を新しい名前に替えてよい。これを **α変換**と呼ぶ。
+束縛変数名と、そのλが束縛する出現を新しい名前に替えてよい。これを**α変換**と呼ぶ。
 $$
 \lambda x.\,x\,y\equiv_{\alpha}\lambda z.\,z\,y
 $$
-$\equiv_{\alpha}$ は束縛名だけが違うことを表す。新しい名前には、衝突を避けるため式に現れていない名前を選べる。
+$\equiv_{\alpha}$は束縛変数名だけが違うことを表す。新しい名前には、衝突を避けるため式に現れていない名前を選べる。
 
 ---
 
-# <span class="slide-kind exercise">演習 2.3</span>自由な変数を保つ
+# <span class="slide-kind exercise">演習 2.3</span>変数捕獲の回避
 
 <div class="split">
 <div>
@@ -537,7 +537,7 @@ $(\lambda x.\lambda y.\,x)\,y$
 
 </div>
 
-引数の $y$ が自由なままになるように簡約せよ。
+引数の$y$が自由なままになるように簡約せよ。
 
 </div>
 <aside class="ref-box">
@@ -545,18 +545,18 @@ $(\lambda x.\lambda y.\,x)\,y$
 
 $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 
-代入前に、捕獲の原因になる束縛名を新しい名前に替える。
+代入前に、捕獲の原因になる束縛変数名を新しい名前に替える。
 
 </aside>
 </div>
 
 <!--
-最初に、末尾の y がどの λ の本体にあるか尋ねる。書き換え後に y の自由・束縛が変わっていないかを確認してから、別の新しい名前を選んでもよいと補う。
+最初に、末尾のyがどのλの本体にあるか尋ねる。書き換え後にyの自由・束縛が変わっていないかを確認してから、別の新しい名前を選んでもよいと補う。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 2.3</span>自由な変数を保つ
+# <span class="slide-kind answer">解答 2.3</span>変数捕獲の回避
 
 <div class="steps">
 <div class="step">
@@ -565,7 +565,7 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 
 $(\lambda x.\lambda y.\,x)\,y$
 
-<span class="note">引数の $y$ は自由</span>
+<span class="note">引数の$y$は自由</span>
 
 </div>
 <div class="step key">
@@ -574,7 +574,7 @@ $(\lambda x.\lambda y.\,x)\,y$
 
 <mark class="redex">$(\lambda x.\lambda z.\,x)\,y$</mark>
 
-<span class="note">内側の束縛名を $z$ に替える</span>
+<span class="note">内側の束縛変数名を$z$に替える</span>
 
 </div>
 <div class="step">
@@ -583,7 +583,7 @@ $(\lambda x.\lambda y.\,x)\,y$
 
 <mark class="changed">$\lambda z.\,y$</mark>
 
-<span class="note">自由な $y$ を代入</span>
+<span class="note">自由な$y$を代入</span>
 
 </div>
 </div>
@@ -608,18 +608,18 @@ $(\lambda x.\lambda y.\,x)\,y$
 
 # <span class="slide-kind">講義</span>チャーチ数
 
-数を、関数 $f$ を初期値 $x$ に何回適用するかで表す。$\overline{n}$ は自然数 $n$ のチャーチ数である。
+数を、関数$f$を初期値$x$に何回適用するかで表す。$\overline{n}$は自然数$n$のチャーチ数である。
 
 $\overline{0} \mathrel{:=} \lambda f.\lambda x.\,x$  
 $\overline{1} \mathrel{:=} \lambda f.\lambda x.\,f\,x$  
 $\overline{2} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,x)$  
 $\overline{3} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,(f\,x))$
 
-$\equiv_{\mathrm{def}}$ は、定義を使って式を書き換えたことを表す。
+$\equiv_{\mathrm{def}}$は、定義を使って式を書き換えたことを表す。
 
 ---
 
-# <span class="slide-kind exercise">演習 3.1</span>チャーチ数を読み取る
+# <span class="slide-kind exercise">演習 3.1</span>チャーチ数の展開と読み取り
 
 <div class="split">
 <div>
@@ -629,7 +629,7 @@ $\overline{2}\,g\,a$
 
 </div>
 
-簡約して、$g$ が何回現れるか確認せよ。
+簡約して、$g$が何回現れるか確認せよ。
 
 </div>
 <aside class="ref-box">
@@ -643,12 +643,12 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 </div>
 
 <!--
-g に具体的な定義を与えずに進める。g(g(a)) が出たら、次ページへ移る前に g を「1足す」、a を0としたときの値を口頭で答えてもらう。
+gに具体的な定義を与えずに進める。g(g(a)) が出たら、次ページへ移る前にgを「1足す」、aを0としたときの値を口頭で答えてもらう。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 3.1</span>チャーチ数を読み取る
+# <span class="slide-kind answer">解答 3.1</span>チャーチ数の展開と読み取り
 
 <div class="steps">
 <div class="step">
@@ -689,7 +689,7 @@ $(\lambda f.\lambda x.\,f\,(f\,x))\,g\,a$
 </div>
 </div>
 
-$g(t)\mathrel{:=}t+1$、$a\mathrel{:=}0$ とすると、$g\,(g\,a)$ の値は2になる。
+$g(t)\mathrel{:=}t+1$、$a\mathrel{:=}0$とすると、$g\,(g\,a)$の値は2になる。
 
 ---
 
@@ -702,11 +702,11 @@ $g(t)\mathrel{:=}t+1$、$a\mathrel{:=}0$ とすると、$g\,(g\,a)$ の値は2�
 $$
 \mathrm{ADD} \mathrel{:=} \lambda m.\lambda n.\lambda f.\lambda x.\,m\,f\,(n\,f\,x)
 $$
-$n\,f\,x$ で $n$ 回、そこから $m\,f$ でさらに $m$ 回適用する。
+$n\,f\,x$で$n$回、そこから$m\,f$でさらに$m$回適用する。
 
 ---
 
-# <span class="slide-kind exercise">演習 3.2</span>加算　1 + 2
+# <span class="slide-kind exercise">演習 3.2</span>加算　$1+2$
 
 <div class="split">
 <div>
@@ -736,7 +736,7 @@ $\overline{2} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,x)$
 
 ---
 
-# <span class="slide-kind answer">解答 3.2</span>加算　1 + 2（1）　引数の代入
+# <span class="slide-kind answer">解答 3.2</span>加算　$1+2$（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -777,11 +777,11 @@ $(\lambda n.\lambda f.\lambda x.\,\overline{1}\,f\,(n\,f\,x))\,\overline{2}$
 </div>
 </div>
 
-次に、λ の本体にある適用を簡約する。
+次に、λの本体にある適用を簡約する。
 
 ---
 
-# <span class="slide-kind answer">解答 3.2</span>加算　1 + 2（2）　内側の2回
+# <span class="slide-kind answer">解答 3.2</span>加算　$1+2$（2）　内側の2回
 
 <div class="steps compact">
 <div class="step">
@@ -808,7 +808,7 @@ $\lambda f.\lambda x.\,\overline{1}\,f\,((\lambda g.\lambda y.\,g\,(g\,y))\,f\,x
 
 <mark class="redex">$\lambda f.\lambda x.\,\overline{1}\,f\,((\lambda y.\,f\,(f\,y))\,x)$</mark>
 
-<span class="note">内側で $g$ に $f$ を代入</span>
+<span class="note">内側で$g$に$f$を代入</span>
 
 </div>
 <div class="step">
@@ -817,7 +817,7 @@ $\lambda f.\lambda x.\,\overline{1}\,f\,((\lambda g.\lambda y.\,g\,(g\,y))\,f\,x
 
 <mark class="changed">$\lambda f.\lambda x.\,\overline{1}\,f\,(f\,(f\,x))$</mark>
 
-<span class="note">内側で $y$ に $x$ を代入</span>
+<span class="note">内側で$y$に$x$を代入</span>
 
 </div>
 </div>
@@ -825,12 +825,12 @@ $\lambda f.\lambda x.\,\overline{1}\,f\,((\lambda g.\lambda y.\,g\,(g\,y))\,f\,x
 外側のチャーチ数1には、今求めた式が初期値として渡る。
 
 <!--
-チャーチ数2の定義を展開するとき、外側の f、x と区別しやすいように束縛名を g、y にα変換した。この行は定義の展開とα変換をまとめて示している。
+チャーチ数2の定義を展開するとき、外側のf、xと区別しやすいように束縛変数名をg、yにα変換した。この行は定義の展開とα変換をまとめて示している。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 3.2</span>加算　1 + 2（3）　外側の1回
+# <span class="slide-kind answer">解答 3.2</span>加算　$1+2$（3）　外側の1回
 
 <div class="steps compact">
 <div class="step">
@@ -857,7 +857,7 @@ $\lambda f.\lambda x.\,(\lambda g.\lambda y.\,g\,y)\,f\,(f\,(f\,x))$
 
 <mark class="redex">$\lambda f.\lambda x.\,(\lambda y.\,f\,y)\,(f\,(f\,x))$</mark>
 
-<span class="note">外側で $g$ に $f$ を代入</span>
+<span class="note">外側で$g$に$f$を代入</span>
 
 </div>
 <div class="step">
@@ -866,7 +866,7 @@ $\lambda f.\lambda x.\,(\lambda g.\lambda y.\,g\,y)\,f\,(f\,(f\,x))$
 
 $\lambda f.\lambda x.\,f\,(f\,(f\,x))$
 
-<span class="note">外側で $y$ に $f\,(f\,x)$ を代入</span>
+<span class="note">外側で$y$に$f\,(f\,x)$を代入</span>
 
 </div>
 <div class="step">
@@ -887,15 +887,15 @@ $\lambda f.\lambda x.\,f\,(f\,(f\,x))$
 
 # <span class="slide-kind">講義</span>乗算
 
-1回分の操作を、すでに $n$ 回繰り返す操作に置き換える。
+1回分の操作を、すでに$n$回繰り返す操作に置き換える。
 $$
 \mathrm{MUL} \mathrel{:=} \lambda m.\lambda n.\lambda f.\,m\,(n\,f)
 $$
-$n\,f$ をひとまとまりの操作として $m$ 回使う。
+$n\,f$をひとまとまりの操作として$m$回使う。
 
 ---
 
-# <span class="slide-kind exercise">演習 3.3</span>乗算　2 × 3
+# <span class="slide-kind exercise">演習 3.3</span>乗算　$2\times3$
 
 <div class="split">
 <div>
@@ -905,7 +905,7 @@ $\mathrm{MUL}\,\overline{2}\,\overline{3}$
 
 </div>
 
-関数 $f$ が合計で何回適用されるか求めよ。
+関数$f$の適用回数を求めよ。
 
 </div>
 <aside class="ref-box">
@@ -920,12 +920,12 @@ $\overline{3} \mathrel{:=} \lambda f.\lambda x.\,f\,(f\,(f\,x))$
 </div>
 
 <!--
-先に、チャーチ数3を f に適用した式を一つの操作として囲ってもらう。展開前に、同じ操作が何回ずつ、何組使われるかを聞く。
+先に、チャーチ数3をfに適用した式を一つの操作として囲ってもらう。展開前に、同じ操作が何回ずつ、何組使われるかを聞く。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 3.3</span>乗算　2 × 3（1）　引数の代入
+# <span class="slide-kind answer">解答 3.3</span>乗算　$2\times3$（1）　引数の代入
 
 <div class="steps compact">
 <div class="step">
@@ -968,7 +968,7 @@ $(\lambda n.\lambda f.\,\overline{2}\,(n\,f))\,\overline{3}$
 
 ---
 
-# <span class="slide-kind answer">解答 3.3</span>乗算　2 × 3（2）　3回分の操作の複製
+# <span class="slide-kind answer">解答 3.3</span>乗算　$2\times3$（2）　3回分の操作の複製
 
 <div class="steps compact">
 <div class="step">
@@ -995,7 +995,7 @@ $\lambda f.\,(\lambda g.\lambda x.\,g\,(g\,x))\,(\overline{3}\,f)$
 
 <mark class="redex">$\lambda f.\lambda x.\,(\overline{3}\,f)\,((\overline{3}\,f)\,x)$</mark>
 
-<span class="note">二つの $g$ に $(\overline{3}\,f)$ を代入</span>
+<span class="note">二つの$g$に$(\overline{3}\,f)$を代入</span>
 
 </div>
 </div>
@@ -1004,7 +1004,7 @@ $\lambda f.\,(\lambda g.\lambda x.\,g\,(g\,x))\,(\overline{3}\,f)$
 
 ---
 
-# <span class="slide-kind answer">解答 3.3</span>乗算　2 × 3（3）　内側の3回
+# <span class="slide-kind answer">解答 3.3</span>乗算　$2\times3$（3）　内側の3回
 
 <div class="steps compact">
 <div class="step">
@@ -1031,7 +1031,7 @@ $\lambda f.\lambda x.\,(\overline{3}\,f)\,((\lambda g.\lambda y.\,g\,(g\,(g\,y))
 
 <mark class="redex">$\lambda f.\lambda x.\,(\overline{3}\,f)\,((\lambda y.\,f\,(f\,(f\,y)))\,x)$</mark>
 
-<span class="note">内側で $g$ に $f$ を代入</span>
+<span class="note">内側で$g$に$f$を代入</span>
 
 </div>
 <div class="step">
@@ -1040,14 +1040,14 @@ $\lambda f.\lambda x.\,(\overline{3}\,f)\,((\lambda g.\lambda y.\,g\,(g\,(g\,y))
 
 <mark class="changed">$\lambda f.\lambda x.\,(\overline{3}\,f)\,(f\,(f\,(f\,x)))$</mark>
 
-<span class="note">内側で $y$ に $x$ を代入</span>
+<span class="note">内側で$y$に$x$を代入</span>
 
 </div>
 </div>
 
 ---
 
-# <span class="slide-kind answer">解答 3.3</span>乗算　2 × 3（4）　外側の3回
+# <span class="slide-kind answer">解答 3.3</span>乗算　$2\times3$（4）　外側の3回
 
 <div class="steps compact wide">
 <div class="step">
@@ -1074,7 +1074,7 @@ $\lambda f.\lambda x.\,((\lambda g.\lambda y.\,g\,(g\,(g\,y)))\,f)\,(f\,(f\,(f\,
 
 $\lambda f.\lambda x.\,(\lambda y.\,f\,(f\,(f\,y)))\,(f\,(f\,(f\,x)))$
 
-<span class="note">外側で $g$ に $f$ を代入</span>
+<span class="note">外側で$g$に$f$を代入</span>
 
 </div>
 <div class="step key">
@@ -1083,7 +1083,7 @@ $\lambda f.\lambda x.\,(\lambda y.\,f\,(f\,(f\,y)))\,(f\,(f\,(f\,x)))$
 
 <mark class="redex">$\lambda f.\lambda x.\,f\,(f\,(f\,(f\,(f\,(f\,x)))))$</mark>
 
-<span class="note">外側で $y$ に内側の結果を代入</span>
+<span class="note">外側で$y$に内側の結果を代入</span>
 
 </div>
 <div class="step">
@@ -1101,9 +1101,9 @@ $\lambda f.\lambda x.\,(\lambda y.\,f\,(f\,(f\,y)))\,(f\,(f\,(f\,x)))$
 
 # <span class="slide-kind">講義</span>チャーチ数の実行と表示
 
-自然数として読むなら、操作に $x\mapsto x+1$、初期値に $0$ を渡す。
+自然数として読むなら、操作に$x\mapsto x+1$、初期値に$0$を渡す。
 
-$f$ の適用の入れ子を表示するには、文字列を `f(...)` で囲む操作と、初期値 `x` を渡す。
+$f$の適用の入れ子を表示するには、文字列を`f(...)`で囲む操作と、初期値`x`を渡す。
 
 ```text
 node lecture-demo.mjs
@@ -1112,7 +1112,7 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 ```
 
 <!--
-プロジェクトのフォルダーで node lecture-demo.mjs を実行する。整数表示と f の入れ子を見比べ、変えたのはチャーチ数に渡す操作と初期値だと確認する。後半のイオタの出力は第2回で使う。
+プロジェクトのフォルダーでnode lecture-demo.mjsを実行する。整数表示とfの入れ子を見比べ、変えたのはチャーチ数に渡す操作と初期値だと確認する。後半のイオタの出力は第2回で使う。
 -->
 
 ---
@@ -1136,9 +1136,9 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 # <span class="slide-kind">Lean 導入</span>Leanの入力方法
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-01-church-nat.lean)。
-左の編集欄で `#eval toNat two` の行にカーソルを置く。右の結果欄（Lean Infoview）に `2` が表示される。
+左の編集欄で`#eval toNat two`の行にカーソルを置く。右の結果欄（Lean Infoview）に`2`が表示される。
 
-半角で `\lam` と入力してスペースキーを押すと `λ` になる。型の記号も同じ方法で入力できる。
+半角で`\lam`と入力してスペースキーを押すと`λ`になる。型の記号も同じ方法で入力できる。
 
 | 入力 | 変換後 |
 |---|---|
@@ -1147,7 +1147,7 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 | `\to` | `→` |
 | `\forall` | `∀` |
 
-演習用コードでは、講義と同じ `λ f. λ x. f (f x)` と書ける。ピリオドの後に半角スペースを入れる。
+演習用コードでは、講義と同じ`λ f. λ x. f (f x)`と書ける。ピリオドの後に半角スペースを入れる。
 
 ---
 
@@ -1164,7 +1164,7 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
   λ m. λ n. λ f. λ x. m f (n f x)
 ```
 
-`add one` は、カリー化した加算に最初の引数を渡した**部分適用**である。チャーチ数をもう一つ渡すと、その数に1を加えたチャーチ数が返る。
+`add one`は、カリー化した加算に最初の引数を渡した**部分適用**である。チャーチ数をもう一つ渡すと、その数に1を加えたチャーチ数が返る。
 
 ---
 
@@ -1173,7 +1173,7 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
 
 # <span class="slide-kind exercise">Lean 演習 4.2</span>チャーチ数の加算と乗算
 
-手計算した $1+2$ と $2\times3$ を確かめる。各コマンドを `end Lecture01` の直前に入力せよ。
+手計算した$1+2$と$2\times3$を確かめる。各コマンドを`end Lecture01`の直前に入力せよ。
 
 ```lean
 #check add one
@@ -1183,22 +1183,22 @@ def add : ChurchNat → ChurchNat → ChurchNat :=
 #reduce mul two three
 ```
 
-`add one` はどんな型か。加算と乗算で、それぞれ数値と `f` の適用回数を照合せよ。
+`add one`はどんな型か。加算と乗算で、それぞれ数値と`f`の適用回数を照合せよ。
 
 ---
 
 # <span class="slide-kind answer">Lean 解答 4.2</span>チャーチ数の加算と乗算
 
-`#check add one` が表示する型は `ChurchNat → ChurchNat` である。
+`#check add one`が表示する型は`ChurchNat → ChurchNat`である。
 
-`#eval` の結果は順に `3` と `6` である。`#reduce` は次の項を表示する。
+`#eval`の結果は順に`3`と`6`である。`#reduce`は次の項を表示する。
 
 ```lean
 fun f x => f (f (f x))
 fun f x => f (f (f (f (f (f x)))))
 ```
 
-`fun f x =>` は `λ f. λ x.` に対応する。手計算と同じく、`f` の適用は3回と6回である。
+`fun f x =>`は`λ f. λ x.`に対応する。手計算と同じく、`f`の適用は3回と6回である。
 
 ---
 
@@ -1207,7 +1207,7 @@ fun f x => f (f (f (f (f (f x)))))
 
 # <span class="slide-kind exercise">Lean 演習 4.3</span>分配法則の検算
 
-次の二つの式をチャーチ数の式に書き換え、`#eval toNat (...)` で結果を比べよ。
+次の二つの式をチャーチ数の式に書き換え、`#eval toNat (...)`で結果を比べよ。
 
 $$
 (4+7)\times(2+3)
@@ -1217,13 +1217,13 @@ $$
 4\times(2+3)+7\times(2+3)
 $$
 
-`fromNat 4` と `fromNat 7` で4と7のチャーチ数を作れる。どちらの式でも、括弧でくくった部分を先にチャーチ数の式に置き換える。
+`fromNat 4`と`fromNat 7`で4と7のチャーチ数を作れる。どちらの式でも、括弧でくくった部分を先にチャーチ数の式に置き換える。
 
 ---
 
 # <span class="slide-kind answer">Lean 解答 4.3</span>分配法則の検算
 
-共通する $2+3$ に `b` という名前を付ける。
+共通する$2+3$に`b`という名前を付ける。
 
 ```lean
 def b : ChurchNat := add two three
@@ -1232,7 +1232,7 @@ def b : ChurchNat := add two three
 #eval toNat (add (mul (fromNat 4) b) (mul (fromNat 7) b))
 ```
 
-どちらも `55` と表示される。一つ目は $11\times5$、二つ目は $20+35$ になる。
+どちらも`55`と表示される。一つ目は$11\times5$、二つ目は$20+35$になる。
 
 ---
 

@@ -15,16 +15,16 @@ title: 第4回　評価戦略と再帰
 同じ式でも、簡約する順序によって結果にたどり着けるかが変わる。
 
 <!--
-ここまでの β簡約で、先にどこを処理するかを選んでいたと振り返る。今日は選択の規則を固定し、同じ式からどのような差が出るかを見る。
+ここまでのβ簡約で、先にどこを処理するかを選んでいたと振り返る。今日は選択の規則を固定し、同じ式からどのような差が出るかを見る。
 -->
 
 ---
 
 # <span class="slide-kind">講義</span>第3回の復習　分岐と繰り返し
 
-- **チャーチブール**は、if の二つの候補から一つを選ぶ。
+- **チャーチブール**は、ifの二つの候補から一つを選ぶ。
 - **前者関数と0判定**で、数を一つ減らし、0に達したかを調べられる。
-- **チャーチリスト**に空の場合の値と要素を処理する関数を渡すと、sum や map を書ける。
+- **チャーチリスト**に空の場合の値と要素を処理する関数を渡すと、sumやmapを書ける。
 
 $$
 \mathrm{IF}\,(\mathrm{ISZERO}\,\overline{0})\,a\,b
@@ -33,7 +33,7 @@ $$
 $$
 
 <!--
-0で止まる処理なら、a に終了時の値、b に処理を続ける式が入ると説明する。どちらの候補をいつ計算するかは、この回の評価戦略へつなぐ。
+0で止まる処理なら、aに終了時の値、bに処理を続ける式が入ると説明する。どちらの候補をいつ計算するかは、この回の評価戦略へつなぐ。
 -->
 
 ---
@@ -80,11 +80,11 @@ $$
 <!-- header: "第4回 › 1. 評価戦略と停止性 › 1.1 正規順序と値呼び" -->
 
 
-# <span class="slide-kind">講義</span>簡約箇所の選び方
+# <span class="slide-kind">講義</span>正規順序と値呼び
 
-**正規順序**は、外側を先に調べ、左右の部分項では左から調べて、最初に見つかった β簡約箇所を選ぶ。必要なら λ の本体にも入る。
+**正規順序**では、外側を先に調べ、左右の部分項では左から調べて、最初に見つかったβ簡約箇所を選ぶ。必要なら抽象の本体も簡約する。
 
-**値呼び**は、関数側、引数側の順に値にしてから適用する。この回では、閉じた抽象を値とし、その本体は簡約しない。
+**値呼び**では、関数側、引数側の順に値にしてから適用する。この回では、閉じた抽象を値とし、抽象の本体は簡約しない。
 
 β簡約できる箇所が残っていないλ項を**正規形**と呼ぶ。
 
@@ -93,13 +93,13 @@ $$
 <!-- header: "第4回 › 1. 評価戦略と停止性 › 1.2 循環する項Ω" -->
 
 
-# <span class="slide-kind">講義</span>循環する項 $\Omega$
+# <span class="slide-kind">講義</span>循環する項$\Omega$
 
 
 $$
 \Omega \mathrel{:=} (\lambda x.\,x\,x)\,(\lambda x.\,x\,x)
 $$
-左の抽象の本体 $x\,x$ に右の抽象を代入すると、出発点と同じ形に戻る。
+左の抽象の本体$x\,x$に右の抽象を代入すると、出発点と同じ形に戻る。
 $$
 (\lambda x.\,x\,x)\,(\lambda x.\,x\,x)\xrightarrow{\beta}(\lambda x.\,x\,x)\,(\lambda x.\,x\,x)
 $$
@@ -142,9 +142,9 @@ $\Omega \xrightarrow{\beta} \Omega$
 $$
 (\lambda x.\lambda u.\,u)\,\Omega \xrightarrow{\beta} \lambda u.\,u
 $$
-**正規順序**では、外側の適用が $\Omega$ を捨てる。
+**正規順序**では、$\Omega$を捨て、1手で$\lambda u.\,u$に達して停止する。
 
-**値呼び**では、引数の $\Omega$ が値になるまで簡約する。毎回同じ形に戻るので、この適用は終わらない。
+**値呼び**では、$\Omega$の簡約で同じ項に戻り続けるため、停止しない。
 
 ---
 
@@ -166,27 +166,27 @@ $$
 
 # <span class="slide-kind">講義</span>再帰と不動点
 
-再帰する関数の本体を作るとき、呼び出し先を引数として受け取る。たとえば $F$ に再帰の候補 $r$ を渡せば、$F\,r$ が階乗の一段分を表す。
+再帰する関数の本体を作るとき、呼び出し先を引数として受け取る。たとえば$F$に再帰呼び出し先$r$を渡せば、$F\,r$が階乗の一段分を表す。
 
-欲しいのは、再帰の候補を自分自身にできる $G$ である。
+求めるのは、再帰呼び出し先に自分自身を使う$G$である。
 $$
 G = F\,G
 $$
-この関係を満たす $G$ を $F$ の不動点と呼ぶ。λ計算では、β簡約を順方向または逆方向に有限回つないで移り合えることを**β同値**といい、$=_{\beta}$ と書く。
+この関係を満たす$G$を$F$の不動点と呼ぶ。λ計算では、β簡約を順方向または逆方向に有限回つないで移り合えることを**β同値**といい、$=_{\beta}$と書く。
 
 ---
 
-# <span class="slide-kind">講義</span>不動点コンビネータ $Y$
+# <span class="slide-kind">講義</span>不動点コンビネータ$Y$
 
 
 $$
 Y \mathrel{:=} \lambda f.\,(\lambda x.\,f\,(x\,x))\,(\lambda x.\,f\,(x\,x))
 $$
-任意の $F$ に対し、次の略記を使って自己適用を追う。
+任意の$F$に対し、次の略記を使って自己適用を追う。
 $$
 W_F \mathrel{:=} \lambda x.\,F\,(x\,x)
 $$
-束縛名 $x$ は $F$ の自由変数を捕まえないように選ぶ。
+束縛変数名$x$は$F$の自由変数の捕獲を避けるように選ぶ。
 
 二つの項が共通の項にβ簡約できれば、二つの項はβ同値である。
 
@@ -216,13 +216,13 @@ $W_F\,W_F$
 $Y\mathrel{:=}\lambda f.\,W_f\,W_f$<br>
 $W_f\mathrel{:=}\lambda x.\,f\,(x\,x)$
 
-必要なら束縛名を付け替える。
+必要なら束縛変数名を付け替える。
 
 </aside>
 </div>
 
 <!--
-まず W_F を二つ並べた式を板書し、左だけ開く。代入先の x が2個あり、右の W_F が2個とも入ることを指で追う。
+まずW_Fを二つ並べた式を板書し、左だけ開く。代入先のxが2個あり、右のW_Fが2個とも入ることを指で追う。
 -->
 
 ---
@@ -245,7 +245,7 @@ $Y\,F$
 
 $(\lambda f.\,W_f\,W_f)\,F$
 
-<span class="note">略記を使って $Y$ の定義を展開</span>
+<span class="note">略記を使って$Y$の定義を展開</span>
 
 </div>
 <div class="step">
@@ -254,7 +254,7 @@ $(\lambda f.\,W_f\,W_f)\,F$
 
 $W_F\,W_F$
 
-<span class="note">二つの $f$ に $F$ を代入</span>
+<span class="note">二つの$f$に$F$を代入</span>
 
 </div>
 <div class="step">
@@ -263,7 +263,7 @@ $W_F\,W_F$
 
 $(\lambda x.\,F\,(x\,x))\,W_F$
 
-<span class="note">左側の $W_F$ だけを展開</span>
+<span class="note">左側の$W_F$だけを展開</span>
 
 </div>
 <div class="step key">
@@ -272,7 +272,7 @@ $(\lambda x.\,F\,(x\,x))\,W_F$
 
 <mark class="redex">$F\,(W_F\,W_F)$</mark>
 
-<span class="note">二つの $x$ に $W_F$ を代入</span>
+<span class="note">二つの$x$に$W_F$を代入</span>
 
 </div>
 </div>
@@ -297,7 +297,7 @@ $F\,(Y\,F)$
 
 $F\,((\lambda f.\,W_f\,W_f)\,F)$
 
-<span class="note">引数の中だけで $Y$ を展開</span>
+<span class="note">引数の中だけで$Y$を展開</span>
 
 </div>
 <div class="step">
@@ -306,12 +306,12 @@ $F\,((\lambda f.\,W_f\,W_f)\,F)$
 
 <mark class="changed">$F\,(W_F\,W_F)$</mark>
 
-<span class="note">引数の中で $f$ に $F$ を代入</span>
+<span class="note">引数の中で$f$に$F$を代入</span>
 
 </div>
 </div>
 
-$Y\,F$ と $F\,(Y\,F)$ は同じ項にたどり着く。よって $Y\,F=_{\beta}F\,(Y\,F)$。
+$Y\,F$と$F\,(Y\,F)$は同じ項にたどり着く。よって$Y\,F=_{\beta}F\,(Y\,F)$。
 
 <!--
 左辺と右辺を2列に並べ、同じ式へ到達したところで止める。β同値を示すために、左辺から右辺の表記へ一直線に進む必要はない。
@@ -322,17 +322,17 @@ $Y\,F$ と $F\,(Y\,F)$ は同じ項にたどり着く。よって $Y\,F=_{\beta}
 <!-- header: "第4回 › 2. 不動点コンビネータと再帰 › 2.2 値呼びとZ" -->
 
 
-# <span class="slide-kind">講義</span>値呼びの不動点コンビネータ $Z$
+# <span class="slide-kind">講義</span>値呼びの不動点コンビネータ$Z$
 
-値呼びで $Y\,F$ を使うと、$F$ の本体に進む前に自己適用を繰り返す。$Z$ は自己適用をλの本体に置き、引数が渡されるまで簡約を遅らせる。
+値呼びで$Y\,F$を使うと、$F$の本体に進む前に自己適用を繰り返す。$Z$は自己適用をλの本体に置き、引数が渡されるまで簡約を遅らせる。
 $$
 Z \mathrel{:=} \lambda f.\,(\lambda x.\,f\,(\lambda v.\,x\,x\,v))\,(\lambda x.\,f\,(\lambda v.\,x\,x\,v))
 $$
-再帰を遅らせるのは内側の $\lambda v$ である。
+再帰を遅らせるのは内側の$\lambda v$である。
 
 ---
 
-# <span class="slide-kind exercise">演習 2.2</span>$Z$が渡す再帰関数
+# <span class="slide-kind exercise">演習 2.2</span>$Z$による再帰関数の受け渡し
 
 <div class="split">
 <div>
@@ -342,7 +342,7 @@ $Z\,F$
 
 </div>
 
-値呼びを使う。$F$ は閉じた抽象とし、$F$ に渡る引数がどんな形か示せ。
+値呼びを使う。$F$は閉じた抽象とし、$F$に渡る引数がどんな形か示せ。
 
 </div>
 <aside class="ref-box">
@@ -358,12 +358,12 @@ $Z\mathrel{:=}\lambda f.\,H_f\,H_f$
 </div>
 
 <!--
-F に渡る引数の外側が λ になったところで止める。ここで自己適用を進めるか、実際の引数が届くまで待つかを問い、値呼びの定義へ戻る。
+Fに渡る引数の外側がλになったところで止める。ここで自己適用を進めるか、実際の引数が届くまで待つかを問い、値呼びの定義へ戻る。
 -->
 
 ---
 
-# <span class="slide-kind answer">解答 2.2</span>$Z$が渡す再帰関数（1）
+# <span class="slide-kind answer">解答 2.2</span>$Z$による再帰関数の受け渡し（1）
 
 <div class="steps compact">
 <div class="step">
@@ -381,7 +381,7 @@ $Z\,F$
 
 $(\lambda f.\,H_f\,H_f)\,F$
 
-<span class="note">内側の二つの抽象を $H_f$ と書く</span>
+<span class="note">内側の二つの抽象を$H_f$と書く</span>
 
 </div>
 <div class="step key">
@@ -390,16 +390,16 @@ $(\lambda f.\,H_f\,H_f)\,F$
 
 <mark class="redex">$H_F\,H_F$</mark>
 
-<span class="note">二つの $f$ に $F$ を代入</span>
+<span class="note">二つの$f$に$F$を代入</span>
 
 </div>
 </div>
 
-$H_f\mathrel{:=}\lambda x.\,f\,(\lambda v.\,x\,x\,v)$ と略記した。右の $H_F$ は抽象なので、値呼びで適用できる。
+$H_f\mathrel{:=}\lambda x.\,f\,(\lambda v.\,x\,x\,v)$と略記した。右の$H_F$は抽象なので、値呼びで適用できる。
 
 ---
 
-# <span class="slide-kind answer">解答 2.2</span>$Z$が渡す再帰関数（2）
+# <span class="slide-kind answer">解答 2.2</span>$Z$による再帰関数の受け渡し（2）
 
 <div class="steps compact">
 <div class="step">
@@ -426,12 +426,12 @@ $(\lambda x.\,F\,(\lambda v.\,x\,x\,v))\,H_F$
 
 <mark class="redex">$F\,(\lambda v.\,H_F\,H_F\,v)$</mark>
 
-<span class="note">二つの $x$ に $H_F$ を代入</span>
+<span class="note">二つの$x$に$H_F$を代入</span>
 
 </div>
 </div>
 
-右側の抽象はすでに値である。自己適用は、実際の引数 $v$ が渡されたときに始まる。
+右側の抽象はすでに値である。自己適用は、実際の引数$v$が渡されたときに始まる。
 
 ---
 
@@ -442,14 +442,14 @@ $(\lambda x.\,F\,(\lambda v.\,x\,x\,v))\,H_F$
 
 第3回のif式を値呼びで実行するには、二つの候補がともに値になっている必要がある。
 
-計算をそれぞれ λ の本体に入れ、選ばれた方にだけダミー引数 $I$ を渡す。
+計算をそれぞれλの本体に入れ、選ばれた方にだけダミー引数$I$を渡す。
 $$
 \mathrm{IF}\,b\,(\lambda u.\,M)\,(\lambda u.\,N)\,I
 $$
-ここで $u$ は候補に自由に現れない新しい名前とする。
+ここで$u$は候補に自由に現れない新しい名前とする。
 
 <!--
-if の二つの候補をそのまま渡す場合と、λ で包んで渡す場合を口頭で比べる。最後のダミー引数の役割は、選択済みの候補だけの本体に入ること。
+ifの二つの候補をそのまま渡す場合と、λで包んで渡す場合を口頭で比べる。最後のダミー引数の役割は、選択済みの候補だけの本体に入ること。
 -->
 
 ---
@@ -471,15 +471,15 @@ if の二つの候補をそのまま渡す場合と、λ で包んで渡す場�
 
 # <span class="slide-kind">講義</span>階乗の再帰式
 
-自然数の階乗は、$0!=1$ と $n!=n\cdot(n-1)!\ (n>0)$ で定義する。
+自然数の階乗は、$0!=1$と$n!=n\cdot(n-1)!\ (n>0)$で定義する。
 
-λ計算では、0なら $\overline{1}$ を返す。正なら、前者の階乗を $r$ で求め、入力を掛ける。
+λ計算では、0なら$\overline{1}$を返す。正なら、前者の階乗を$r$で求め、入力を掛ける。
 $$
 F_{\mathrm{fac}}\mathrel{:=}\lambda r.\lambda n.\,\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{1}\,(\mathrm{MUL}\,n\,(r\,(\mathrm{PRED}\,n)))
 $$
-$\mathrm{FAC}\mathrel{:=}Y\,F_{\mathrm{fac}}$ とすると、$\mathrm{FAC}\,\overline{n}$ は $\overline{n!}$ とβ同値になる。
+$\mathrm{FAC}\mathrel{:=}Y\,F_{\mathrm{fac}}$とすると、$\mathrm{FAC}\,\overline{n}$は$\overline{n!}$とβ同値になる。
 
-この後の手計算はβ同値を使い、Lean演習は正規順序を使う。値呼びで実行する場合は、前に示した $Z$ と遅延した分岐を使う。
+この後の手計算はβ同値を使い、Lean演習は正規順序を使う。値呼びで実行する場合は、前に示した$Z$と遅延した分岐を使う。
 
 ---
 
@@ -493,7 +493,7 @@ $\mathrm{FAC}\,\overline{3}$
 
 </div>
 
-0 に届くまで展開し、戻りながら値を求めよ。
+基底（0）まで展開し、内側から順に値を求めよ。
 
 </div>
 <aside class="ref-box">
@@ -503,13 +503,13 @@ $\mathrm{FAC}\,\overline{0}=_{\beta}\overline{1}$
 
 $\begin{aligned}\mathrm{FAC}\,\overline{n}\ =_{\beta}{}&\mathrm{MUL}\,\overline{n}\\ &\qquad(\mathrm{FAC}\,\overline{n-1})\end{aligned}$
 
-2つ目の式は正の $n$ に使う。
+二つ目の式は正の$n$に使う。
 
 </aside>
 </div>
 
 <!--
-まず 3 から 0 へ下るときの入力だけを書かせる。次に、掛け算は戻るときに内側から求めると説明する。0で何を返せば積が壊れないかを解答の前に問いかける。
+まず3から0へ下るときの入力だけを書かせる。次に、掛け算は戻るときに内側から求めると説明する。0で何を返せば積が壊れないかを解答の前に問いかける。
 -->
 
 ---
@@ -564,7 +564,7 @@ $\mathrm{IF}\,(\mathrm{ISZERO}\,\overline{0})\,\overline{1}\,Q_0$
 </div>
 </div>
 
-$Q_n\mathrel{:=}\mathrm{MUL}\,\overline{n}\,(\mathrm{FAC}\,(\mathrm{PRED}\,\overline{n}))$ は再帰する側の候補である。
+$Q_n\mathrel{:=}\mathrm{MUL}\,\overline{n}\,(\mathrm{FAC}\,(\mathrm{PRED}\,\overline{n}))$は再帰する側の候補である。
 
 ---
 
@@ -631,7 +631,7 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overli
 
 $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,(\mathrm{MUL}\,\overline{1}\,\overline{1}))$
 
-<span class="note">0 の階乗を1にする</span>
+<span class="note">0の階乗を1にする</span>
 
 </div>
 <div class="step">
@@ -670,13 +670,13 @@ $\mathrm{MUL}\,\overline{3}\,(\mathrm{MUL}\,\overline{2}\,\overline{1})$
 
 # <span class="slide-kind">講義</span>フィボナッチ数の再帰式
 
-通常の再帰式は $F_0=0$、$F_1=1$、$F_n=F_{n-1}+F_{n-2}\ (n\ge 2)$ である。
+通常の再帰式は$F_0=0$、$F_1=1$、$F_n=F_{n-1}+F_{n-2}\ (n\ge 2)$である。
 
-$\mathrm{FIB}\mathrel{:=}Y\,F_{\mathrm{fib}}$、$F_{\mathrm{fib}}\mathrel{:=}\lambda r.\lambda n.\,B$ とする。
+$\mathrm{FIB}\mathrel{:=}Y\,F_{\mathrm{fib}}$、$F_{\mathrm{fib}}\mathrel{:=}\lambda r.\lambda n.\,B$とする。
 $$
 \begin{aligned} B &\mathrel{:=}\mathrm{IF}\,(\mathrm{ISZERO}\,n)\,\overline{0}\,(\mathrm{IF}\,(\mathrm{ISZERO}\,p)\,\overline{1}\,A) \\ A &\mathrel{:=}\mathrm{ADD}\,(r\,p)\,(r\,(\mathrm{PRED}\,p)),\qquad p\mathrel{:=}\mathrm{PRED}\,n \end{aligned}
 $$
-0判定は順に $n=0$ と $n=1$ に対応する。$n\ge 2$ の分岐も再帰式に従うので、$\mathrm{FIB}\,\overline{n}$ は $\overline{F_n}$ とβ同値になる。
+0判定は順に$n=0$と$n=1$に対応する。$n\ge 2$の分岐も再帰式に従うので、$\mathrm{FIB}\,\overline{n}$は$\overline{F_n}$とβ同値になる。
 
 ---
 
@@ -690,7 +690,7 @@ $\mathrm{FIB}\,\overline{4}$
 
 </div>
 
-再帰を展開して $F_4$ を求めよ。呼び出しを木にして、同じ入力が何回現れるかも数えよ。
+再帰を展開して$F_4$を求めよ。呼び出しを木にして、同じ入力が何回現れるかも数えよ。
 
 </div>
 <aside class="ref-box">
@@ -705,7 +705,7 @@ $F_n=F_{n-1}+F_{n-2}\quad(n\ge 2)$
 </div>
 
 <!--
-F₄ の下に F₃ と F₂ を書き、F₃ の下にも F₂ が現れるところまで展開させる。階乗との違いは、呼び出しが二枝になり同じ入力が再登場すること。
+F₄の下にF₃とF₂を書き、F₃の下にもF₂が現れるところまで展開させる。階乗との違いは、呼び出しが二枝になり同じ入力が再登場すること。
 -->
 
 ---
@@ -728,7 +728,7 @@ $\mathrm{FIB}\,\overline{4}$
 
 <mark class="redex">$\mathrm{ADD}\,(\mathrm{FIB}\,\overline{3})\,(\mathrm{FIB}\,\overline{2})$</mark>
 
-<span class="note">0 と1の判定はどちらも偽</span>
+<span class="note">0と1の判定はどちらも偽</span>
 
 </div>
 <div class="step long-formula">
@@ -742,7 +742,7 @@ $\mathrm{ADD}\,(\mathrm{ADD}\,(\mathrm{FIB}\,\overline{2})\,(\mathrm{FIB}\,\over
 </div>
 </div>
 
-$\mathrm{FIB}\,\overline{2}$ が二か所に現れる。同じ値を再利用する仕組みがなければ、二度求める。
+$\mathrm{FIB}\,\overline{2}$が二か所に現れる。同じ値を再利用する仕組みがなければ、二度求める。
 
 ---
 
@@ -759,7 +759,7 @@ F_4 &= F_3+F_2\\
     &= 2+1=3
 \end{aligned}
 $$
-答えは $F_4=3$。呼び出し木では $F_2$ が2回、$F_1$ が3回、$F_0$ が2回現れる。ここでは各入力での値を上から順に求めた。
+答えは$F_4=3$。呼び出し木では$F_2$が2回、$F_1$が3回、$F_0$が2回現れる。ここでは各入力での値を上から順に求めた。
 
 ---
 
@@ -783,9 +783,9 @@ $$
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-04-evaluation.lean)。
 
-例題に使った項は `lc[(λ x. x) (λ u. u)]` である。`lc[...]` の中では、講義と同じように λ とピリオドで抽象を書き、空白で適用を表す。
+例題に使った項は`lc[(λ x. x) (λ u. u)]`である。`lc[...]`の中では、講義と同じようにλとピリオドで抽象を書き、空白で適用を表す。
 
-`reductionTrace` は一手ごとの項を表示する。`normalStep` は正規順序、`valueStep` は値呼びで一手進める。
+`reductionTrace`は一手ごとの項を表示する。`normalStep`は正規順序、`valueStep`は値呼びで一手進める。
 
 ---
 
@@ -794,7 +794,7 @@ $$
 
 # <span class="slide-kind exercise">Lean 演習 4.2</span>評価戦略による停止性の違い
 
-`discard` は講義で手計算した $(\lambda x.\lambda u.\,u)\,\Omega$ である。各方式が最初にどこを簡約するかを規則に沿って説明せよ。各行を `end Lecture04` の直前に入力せよ。
+`discard`は講義で手計算した$(\lambda x.\lambda u.\,u)\,\Omega$である。各方式が最初にどこを簡約するかを規則に沿って説明せよ。各行を`end Lecture04`の直前に入力せよ。
 
 ```lean
 #eval IO.println (reductionTrace normalStep 3 discard)
@@ -807,8 +807,8 @@ $$
 
 # <span class="slide-kind answer">Lean 解答 4.2</span>評価戦略による停止性の違い
 
-- 正規順序は式全体を一手で簡約し、`λ u. u` に到達する。
-- 値呼びは引数の $\Omega$ を先に簡約する。毎回同じ項に戻り、3手で演習用コードの上限に達する。
+- 正規順序は式全体を一手で簡約し、`λ u. u`に到達する。
+- 値呼びは引数の$\Omega$を先に簡約する。毎回同じ項に戻り、3手で演習用コードの上限に達する。
 
 一手進めても元の項に戻り、同じ箇所が繰り返し選ばれるため、値呼びでは停止しない。
 
@@ -819,27 +819,27 @@ $$
 
 # <span class="slide-kind exercise">Lean 演習 4.3</span>階乗とフィボナッチ数の計算
 
-`lc[{FAC} {THREE}]`は $\mathrm{FAC}\,\overline{3}$ を表す。`evalNat`は正規順序で簡約し、結果を自然数で表示する。`50000`手で正規形に達しなければ上限到達を表示する。
+`lc[{FAC} {THREE}]`は$\mathrm{FAC}\,\overline{3}$を表す。`evalNat`は正規順序で簡約し、結果を自然数で表示する。`50000`手で正規形に達しなければ上限到達を表示する。
 
 ```lean
 #eval evalNat 50000 lc[{FAC} {THREE}]
 #eval evalNat 50000 lc[{FIB} {FOUR}]
 ```
 
-まず手計算の $3!$ と $F_4$ を確かめよ。次に引数を`FOUR`と`FIVE`に変え、$4!$ と $F_5$ を求めよ。
+まず手計算の$3!$と$F_4$を確かめよ。次に引数を`FOUR`と`FIVE`に変え、$4!$と$F_5$を求めよ。
 
 ---
 
 # <span class="slide-kind answer">Lean 解答 4.3</span>階乗とフィボナッチ数の計算
 
-手計算と同じく、$3!=6$、$F_4=3$ になる。
+手計算と同じく、$3!=6$、$F_4=3$になる。
 
 ```lean
 #eval evalNat 50000 lc[{FAC} {FOUR}]
 #eval evalNat 50000 lc[{FIB} {FIVE}]
 ```
 
-結果は $4!=4\times 6=24$、$F_5=F_4+F_3=3+2=5$ である。
+結果は$4!=4\times 6=24$、$F_5=F_4+F_3=3+2=5$である。
 
 ---
 
@@ -868,7 +868,7 @@ $$
 <small>λ計算で表せる計算は、SKI、イオタ、チューリングマシンでも表せる。</small>
 
 <!--
-有限なのは各時点の項である。第1回の表紙に戻って問いを振り返り、第4回の Ω を例に書き換えが続く場合を確認する。
+有限なのは各時点の項である。第1回の表紙に戻って問いを振り返り、第4回のΩを例に書き換えが続く場合を確認する。
 参考: Selinger §§1.4, 3.3, 5.2, 7. https://arxiv.org/abs/0804.3434
 イオタによるSKIの表現: Ben Lynn, Crazy L. https://theory.stanford.edu/~blynn/lambda/crazyl.html
 -->
