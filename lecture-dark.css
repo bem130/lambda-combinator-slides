@@ -144,6 +144,11 @@ section code {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
 }
 
+section .lean-input-table table {
+  display: table;
+  width: 100%;
+}
+
 section .target-expr {
   background: #19222f;
   border-left: 4px solid #ffcc70;

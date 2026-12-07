@@ -95,7 +95,7 @@ A\times B=\{(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)\}
 $$
 
 <!--
-順序対は第1成分を入力、第2成分を出力候補として読む。たとえば (0, 2) が直積に含まれても、実際に0を2に対応させるかは別途選べると確認する。
+順序対は第1成分を入力、第2成分を出力候補として読む。たとえば(0, 2)が直積に含まれても、実際に0を2に対応させるかは別途選べると確認する。
 用語:
 - 定義域 = domain /doʊˈmeɪn/
 - 終域 = codomain /ˌkoʊdoʊˈmeɪn/
@@ -527,7 +527,7 @@ $(\lambda f.\,f\,a)\,(\lambda x.\,x)$
 
 <mark class="redex">$(\lambda x.\,x)\,a$</mark>
 
-<span class="note">引数の抽象を本体に入れる</span>
+<span class="note">引数の抽象を本体に代入する</span>
 
 </div>
 <div class="step">
@@ -725,7 +725,7 @@ $(\lambda x.\,M)\,N \xrightarrow{\beta} M[x \mathrel{:=} N]$
 </div>
 
 <!--
-gに具体的な定義を与えずに進める。g(g(a)) が出たら、次ページへ移る前にgを「1足す」、aを0としたときの値を口頭で答えてもらう。
+gに具体的な定義を与えずに進める。g(g(a))が出たら、次ページへ移る前にgを「1足す」、aを0としたときの値を口頭で答えてもらう。
 -->
 
 ---
@@ -1228,9 +1228,18 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 # <span class="slide-kind">Lean 導入</span>Leanの入力方法
 
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-01-church-nat.lean)。
-左の編集欄で`#eval toNat two`の行にカーソルを置く。右の結果欄（Lean Infoview）に`2`が表示される。
+左の`#eval toNat two`にカーソルを置く。右のInfoviewに`2`が出る。
 
-半角で`\lam`と入力してスペースキーを押すと`λ`になる。型の記号も同じ方法で入力できる。
+<div class="split">
+<div>
+
+`\lam`を半角で入力し、スペースキーを押すと`λ`になる。他の記号も同じ手順で入力する。
+
+λ式ではピリオドの後に半角スペースを入れる。<br>
+`λ f. λ x. f (f x)`
+
+</div>
+<div class="lean-input-table">
 
 | 入力 | 変換後 |
 |---|---|
@@ -1239,7 +1248,8 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 | `\to` | `→` |
 | `\forall` | `∀` |
 
-演習用コードでは、講義と同じ`λ f. λ x. f (f x)`と書ける。ピリオドの後に半角スペースを入れる。
+</div>
+</div>
 
 ---
 
