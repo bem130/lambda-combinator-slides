@@ -1,0 +1,30 @@
+namespace TypedLecture01
+
+-- 仮引数の型を括弧の中に書く。Nat は自然数の型を表す。
+def identity : Nat → Nat :=
+  fun (x : Nat) => x
+
+def first : Nat → Bool → Nat :=
+  fun (x : Nat) => fun (_y : Bool) => x
+
+-- 例題と演習3.1。式を実行せず、まず結果の型を予想する。
+#check (fun (x : Nat) => x)
+#check (first 3)
+#check (first 3 true)
+#eval first 3 true
+
+-- 演習3.2。同じ関数を二度適用する。
+def twice : (Nat → Nat) → Nat → Nat :=
+  fun (f : Nat → Nat) => fun (x : Nat) => f (f x)
+
+def addOne : Nat → Nat :=
+  fun (x : Nat) => x + 1
+
+#check (twice addOne)
+#check (twice addOne 3)
+#eval twice addOne 3
+
+-- 自己適用の確認。試すときは、次の1行の先頭の「-- 」を消す。
+-- #check (fun (x : Nat) => x x)
+
+end TypedLecture01

@@ -34,14 +34,25 @@ jobs:
         run: |
           pages_dir="$RUNNER_TEMP/lecture-pages"
           mkdir -p "$pages_dir"
-          cp index.html lecture-0*.lean "$pages_dir/"
+          cp index.html "$pages_dir/"
+          shopt -s nullglob
           marp() {
             npx --yes @marp-team/marp-cli@4.5.1 --theme-set lecture-dark.css "$@"
           }
-          for lecture in lecture-01 lecture-02 lecture-03 lecture-04; do
-            marp --output "$pages_dir/$lecture.html" -- "$lecture.md"
-            marp --pdf --pdf-outlines --output "$pages_dir/$lecture.pdf" -- "$lecture.md"
-            marp --image png --output "$pages_dir/$lecture-ogp.png" -- "$lecture.md"
+          for source in */lecture-*.md; do
+            lecture="${source%.md}"
+            mkdir -p "$pages_dir/${lecture%/*}"
+            marp --output "$pages_dir/$lecture.html" -- "$source"
+            marp --pdf --pdf-outlines --output "$pages_dir/$lecture.pdf" -- "$source"
+            marp --image png --output "$pages_dir/$lecture-ogp.png" -- "$source"
+          done
+          for source in */lecture-*.lean; do
+            install -Dm644 "$source" "$pages_dir/$source"
+          done
+          # Retain the original URLs of the four published untyped lectures.
+          for artifact in "$pages_dir"/untyped/lecture-0[1-4].{html,pdf} \
+                          "$pages_dir"/untyped/lecture-0[1-4]-*.{lean,png}; do
+            cp "$artifact" "$pages_dir/"
           done
           marp --image png --output "$pages_dir/ogp.png" -- ogp.md
       - uses: actions/upload-pages-artifact@v5.0.0

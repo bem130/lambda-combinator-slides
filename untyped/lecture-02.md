@@ -5,8 +5,8 @@ paginate: true
 size: 16:9
 title: 第2回　SKIとイオタ
 description: 第1回のλ項を、定数記号の適用と書き換えで表す。
-url: https://bem130.github.io/lambda-combinator-slides/lecture-02.html
-image: https://bem130.github.io/lambda-combinator-slides/lecture-02-ogp.png
+url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-02.html
+image: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-02-ogp.png
 ---
 
 <!-- _class: cover lecture-cover -->
@@ -1035,7 +1035,7 @@ $C\,S\,K$
 
 # <span class="slide-kind">Lean 導入</span>SKI項の入力と簡約
 
-[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-02-combinators.lean)。
+[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Funtyped%2Flecture-02-combinators.lean)。
 
 ```lean
 #eval oneStep ski[I a]
@@ -1105,7 +1105,7 @@ Leanの表示では$C$がイオタの式に展開されている。この一手�
 
 <!--
 実演:
-`node lecture-demo.mjs`でイオタ演習の簡約列を一手ずつ確認できる。
+`untyped/`で`node lecture-demo.mjs`を実行すると、イオタ演習の簡約列を一手ずつ確認できる。
 -->
 
 ---

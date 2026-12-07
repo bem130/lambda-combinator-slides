@@ -5,8 +5,8 @@ paginate: true
 size: 16:9
 title: 第3回　真偽値・組・リスト
 description: データに対して、どう処理するかを関数として渡す。
-url: https://bem130.github.io/lambda-combinator-slides/lecture-03.html
-image: https://bem130.github.io/lambda-combinator-slides/lecture-03-ogp.png
+url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-03.html
+image: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-03-ogp.png
 ---
 
 <!-- _class: cover lecture-cover -->
@@ -1650,7 +1650,7 @@ $\mathrm{CONS}\,(\mathrm{SUCC}\,\overline{1})\,[\overline{3}]$
 
 # <span class="slide-kind">Lean 導入</span>チャーチリストの表示
 
-[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-03-church-list.lean)。
+[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Funtyped%2Flecture-03-church-list.lean)。
 
 `nil`、`cons`、`sum`の右辺は、講義の$\mathrm{NIL}$、$\mathrm{CONS}$、$\mathrm{SUM}$と同じλ項である。例題の`xs`は`cons one (cons two nil)`である。
 

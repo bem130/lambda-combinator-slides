@@ -5,8 +5,8 @@ paginate: true
 size: 16:9
 title: 第4回　評価戦略と再帰
 description: 同じ式でも、簡約する順序によって結果に辿り着けるかが変わる。
-url: https://bem130.github.io/lambda-combinator-slides/lecture-04.html
-image: https://bem130.github.io/lambda-combinator-slides/lecture-04-ogp.png
+url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-04.html
+image: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-04-ogp.png
 ---
 
 <!-- _class: cover lecture-cover -->
@@ -859,7 +859,7 @@ $$
 
 # <span class="slide-kind">Lean 導入</span>簡約順序の指定
 
-[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-04-evaluation.lean)。
+[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Funtyped%2Flecture-04-evaluation.lean)。
 
 例題に使った項は`lc[(λ x. x) (λ u. u)]`である。`lc[...]`の中では、講義と同じようにλとピリオドで抽象を書き、空白で適用を表す。
 

@@ -5,8 +5,8 @@ paginate: true
 size: 16:9
 title: 第1回　λ計算と自然数
 description: 書き換えの規則から出発し、自然数の加算と乗算を組み立てる。
-url: https://bem130.github.io/lambda-combinator-slides/lecture-01.html
-image: https://bem130.github.io/lambda-combinator-slides/lecture-01-ogp.png
+url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-01.html
+image: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-01-ogp.png
 ---
 
 <!-- _class: cover lecture-cover -->
@@ -1263,7 +1263,7 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 
 <!--
 実演:
-プロジェクトのディレクトリで`node lecture-demo.mjs`を実行する。整数表示とfの入れ子を比べ、チャーチ数に渡した操作と初期値が異なることを確認する。後半のイオタの出力は第2回で扱う。
+`untyped/`で`node lecture-demo.mjs`を実行する。整数表示とfの入れ子を比べ、チャーチ数に渡した操作と初期値が異なることを確認する。後半のイオタの出力は第2回で扱う。
 -->
 
 ---
@@ -1286,7 +1286,7 @@ MUL 2 3: 6 f(f(f(f(f(f(x))))))
 
 # <span class="slide-kind">Lean 導入</span>Leanの入力方法
 
-[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Flecture-01-church-nat.lean)。
+[Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Funtyped%2Flecture-01-church-nat.lean)。
 左の`#eval toNat two`にカーソルを置く。右のInfoviewに`2`が出る。
 
 <div class="split">
