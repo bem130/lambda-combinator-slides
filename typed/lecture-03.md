@@ -151,7 +151,8 @@ $-2$は$\mathrm{NonZero}$に属し、$\mathrm{Pos}$には属さない。この�
 # 含意と型検査
 
 - 2.1 含意による部分型判定
-- 2.2 判定の手順
+- 2.2 含意の連鎖と判定
+- 2.3 分岐と精緻化した結果
 
 ---
 
@@ -200,7 +201,36 @@ $$\forall x:\mathbb Z,\ x>0\Rightarrow x\ne0$$
 
 ---
 
-<!-- header: "型付きλ計算編 第3回 › 2. 含意と型検査 › 2.2 判定の手順" -->
+<!-- header: "型付きλ計算編 第3回 › 2. 含意と型検査 › 2.2 含意の連鎖と判定" -->
+
+# <span class="slide-kind exercise">演習 2.2</span>二段の部分型判定
+
+次の型の値を、$\mathrm{Pos}$を経由して$\mathrm{NonZero}$として使いたい。
+
+$$
+\mathrm{AtLeastTwo}\mathrel{:=}\{x:\mathbb Z\mid x\ge2\}
+$$
+
+1. $\mathrm{AtLeastTwo}<:\mathrm{Pos}$に必要な含意を書け。
+2. $\mathrm{AtLeastTwo}<:\mathrm{NonZero}$を、第2回の推移律を使って導け。
+3. $\mathrm{Pos}<:\mathrm{AtLeastTwo}$は成り立つか。
+
+---
+
+# <span class="slide-kind answer">解答 2.2</span>二段の部分型判定
+
+1. $x\ge2$なら$x>0$であり、$\mathrm{AtLeastTwo}<:\mathrm{Pos}$が成り立つ。
+2. $\mathrm{Pos}<:\mathrm{NonZero}$と合わせて、推移律を使う。
+
+$$
+\frac{\mathrm{AtLeastTwo}<:\mathrm{Pos}\qquad
+      \mathrm{Pos}<:\mathrm{NonZero}}
+     {\mathrm{AtLeastTwo}<:\mathrm{NonZero}}
+$$
+
+3. $1$は正だが$2$以上ではない。逆向きは成り立たない。
+
+---
 
 # <span class="slide-kind">講義</span>含意の自動判定
 
@@ -218,6 +248,21 @@ SMTソルバは、整数の演算など所定の理論の下で、条件を同�
 
 参考:
 - Vazou et al., Refinement Types for Haskell. https://simon.peytonjones.org/refinement-types-for-haskell/
+-->
+
+---
+
+# <span class="slide-kind">講義</span>自動判定が使える条件
+
+SMTソルバに渡すには、条件を処理系が扱う論理で書く必要がある。たとえば整数の大小と加減算を使う次の含意は、自動判定の対象になる。
+
+$$ x\ge2 \ \Longrightarrow\ x-1>0 $$
+
+任意の再帰関数の性質まで、いつでも同じ方法で自動判定できるわけではない。Leanでは、必要な命題を証明として与えられる。よく使う論理と演算には、その範囲で使える自動化もある。
+
+<!--
+補足:
+たとえば線形整数算術では変数同士の積は扱わない。Liquid Haskellの実際の推論や対応理論の詳細はここでは扱わず、検証条件を自動判定する範囲と、証明を与える方式の違いに絞る。
 -->
 
 ---
@@ -245,6 +290,90 @@ LeanのSubtypeは、条件付きの値を表す型である。述語間に含意
 
 ---
 
+<!-- header: "型付きλ計算編 第3回 › 2. 含意と型検査 › 2.3 分岐と精緻化した結果" -->
+
+# <span class="slide-kind">講義</span>条件分岐で増える仮定
+
+変数$d:\mathbb Z$を受け取った時点では、$d\ne0$かどうかは分からない。$d\ne0$で分岐すると、各分岐の文脈に次の仮定が増える。
+
+| 分岐 | 使える仮定 |
+|---|---|
+| 条件が成り立つ側 | $h:d\ne0$ |
+| 条件が成り立たない側 | $h:\neg(d\ne0)$ |
+
+成り立つ側では、$(d,h)$を非零整数として組み立てられる。成り立たない側では、商の代わりに結果がないことを返せる。
+
+---
+
+# <span class="slide-kind exercise">演習 2.3</span>分岐ごとの根拠
+
+<div class="split wide-target">
+<div>
+
+任意の整数$d$を受け取り、$d\ne0$なら$6$を$d$で割り、そうでなければ結果なしを返す関数を考える。
+
+1. どちらの分岐で$d$を非零整数として渡せるか。
+2. 入力が$3$と$0$の場合、どの結果を返すか。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う規則</h2>
+
+非零整数には値$d$と証明$d\ne0$が必要。
+
+真の分岐だけで仮定$h:d\ne0$を使える。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答 2.3</span>分岐ごとの根拠
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow">1</span>
+
+$d:\mathbb Z$
+
+<span class="note">関数に入った時点の文脈</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">2</span>
+
+$d:\mathbb Z,\quad h:d\ne0$
+
+<span class="note">真の分岐で仮定が増える</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">3</span>
+
+$(d,h):\mathrm{NonZero}$
+
+<span class="note">値と証明を組にして割り算へ渡す</span>
+
+</div>
+</div>
+
+$d=3$では商$2$を返す。$d=0$は偽の分岐に進み、結果なしを返す。
+
+---
+
+# <span class="slide-kind">講義</span>入力に応じた結果の条件
+
+結果の述語は、引数$x$を参照できる。次の型は「返す整数は、受け取った整数より大きい」という仕様である。
+
+$$ (x:\mathbb Z)\to\{y:\mathbb Z\mid x<y\} $$
+
+$y=x+1$とすれば、整数$x$ごとに$x<x+1$を示せる。たとえば$x=-2$の結果は$-1$である。必要な条件は「$x$より大きい」であり、「正である」まで要求していない。
+
+---
+
 <!-- _class: section -->
 <!-- _header: "" -->
 
@@ -254,6 +383,8 @@ LeanのSubtypeは、条件付きの値を表す型である。述語間に含意
 
 - 3.1 値に証明を添える
 - 3.2 変換の合成
+- 3.3 非零の確認
+- 3.4 結果の条件
 
 ---
 
@@ -295,13 +426,21 @@ def posThree : Pos := ⟨3, by decide⟩
 
 どちらも偽なので、定義は通らない。確認後は行頭の`--`を戻せ。
 
+<!--
+補足:
+Leanの整数除算では (6 : Int) / 0 は0を返す。divideSixの引数をNonZeroにすると、その関数を呼ぶ側に割る数が非零であることの証明を求められる。ソース内の二つの評価を見比べる。
+
+参考:
+- The Lean Language Reference, Integers. https://lean-lang.org/doc/reference/latest/Basic-Types/Integers/
+-->
+
 ---
 
 <!-- header: "型付きλ計算編 第3回 › 3. Leanでの確認 › 3.2 変換の合成" -->
 
 # <span class="slide-kind exercise">Lean 演習 3.2</span>変換の合成
 
-`four`は、値が$4$で述語$x\ge2$を満たす。これを非零を要求する割り算に渡す。
+`four`は、値が$4$で述語$x\ge2$を満たす。演習2.2の二段の変換を使い、非零を要求する割り算に渡す。
 
 ```lean
 #eval divideChecked 20 (posToNonZero (atLeastTwoToPos four))
@@ -324,12 +463,106 @@ $x\ge2$なら$x>0$であり、$x>0$なら$x\ne0$である。二段の変換を�
 
 ---
 
+<!-- header: "型付きλ計算編 第3回 › 3. Leanでの確認 › 3.3 非零の確認" -->
+
+# <span class="slide-kind exercise">Lean 演習 3.3</span>非零の確認を含む関数
+
+<div class="split wide-target">
+<div>
+
+手計算した分岐をLeanで書け。`?_`に入る式を考えよ。
+
+~~~lean
+def tryDivideSix (d : Int) : Option Int :=
+  if h : d ≠ 0 then
+    ?_
+  else
+    none
+~~~
+
+入力`3`と`0`の結果を確認せよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う記法</h2>
+
+`some v`は結果あり、`none`は結果なし。
+
+`⟨d, h⟩`で非零の値を作れる。
+
+`divideSix : NonZero → Int`
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">Lean 解答 3.3</span>非零の確認を含む関数
+
+真の分岐では`h : d ≠ 0`が使える。その証明を分岐の中で渡す。
+
+~~~lean
+def tryDivideSix (d : Int) : Option Int :=
+  if h : d ≠ 0 then
+    some (divideSix ⟨d, h⟩)
+  else
+    none
+~~~
+
+`tryDivideSix 3`は`some 2`、`tryDivideSix 0`は`none`になる。
+
+---
+
+<!-- header: "型付きλ計算編 第3回 › 3. Leanでの確認 › 3.4 結果の条件" -->
+
+# <span class="slide-kind exercise">Lean 演習 3.4</span>入力より大きい値の構成
+
+<div class="split wide-target">
+<div>
+
+返す値と、その値が入力より大きい証明を組にせよ。
+
+~~~lean
+def bump (x : Int) : {y : Int // x < y} :=
+  ?_
+~~~
+
+入力`-2`について、結果の値を取り出せ。負の結果を受け入れられる理由も考えよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う記法</h2>
+
+値と証明の組は`⟨値, 証明⟩`。
+
+整数の大小を示すこの例では、`by omega`で証明できる。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">Lean 解答 3.4</span>入力より大きい値の構成
+
+値を`x + 1`にすると、要求された条件は`x < x + 1`になる。
+
+~~~lean
+def bump (x : Int) : {y : Int // x < y} :=
+  ⟨x + 1, by omega⟩
+
+#eval (bump (-2)).val
+~~~
+
+結果は`-1`。`-2 < -1`なので、型が指定した条件を満たす。
+
+---
+
 <!-- header: "型付きλ計算編 第3回 › まとめ" -->
 
 # 第3回のまとめ
 
 1. **述語による値の制限**　正と非零の条件を型に書いた。
 2. **含意と型検査**　正なら非零であることから、部分型の向きを求めた。
-3. **Leanでの確認**　値に証明を添え、条件を変換して割り算に渡した。
+3. **Leanでの確認**　値に証明を添え、分岐の仮定から非零を示した。入力に応じた結果の条件も型に書いた。
 
 次回は、組の第2成分の型や、関数の結果の型が値に依存する場合を考える。

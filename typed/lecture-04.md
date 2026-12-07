@@ -100,29 +100,100 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習 1.1</span>長さによる型の判定
+# <span class="slide-kind">講義</span>空列と先頭要素の構成規則
 
-次の列の型を$\mathrm{Vec}\,\mathbb N\,n$の形で書け。
+$\mathrm{Vec}$を、空列と、先頭に一つ加える操作で考える。要素の型$A$は固定する。
 
-1. $[4,1]$
-2. $[4,1,0]$
-3. 空列$[\,]$（要素型は$\mathbb N$とする）
+$$
+\begin{aligned}
+\mathrm{nil}&:\mathrm{Vec}\,A\,0\\
+\mathrm{cons}&:(n:\mathbb N)\to A\to
+   \mathrm{Vec}\,A\,n\to\mathrm{Vec}\,A\,(n+1)
+\end{aligned}
+$$
 
-第1問の列を$\mathrm{Vec}\,\mathbb N\,3$を要求する関数に渡せるか。
+空列の長さは$0$。$\mathrm{cons}\,n\,a\,v$は長さ$n$の列$v$に$a$を一つ加えるので、長さは$n+1$になる。
+
+<!--
+補足:
+これは帰納的なモデルである。全ての列はnilから有限回consを使って作れる。Lean標準ライブラリのVectorの内部表現は配列と長さの証明で、講義の構成規則と内部実装は区別する。
+-->
 
 ---
 
-# <span class="slide-kind answer">解答 1.1</span>長さによる型の判定
+# <span class="slide-kind exercise">演習 1.1</span>構成子からの型導出
 
-1. 要素が2個なので$\mathrm{Vec}\,\mathbb N\,2$。
-2. 要素が3個なので$\mathrm{Vec}\,\mathbb N\,3$。
-3. 要素が0個なので$\mathrm{Vec}\,\mathbb N\,0$。
+<div class="split wide-target">
+<div>
 
-第1問の列の長さは2である。長さ3の列を要求する箇所には、そのまま渡せない。
+次の項の型を、内側から順に導け。要素の型は$\mathbb N$とする。
+
+$$ \mathrm{cons}\,1\,4\,(\mathrm{cons}\,0\,1\,\mathrm{nil}) $$
+
+次に、外側の$\mathrm{cons}$の第1引数だけを$0$にすると、どこで型が合わなくなるか示せ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う規則</h2>
+
+$\mathrm{nil}:\mathrm{Vec}\,\mathbb N\,0$
+
+$\mathrm{cons}\,n$の入力の列は長さ$n$。
+
+結果の長さは$n+1$。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答 1.1</span>構成子からの型導出
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow">1</span>
+
+$\mathrm{nil}:\mathrm{Vec}\,\mathbb N\,0$
+
+<span class="note">空列</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">2</span>
+
+$\mathrm{cons}\,0\,1\,\mathrm{nil}:\mathrm{Vec}\,\mathbb N\,1$
+
+<span class="note">空列の先頭に1を追加</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">3</span>
+
+$\mathrm{cons}\,1\,4\,(\mathrm{cons}\,0\,1\,\mathrm{nil}):\mathrm{Vec}\,\mathbb N\,2$
+
+<span class="note">長さ1の列の先頭に4を追加</span>
+
+</div>
+</div>
+
+外側で$0$を指定すると、必要な列の長さが$0$になる。内側から得た長さ$1$と一致しない。
 
 ---
 
 <!-- header: "型付きλ計算編 第4回 › 1. 値で添字付けした型 › 1.2 依存ペア" -->
+
+# <span class="slide-kind">講義</span>入力後に決まる長さ
+
+読み取った整数を順に並べて返す処理を考える。入力が終わるまで、何個読み取るかは分からない。
+
+返す値に、個数$n$と、その個数に合う列を一緒に入れる。受け取った側は第1成分を見れば、第2成分がどの長さを持つか分かる。
+
+第1成分によって第2成分の型が決まる。この関係を組の型に書く。
+
+---
 
 # <span class="slide-kind">講義</span>依存ペアの型
 
@@ -130,7 +201,7 @@ $$
 
 $$
 \begin{aligned}
-&\sum_{n:\mathbb N}\mathrm{Vec}\,\mathbb N\,n\\\\
+&\sum_{n:\mathbb N}\mathrm{Vec}\,\mathbb N\,n\\
 &(2,[4,1]),\quad (3,[4,1,0])
 \end{aligned}
 $$
@@ -247,6 +318,23 @@ $$\mathrm{copies}\,3\,7=[7,7,7]:\mathrm{Vec}\,\mathbb N\,3$$
 
 ---
 
+# <span class="slide-kind">講義</span>連結とアクセスの型
+
+要素の型$A$を固定する。連結は二つの長さを受け取り、添字アクセスは長さと同じ上限を使う。
+
+$$
+\begin{aligned}
+\mathrm{append}&:(n:\mathbb N)\to(m:\mathbb N)\to
+  \mathrm{Vec}\,A\,n\to\mathrm{Vec}\,A\,m\to\mathrm{Vec}\,A\,(n+m)\\
+\mathrm{get}&:(n:\mathbb N)\to
+  \mathrm{Vec}\,A\,n\to\mathrm{Fin}\,n\to A
+\end{aligned}
+$$
+
+$\mathrm{get}$に渡す添字を作るには、その添字が$n$より小さいことを示す。Leanのメソッドでは長さを列の型から推論できる。
+
+---
+
 # <span class="slide-kind exercise">演習 2.2</span>連結結果と添字
 
 $[7,7]$と$[9,9,9]$をこの順で連結する。
@@ -254,6 +342,7 @@ $[7,7]$と$[9,9,9]$をこの順で連結する。
 1. 結果の型と値を求めよ。
 2. 添字$2$にある値を求めよ。
 3. 添字$5$を使えるか。長さと比較して理由を述べよ。
+4. 長さ$n$の列の後ろに1要素を連結するとき、追加した要素の添字と、その添字が範囲内である根拠を書け。
 
 ---
 
@@ -262,10 +351,30 @@ $[7,7]$と$[9,9,9]$をこの順で連結する。
 1. 長さは$2+3=5$である。結果は$[7,7,9,9,9]:\mathrm{Vec}\,\mathbb N\,5$。
 2. $0$から数えるので、添字$2$の値は$9$である。
 3. 添字$5$は使えない。$5<5$が成り立たず、使える最後の添字は$4$である。
+4. 先に$n$個の要素があるので、追加した要素の添字は$n$。連結後の長さは$n+1$で、$n<n+1$が成り立つ。
 
 ---
 
 <!-- header: "型付きλ計算編 第4回 › 2. 依存関数と命題 › 2.3 命題と証明" -->
+
+# <span class="slide-kind">講義</span>論理結合子と型
+
+命題$P,Q$の証明を、次の構成として読む。
+
+| 論理 | 証明に必要なもの | 型の形 |
+|---|---|---|
+| $P\Rightarrow Q$ | $P$の証明から$Q$の証明を返す | 関数型 |
+| $P\land Q$ | 両方の証明 | 直積型に対応 |
+| $P\lor Q$ | 成り立つ側とその証明 | 直和型に対応 |
+| $\forall x:A,\ P(x)$ | 値$x$ごとの証明 | 依存関数型 |
+| $\exists x:A,\ P(x)$ | 値$x$とその値での証明 | 依存ペアの形 |
+
+<!--
+補足:
+LeanではAnd・Or・ExistsはPropの命題であり、データのProd・Sum・SigmaはTypeに属する。表は証明の構成とデータ構成の対応を示す。命題の存在証明から、任意のデータをそのまま取り出せるという意味ではない。
+-->
+
+---
 
 # <span class="slide-kind">講義</span>命題を型として扱う関数
 
@@ -302,6 +411,7 @@ $n$と$x$を渡すと、その値に対応した等式の証明が返る。た�
 - 3.1 長さの型と依存ペア
 - 3.2 連結と添字の検査
 - 3.3 等式の証明
+- 3.4 含意の証明
 
 ---
 
@@ -329,7 +439,7 @@ def copies : (n : Nat) → Nat → Vector Nat n :=
 #eval (copies 3 7).toArray
 ```
 
-`packCopies`は長さとベクトルを組にする。`packCopies 2 4`の二つの成分を予想し、`.1`と`.2.toArray`を使って確かめよ。
+`packCopies`は長さとベクトルを組にする。`packCopies 2 4`の二つの成分を予想せよ。ソースの該当する`#eval`二行を有効にして確かめよ。
 
 ---
 
@@ -372,7 +482,67 @@ def copies : (n : Nat) → Nat → Vector Nat n :=
 
 ---
 
+<!-- header: "型付きλ計算編 第4回 › 3. Leanでの確認 › 3.2 連結と添字の検査" -->
+
+# <span class="slide-kind exercise">Lean 演習 3.2-1</span>2番目の要素を返す関数
+
+<div class="split wide-target">
+<div>
+
+長さが少なくとも2の列から、添字`1`の要素を取り出す関数を書け。
+
+~~~lean
+def second (n : Nat)
+    (xs : Vector Nat (n + 2)) : Nat :=
+  ?_
+~~~
+
+`second 3 both`の値を予想し、確かめよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う規則</h2>
+
+`xs.get`の添字は`Fin (n + 2)`。
+
+`⟨添字, 証明⟩`で作る。
+
+この大小関係は`by omega`で示せる。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">Lean 解答 3.2-1</span>2番目の要素を返す関数
+
+添字は`1`。どの自然数`n`でも`1 < n + 2`なので、その証明を添えられる。
+
+~~~lean
+def second (n : Nat)
+    (xs : Vector Nat (n + 2)) : Nat :=
+  xs.get ⟨1, by omega⟩
+~~~
+
+`both`の長さは5で、`n = 3`のとき`n + 2 = 5`。添字`1`の値は`7`になる。
+
+---
+
 <!-- header: "型付きλ計算編 第4回 › 3. Leanでの確認 › 3.3 等式の証明" -->
+
+# <span class="slide-kind">Lean 導入</span>ベクトルの長さと配列の要素数
+
+`copies n x`の型は`Vector Nat n`である。`.toArray`で配列に変換すると、配列の型には長さが現れなくなる。
+
+変換後も要素数が`n`であることを、次の等式で表す。左辺の`.size`は配列の要素数を数える。
+
+~~~lean
+(copies n x).toArray.size = n
+~~~
+
+この等式の証明を、`copiesLength n x`で得られる。
+
+---
 
 # <span class="slide-kind exercise">Lean 演習 3.3</span>等式の証明の型
 
@@ -415,13 +585,115 @@ example : (copies 3 7).toArray.size = 3 := rfl
 
 ---
 
+<!-- header: "型付きλ計算編 第4回 › 3. Leanでの確認 › 3.4 含意の証明" -->
+
+# <span class="slide-kind exercise">演習 3.4</span>含意をつなぐλ項
+
+<div class="split wide-target">
+<div>
+
+仮定$f:P\to Q$、$g:Q\to R$、$p:P$の下で、$R$の証明に対応する項を作れ。
+
+次に$p$、$g$、$f$を順に抽象化し、次の型の項を書け。
+
+$$ (P\to Q)\to(Q\to R)\to P\to R $$
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う規則</h2>
+
+$P\to Q$の証明は、$P$の証明を受け取って$Q$の証明を返す関数。
+
+第1回の関数合成と同じ適用の規則を使う。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答 3.4</span>含意をつなぐλ項
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow">1</span>
+
+$f\,p:Q$
+
+<span class="note">Pの証明をfに渡す</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">2</span>
+
+$g\,(f\,p):R$
+
+<span class="note">得たQの証明をgに渡す</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">3</span>
+
+$\lambda f.\lambda g.\lambda p.\,g\,(f\,p)$
+
+<span class="note">p、g、fの順に抽象化</span>
+
+</div>
+</div>
+
+---
+
+# <span class="slide-kind exercise">Lean 演習 3.4</span>含意をつなぐ証明
+
+<div class="split wide-target">
+<div>
+
+手計算で得た項をLeanで書け。`?_`に証明を入れよ。
+
+~~~lean
+theorem chain (P Q R : Prop) :
+    (P → Q) → (Q → R) → P → R :=
+  ?_
+~~~
+
+次に、`P`と`R`を同じ命題にしても使える理由を述べよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う記法</h2>
+
+`Prop`は命題の型。
+
+`fun f g p => ...`で三つの仮定を順に受け取る。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">Lean 解答 3.4</span>含意をつなぐ証明
+
+型に従って、仮定から証明を順につなぐ。
+
+~~~lean
+theorem chain (P Q R : Prop) :
+    (P → Q) → (Q → R) → P → R :=
+  fun f g p => g (f p)
+~~~
+
+`P`と`R`が同じでも、二つの適用で要求する証明は揃っている。証明の型を調べる手順は、第1回の関数合成の型検査と同じである。
+
+---
+
 <!-- header: "型付きλ計算編 第4回 › まとめ" -->
 
 # 第4回のまとめ
 
 1. **値で添字付けした型**　長さ付きベクトルと依存ペアの型を読んだ。
 2. **依存関数と命題**　実際の引数を結果の型に代入し、命題も結果の型に書けることを確認した。
-3. **Leanでの確認**　連結後の長さ、添字の範囲、等式の証明を型検査で確かめた。
+3. **Leanでの確認**　添字に証明を付ける関数と、含意の証明を構成した。
 
 ---
 

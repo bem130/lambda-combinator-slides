@@ -1,5 +1,7 @@
 import Std
 
+namespace TypedLecture03
+
 abbrev Pos := {x : Int // x > 0}
 abbrev NonZero := {x : Int // x ≠ 0}
 
@@ -17,6 +19,7 @@ def divideSix : NonZero → Int := fun d => 6 / d.val
 
 #eval (posToNonZero posThree).val  -- 3
 #eval divideSix (posToNonZero posThree)  -- 2
+#eval (6 : Int) / 0  -- 0
 
 -- 3.2 条件の追加と合成
 abbrev AtLeastTwo := {x : Int // x ≥ 2}
@@ -38,3 +41,19 @@ def divideChecked : Int → NonZero → Int := fun n d => n / d.val
 -- def zeroAsNonZero : NonZero := ⟨0, by decide⟩
 -- def negativeAsPos : Pos := ⟨-2, by decide⟩
 -- #check (posThree : NonZero)
+
+-- 3.3 真の分岐で得た証明hを使う。
+-- def tryDivideSix (d : Int) : Option Int :=
+--   if h : d ≠ 0 then
+--     ?_
+--   else
+--     none
+-- #eval tryDivideSix 3
+-- #eval tryDivideSix 0
+
+-- 3.4 入力より大きい値と、その証明を組にする。
+-- def bump (x : Int) : {y : Int // x < y} :=
+--   ?_
+-- #eval (bump (-2)).val
+
+end TypedLecture03

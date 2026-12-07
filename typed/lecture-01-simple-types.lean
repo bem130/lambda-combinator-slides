@@ -1,3 +1,5 @@
+import Std
+
 namespace TypedLecture01
 
 -- 仮引数の型を括弧の中に書く。Nat は自然数の型を表す。
@@ -25,7 +27,16 @@ def addOne : Nat → Nat :=
 #check (twice addOne 3)
 #eval twice addOne 3
 
+-- 演習1.4。部分適用の結果は真偽値を受け取る。
+#check (first 3 false)
+-- #check (first 3 (4 : Nat))
+
 -- 自己適用の確認。次の1行の先頭の「-- 」を外し、エラーを確認したら戻す。
 -- #check (fun x => x x)
+
+-- 3.4 関数合成を定義し、結果を確かめる。
+-- def composeNat : (Nat → Nat) → (Nat → Nat) → Nat → Nat :=
+--   fun f g x => ?_
+-- #eval composeNat addOne (twice addOne) 3
 
 end TypedLecture01

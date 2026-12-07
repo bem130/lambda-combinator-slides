@@ -56,7 +56,7 @@ $f$に$x$を渡せるだろうか。
 <h2 class="ref-title">今回の構成</h2>
 
 1. 部分型と置換
-2. 関数型の部分型
+2. レコードと関数の部分型
 3. Leanでの確認
 
 </aside>
@@ -92,7 +92,7 @@ $$
 
 <!--
 補足:
-整数の例では集合の包含で考えられる。関数型の部分型は、呼び出し側が期待する入力と出力を満たすかで調べる。
+整数の例では集合の包含で考えられる。レコードと関数の部分型は、呼び出し側が期待する入力と出力を満たすかで調べる。
 
 用語:
 - 部分型 = subtype /ˈsʌbtaɪp/
@@ -115,6 +115,26 @@ $f:\mathbb Z\to\mathbb Z$と$x:\mathrm{NonZero}$があれば、まず$x$を$\mat
 <!--
 用語:
 - 部分型を上位型として使う規則 = subsumption /səbˈsʌmpʃən/
+-->
+
+---
+
+# <span class="slide-kind">講義</span>包摂を使う型導出
+
+第1回の適用規則では、関数の入力の型と引数の型を合わせる。ここでは右側の枝に包摂を一手挟む。
+
+$$
+\frac{\Gamma\vdash f:\mathbb Z\to\mathbb Z \qquad
+ \dfrac{\Gamma\vdash x:\mathrm{NonZero}\quad
+         \mathrm{NonZero}<:\mathbb Z}{\Gamma\vdash x:\mathbb Z}\ \text{包摂}}
+{\Gamma\vdash f\,x:\mathbb Z}\ \text{適用}
+$$
+
+$\Gamma$は$f$と$x$の元の型を含む。包摂は、この箇所で$x$を整数として使えることを示す。
+
+<!--
+進行:
+適用規則だけを先に書く。右上にΓ ⊢ x:ℤが必要だと確認してから、包摂を足す。
 -->
 
 ---
@@ -174,15 +194,106 @@ $$
 
 <p class="section-num">第2章</p>
 
-# 関数型の部分型
+# レコードと関数の部分型
 
-- 2.1 引数の反変性
-- 2.2 結果の共変性
-- 2.3 関数型の判定
+- 2.1 レコードの部分型
+- 2.2 引数の反変性
+- 2.3 結果の共変性
+- 2.4 関数型の判定
+- 2.5 高階関数の変性
 
 ---
 
-<!-- header: "型付きλ計算編 第2回 › 2. 関数型の部分型 › 2.1 引数の反変性" -->
+<!-- header: "型付きλ計算編 第2回 › 2. レコードと関数の部分型 › 2.1 レコードの部分型" -->
+
+# <span class="slide-kind">講義</span>レコードの幅と深さ
+
+**レコード**は、名前の付いた欄を持つ値である。ここでは欄を読む操作を考える。
+
+$$
+\begin{aligned}
+\{\mathrm{name}:\mathrm{String},\ \mathrm{id}:\mathbb Z\}
+ &<:\{\mathrm{name}:\mathrm{String}\} &&\text{幅}\\
+\{\mathrm{id}:\mathrm{NonZero}\}
+ &<:\{\mathrm{id}:\mathbb Z\} &&\text{深さ}
+\end{aligned}
+$$
+
+幅の規則では、必要な欄がすべてあれば追加の欄があってよい。深さの規則では、必要な欄の値をその欄が要求する型として読めればよい。
+
+<!--
+補足:
+書き込み可能な欄では、同じ向きの深さ部分型を認めると、整数として0を書き込める箇所を非零の欄で実装したときに破綻する。この回の規則は読み取り専用とする。
+-->
+
+---
+
+# <span class="slide-kind exercise">演習 2.1</span>幅と深さを使う置換
+
+<div class="split wide-target">
+<div>
+
+次の二つのレコード型を比べ、$S<:T$を導け。
+
+$$
+\begin{aligned}
+S&=\{\mathrm{id}:\mathrm{NonZero},\ \mathrm{name}:\mathrm{String}\}\\
+T&=\{\mathrm{id}:\mathbb Z\}
+\end{aligned}
+$$
+
+中間の型を一つ書け。逆向きが成り立たない理由も挙げよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う規則</h2>
+
+- 幅　要求されない欄を除く。
+- 深さ　欄の型に部分型関係を使う。
+- 推移　導いた二つの関係をつなぐ。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答 2.1</span>幅と深さを使う置換
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow">1</span>
+
+$S<:\{\mathrm{id}:\mathrm{NonZero}\}$
+
+<span class="note">幅。名前欄は要求されない</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">2</span>
+
+$\{\mathrm{id}:\mathrm{NonZero}\}<:T$
+
+<span class="note">深さ。非零整数は整数として読める</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">3</span>
+
+$S<:T$
+
+<span class="note">推移。二つの関係をつなぐ</span>
+
+</div>
+</div>
+
+逆向きでは名前欄を読めない。さらに、識別番号の欄から$0$を読む可能性がある。
+
+---
+
+<!-- header: "型付きλ計算編 第2回 › 2. レコードと関数の部分型 › 2.2 引数の反変性" -->
 
 # <span class="slide-kind">講義</span>呼び出し側から見た引数
 
@@ -204,7 +315,7 @@ $$
 
 ---
 
-# <span class="slide-kind exercise">演習 2.1</span>引数を共変にした場合の反例
+# <span class="slide-kind exercise">演習 2.2</span>引数を共変にした場合の反例
 
 次の関数を$\mathbb Z\to\mathbb Z$として使えると仮定する。
 
@@ -221,7 +332,7 @@ $$
 
 ---
 
-# <span class="slide-kind answer">解答 2.1</span>引数を共変にした場合の反例
+# <span class="slide-kind answer">解答 2.2</span>引数を共変にした場合の反例
 
 $\mathbb Z\to\mathbb Z$を受け取った呼び出し側には、$0:\mathbb Z$を渡す権利がある。
 
@@ -234,7 +345,7 @@ $$
 
 ---
 
-<!-- header: "型付きλ計算編 第2回 › 2. 関数型の部分型 › 2.2 結果の共変性" -->
+<!-- header: "型付きλ計算編 第2回 › 2. レコードと関数の部分型 › 2.3 結果の共変性" -->
 
 # <span class="slide-kind">講義</span>結果の共変性
 
@@ -254,7 +365,33 @@ $$
 
 ---
 
-<!-- header: "型付きλ計算編 第2回 › 2. 関数型の部分型 › 2.3 関数型の判定" -->
+# <span class="slide-kind exercise">演習 2.3</span>結果の型を狭めた場合の反例
+
+次の$f$は、どの整数を渡しても$0$を返す。
+
+$$
+f:\mathbb Z\to\mathbb Z,\qquad f\,x=0
+$$
+
+$f$を$\mathbb Z\to\mathrm{NonZero}$として使えると仮定する。
+
+$g:\mathrm{NonZero}\to\mathbb Z$を用意して$g\,(f\,3)$を計算するとき、$g$は何を受け取るか。この値が$g$の要求を満たすか答えよ。
+
+---
+
+# <span class="slide-kind answer">解答 2.3</span>結果の型を狭めた場合の反例
+
+$f\,3$は$0$になる。$g$は非零を要求するので、実際に返った$0$を渡すことはできない。
+
+$$
+g\,(f\,3)\ \longrightarrow\ g\,0
+$$
+
+結果の型を$\mathrm{NonZero}$に狭めるには、元の関数が常に非零整数を返す必要がある。型$\mathbb Z\to\mathbb Z$からはその条件を得られない。
+
+---
+
+<!-- header: "型付きλ計算編 第2回 › 2. レコードと関数の部分型 › 2.4 関数型の判定" -->
 
 # <span class="slide-kind">講義</span>関数型の部分型規則
 
@@ -272,13 +409,11 @@ $$
 参考:
 - Cornell University, CS 4120, Subtyping. https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/subtyping/
 
-補足:
-発展例として、名前欄と年齢欄を持つ読み取り専用レコードは、名前欄だけを読む処理に渡せる。これはレコードの幅部分型の例である。
 -->
 
 ---
 
-# <span class="slide-kind exercise">演習 2.3</span>入力と出力の部分型判定
+# <span class="slide-kind exercise">演習 2.4</span>入力と出力の部分型判定
 
 $N=\mathrm{NonZero}$、$Z=\mathbb Z$とする。
 
@@ -287,7 +422,7 @@ $N=\mathrm{NonZero}$、$Z=\mathbb Z$とする。
 
 ---
 
-# <span class="slide-kind answer">解答 2.3</span>入力と出力の部分型判定
+# <span class="slide-kind answer">解答 2.4</span>入力と出力の部分型判定
 
 1. 元の関数が$Z$を受け取り、呼び出し側が渡す$N$を受け取れる。返す$N$も、呼び出し側が期待する$Z$として使える。
 
@@ -296,6 +431,72 @@ $$
 $$
 
 2. 逆向きには、入力にも出力にも$Z<:N$が必要である。$0$が反例なので、どちらの条件も満たさない。
+
+---
+
+<!-- header: "型付きλ計算編 第2回 › 2. レコードと関数の部分型 › 2.5 高階関数の変性" -->
+
+# <span class="slide-kind exercise">演習 2.5</span>二つの矢印を含む置換
+
+<div class="split wide-target">
+<div>
+
+$N=\mathrm{NonZero}$、$Z=\mathbb Z$とする。次の部分型関係を導け。
+
+$$
+((N\to Z)\to Z)<:((Z\to Z)\to Z)
+$$
+
+外側の関数型の規則から始め、入力の条件をさらに関数型の規則で分解せよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う規則</h2>
+
+$N<:Z$
+
+$\dfrac{A_2<:A_1\quad B_1<:B_2}{(A_1\to B_1)<:(A_2\to B_2)}$
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">解答 2.5</span>二つの矢印を含む置換
+
+<div class="steps compact">
+<div class="step">
+
+<span class="arrow">1</span>
+
+$(Z\to Z)<:(N\to Z)$
+
+<span class="note">外側の適用先では、これが入力の条件</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">2</span>
+
+$N<:Z\quad\text{と}\quad Z<:Z$
+
+<span class="note">内側の矢印にも関数型の規則</span>
+
+</div>
+<div class="step">
+
+<span class="arrow">3</span>
+
+$Z<:Z$
+
+<span class="note">外側の結果はどちらも整数</span>
+
+</div>
+</div>
+
+$$ ((N\to Z)\to Z)<:((Z\to Z)\to Z) $$
+
+入力側の矢印を二度たどると、部分型の向きは二度反転する。
 
 ---
 
@@ -308,6 +509,7 @@ $$
 
 - 3.1 引数の制限
 - 3.2 引数と結果の変換
+- 3.3 高階関数の変換
 
 ---
 
@@ -318,6 +520,8 @@ $$
 [Lean Web Editorで演習用コードを開く](https://live.lean-lang.org/#url=https%3A%2F%2Fbem130.github.io%2Flambda-combinator-slides%2Ftyped%2Flecture-02-subtyping.lean)。
 
 Leanの`NonZero`は非零整数の値と、非零であることの証明を持つ。値は`x.val`で取り出せる。
+
+ソースの`⟨2, by decide⟩`は、値`2`と非零の証明を組にする記法である。証明の書き方は第3回で扱う。
 
 `addOne x`のように整数が必要な場所では、Leanがこの変換を補える。この仕組みを**型強制**と呼ぶ。
 
@@ -363,7 +567,7 @@ def restrictInput : (Int → Int) → NonZero → Int :=
 
 # <span class="slide-kind exercise">Lean 演習 3.2</span>引数と結果の変換
 
-`alwaysTwo`は入力によらず非零整数`two`を返す。演習2.3で導いた向きの置換を次の関数で確かめる。
+`alwaysTwo`は入力によらず非零整数`two`を返す。演習2.4で導いた向きの置換を次の関数で確かめる。
 
 ```lean
 def adapt : (Int → NonZero) → NonZero → Int :=
@@ -387,12 +591,58 @@ def adapt : (Int → NonZero) → NonZero → Int :=
 
 ---
 
+<!-- header: "型付きλ計算編 第2回 › 3. Leanでの確認 › 3.3 高階関数の変換" -->
+
+# <span class="slide-kind exercise">Lean 演習 3.3</span>高階関数の変換を実装
+
+<div class="split wide-target">
+<div>
+
+演習2.5の置換を関数で書け。`h`に渡す関数を`f`から作る。
+
+~~~lean
+def liftInput (h : (NonZero → Int) → Int)
+    (f : Int → Int) : Int :=
+  ?_
+~~~
+
+`liftInput (fun g => g two) addOne`を実行せよ。
+
+</div>
+<aside class="ref-box">
+<h2 class="ref-title">使う型</h2>
+
+`h`は`NonZero → Int`を受け取る。
+
+`f`は`Int`を受け取る。
+
+`.val`で非零整数から整数を取り出せる。
+
+</aside>
+</div>
+
+---
+
+# <span class="slide-kind answer">Lean 解答 3.3</span>高階関数の変換を実装
+
+`x`を非零整数と仮定し、`f`に渡すときに整数を取り出す。こうして作った関数を`h`に渡す。
+
+~~~lean
+def liftInput (h : (NonZero → Int) → Int)
+    (f : Int → Int) : Int :=
+  h (fun x => f x.val)
+~~~
+
+`h`が`two`を渡すと、`addOne 2`が計算されて結果は`3`になる。
+
+---
+
 <!-- header: "型付きλ計算編 第2回 › まとめ" -->
 
 # 第2回のまとめ
 
 1. **部分型と置換**　使える向きを調べ、推移律で関係を導いた。
-2. **関数型の部分型**　引数は反変、結果は共変になる理由を、呼び出し側から説明した。
+2. **レコードと関数の部分型**　レコードは読む側から、関数は呼び出す側から置換条件を調べた。関数の引数は反変、結果は共変である。
 3. **Leanでの確認**　型を合わせる変換を書き、関数を適用した結果を確かめた。
 
 次回は、非零という条件そのものを型に書く。
