@@ -20,11 +20,12 @@ def twice : (Nat → Nat) → Nat → Nat :=
 def addOne : Nat → Nat :=
   fun (x : Nat) => x + 1
 
+#check (twice : (Nat → Nat) → Nat → Nat)
 #check (twice addOne)
 #check (twice addOne 3)
 #eval twice addOne 3
 
--- 自己適用の確認。試すときは、次の1行の先頭の「-- 」を消す。
--- #check (fun (x : Nat) => x x)
+-- 自己適用の確認。次の1行の先頭の「-- 」を外し、エラーを確認したら戻す。
+-- #check (fun x => x x)
 
 end TypedLecture01
