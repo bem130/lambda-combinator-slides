@@ -2,6 +2,7 @@
 marp: true
 theme: lecture-dark
 size: 16:9
+lang: ja
 paginate: false
 style: |
   section {
@@ -9,22 +10,22 @@ style: |
     justify-content: center;
   }
   section.cover h1 {
-    font-size: 2.8em;
+    font-size: 2.4em;
     margin-bottom: 28px;
   }
   section p {
+    color: var(--slide-accent);
     font-size: 1.25em;
   }
   section p:last-of-type {
-    color: var(--slide-accent);
     margin-bottom: 0;
   }
 ---
 
 <!-- _class: cover -->
 
-# 計算とは何か
+# λ計算の講義スライド
 
-λ計算と型
+無型λ計算編「計算とは何か」
 
-無型λ計算編・型付きλ計算編
+型付きλ計算編「型とは何か」
