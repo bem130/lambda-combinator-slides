@@ -389,6 +389,9 @@ $\mathrm{FST} \mathrel{:=} \lambda p.\,p\,\mathrm{TRUE}$
 $\mathrm{SND} \mathrel{:=} \lambda p.\,p\,\mathrm{FALSE}$
 
 <!--
+補足:
+第1回で扱った順序対と同じように、二つの成分を順番付きで扱う。ここでは、成分に選択関数を適用するλ項で順序対を表す。`FST`と`SND`は、それぞれ第1成分と第2成分を取り出す関数であり、射影と呼ぶ。
+
 用語:
 - 順序対 = ordered pair /ˈɔrdɚd pɛr/
 - チャーチ符号化した順序対 = Church-encoded pair /tʃɝtʃ ɪnˈkoʊdɪd pɛr/
