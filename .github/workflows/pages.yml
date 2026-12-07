@@ -30,7 +30,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
-      - name: Convert Marp sources to HTML and PDF
+      - name: Convert Marp sources to HTML, PDF, and share images
         run: |
           pages_dir="$RUNNER_TEMP/lecture-pages"
           mkdir -p "$pages_dir"
@@ -41,6 +41,7 @@ jobs:
           for lecture in lecture-01 lecture-02 lecture-03 lecture-04; do
             marp --output "$pages_dir/$lecture.html" -- "$lecture.md"
             marp --pdf --pdf-outlines --output "$pages_dir/$lecture.pdf" -- "$lecture.md"
+            marp --image png --output "$pages_dir/$lecture-ogp.png" -- "$lecture.md"
           done
           marp --image png --output "$pages_dir/ogp.png" -- ogp.md
       - uses: actions/upload-pages-artifact@v5.0.0

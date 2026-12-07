@@ -4,9 +4,13 @@ theme: lecture-dark
 paginate: true
 size: 16:9
 title: 第3回　真偽値・組・リスト
+description: データに対して、どう処理するかを関数として渡す。
+url: https://bem130.github.io/lambda-combinator-slides/lecture-03.html
+image: https://bem130.github.io/lambda-combinator-slides/lecture-03-ogp.png
 ---
 
-<!-- _class: cover -->
+<!-- _class: cover lecture-cover -->
+<!-- _paginate: false -->
 
 # 関数でデータを表す
 

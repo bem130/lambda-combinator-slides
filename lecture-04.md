@@ -4,9 +4,13 @@ theme: lecture-dark
 paginate: true
 size: 16:9
 title: 第4回　評価戦略と再帰
+description: 同じ式でも、簡約する順序によって結果に辿り着けるかが変わる。
+url: https://bem130.github.io/lambda-combinator-slides/lecture-04.html
+image: https://bem130.github.io/lambda-combinator-slides/lecture-04-ogp.png
 ---
 
-<!-- _class: cover -->
+<!-- _class: cover lecture-cover -->
+<!-- _paginate: false -->
 
 # どの順番で計算するか
 

@@ -4,9 +4,13 @@ theme: lecture-dark
 paginate: true
 size: 16:9
 title: 第2回　SKIとイオタ
+description: 第1回のλ項を、定数記号の適用と書き換えで表す。
+url: https://bem130.github.io/lambda-combinator-slides/lecture-02.html
+image: https://bem130.github.io/lambda-combinator-slides/lecture-02-ogp.png
 ---
 
-<!-- _class: cover -->
+<!-- _class: cover lecture-cover -->
+<!-- _paginate: false -->
 
 # 変数なしで計算する
 
