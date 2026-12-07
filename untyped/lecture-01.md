@@ -504,7 +504,15 @@ $$
 
 補足:
 チューリングマシンは、マス目に区切られた無限に長いテープ、読み書きヘッド、有限個の状態、遷移規則を備えた抽象機械である。各手では、現在の状態と読んだ記号に応じて、書く記号、ヘッドの移動、次の状態を決める。
-二つの形式モデルの同値性は証明できる。提唱は、直感的な概念である機械的な計算可能性を、これらの形式モデルで捉えるという主張である。
+チューリングマシンは、λ項を記号列として記録し、第4回で扱う正規順序に従ってβ簡約を実行できる。逆にλ計算では、マシンの状態とテープの内容をλ項で表し、遷移規則を一手ずつ適用して停止まで進められる。
+
+自然数上の部分関数について、次の三つは同値である。
+チューリングマシンで計算可能 ⇔ λ項で定義可能 ⇔ 部分帰納的
+部分帰納的関数は、基本的な関数から合成・原始再帰・非有界最小化（条件を満たす最小の数を上限を設けずに探す操作）で作る。非有界最小化では、探索が終わらず値が未定義になる場合がある。
+λ計算ではこの三つの操作をλ項で表せる。逆に、λ項を自然数で符号化すれば、β簡約を一手ずつ追って結果を探す処理を部分帰納的に表せる。
+一般帰納的関数を全域のものに限る用語法では、三つの範囲を全域関数に限ったときに一致する。
+
+これらの形式的な定義の同値性は証明できる。提唱は、直感的な概念である機械的な計算可能性を、これらの形式モデルで捉えるという主張である。
 自然数を入出力とする計算は、第3章のチャーチ数で具体化する。全域性と一意性は第2章末で回収する。
 
 用語:
@@ -516,6 +524,8 @@ $$
 参考:
 - Peter Selinger, Lecture Notes on the Lambda Calculus, §1.4. https://arxiv.org/abs/0804.3434
 - Stanford Encyclopedia of Philosophy, Turing Machines. https://plato.stanford.edu/entries/turing-machine/
+- Stanford Encyclopedia of Philosophy, Recursive Functions. https://plato.stanford.edu/entries/recursive-functions/
+- Open Logic Project, Computability. https://builds.openlogicproject.org/content/computability/computability.pdf
 -->
 
 ---
