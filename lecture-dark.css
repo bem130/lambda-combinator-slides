@@ -164,6 +164,111 @@ section code {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
 }
 
+/* 各図のクラスから節点の高さと矢印の角度・長さを指定する。 */
+section .mapping-row {
+  display: flex;
+  gap: 20px;
+  margin-block: 12px;
+}
+
+section .mapping-card {
+  --mapping-scale: 1.5;
+  background: var(--slide-panel);
+  border: 1px solid var(--slide-border);
+  border-radius: 6px;
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  padding: 12px 10px 6px;
+  text-align: center;
+}
+
+section .mapping-row:not(.compact):has(> .mapping-card:nth-child(3)) > .mapping-card {
+  --mapping-scale: 1.4;
+}
+
+section .mapping-row.compact > .mapping-card {
+  --mapping-scale: 1.32;
+}
+
+section .mapping-card:has(+ .ref-box) {
+  --mapping-scale: 1.38;
+}
+
+section .mapping-card + .ref-box {
+  margin-top: 16px;
+}
+
+section .mapping-card figcaption {
+  color: var(--slide-text);
+  font-size: 0.83em;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+section .mapping-card figcaption p {
+  margin: 0;
+}
+
+section .mapping-head {
+  color: var(--slide-muted);
+  display: flex;
+  font-size: 0.86em;
+  justify-content: space-between;
+  margin-inline: auto;
+  width: calc(208px * var(--mapping-scale));
+}
+
+section .mapping-stage {
+  height: calc(124px * var(--mapping-scale));
+  margin-inline: auto;
+  position: relative;
+  width: calc(240px * var(--mapping-scale));
+}
+
+section .mapping-node {
+  background: #19222f;
+  border: 1px solid var(--slide-border);
+  border-radius: 5px;
+  font-size: calc(0.78em * var(--mapping-scale));
+  line-height: 1.2;
+  position: absolute;
+  top: calc(var(--y) * var(--mapping-scale));
+  transform: translateY(-50%);
+  width: calc(48px * var(--mapping-scale));
+}
+
+section .mapping-in { left: calc(18px * var(--mapping-scale)); }
+section .mapping-out { right: calc(18px * var(--mapping-scale)); }
+
+section .mapping-arrow {
+  background: var(--slide-accent);
+  color: var(--slide-accent);
+  height: 4px;
+  left: calc(72px * var(--mapping-scale));
+  position: absolute;
+  top: calc(var(--y) * var(--mapping-scale));
+  transform: translateY(-50%) rotate(var(--angle));
+  transform-origin: left center;
+  width: calc(var(--length) * var(--mapping-scale));
+}
+
+section .mapping-arrow::after {
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid currentColor;
+  border-top: 8px solid transparent;
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+section .mapping-added {
+  background: #ffcc70;
+  color: #ffcc70;
+}
+
 section .lean-input-table table {
   display: table;
   width: 100%;

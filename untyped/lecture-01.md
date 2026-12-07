@@ -8,98 +8,6 @@ description: 書き換えの規則から出発し、自然数の加算と乗算�
 url: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-01.html
 image: https://bem130.github.io/lambda-combinator-slides/untyped/lecture-01-ogp.png
 style: |
-  section .mapping-row {
-    display: flex;
-    gap: 20px;
-    margin-block: 12px;
-  }
-
-  section .mapping-card {
-    --mapping-scale: 1.5;
-    background: var(--slide-panel);
-    border: 1px solid var(--slide-border);
-    border-radius: 6px;
-    flex: 1;
-    margin: 0;
-    min-width: 0;
-    padding: 12px 10px 6px;
-    text-align: center;
-  }
-
-  section .mapping-row:has(> .mapping-card:nth-child(3)) > .mapping-card {
-    --mapping-scale: 1.4;
-  }
-
-  section .mapping-card figcaption {
-    color: var(--slide-text);
-    font-size: 0.83em;
-    font-weight: 700;
-    margin: 0 0 4px;
-  }
-
-  section .mapping-card figcaption p {
-    margin: 0;
-  }
-
-  section .mapping-head {
-    color: var(--slide-muted);
-    display: flex;
-    font-size: 0.86em;
-    justify-content: space-between;
-    margin-inline: auto;
-    width: calc(208px * var(--mapping-scale));
-  }
-
-  section .mapping-stage {
-    height: calc(124px * var(--mapping-scale));
-    margin-inline: auto;
-    position: relative;
-    width: calc(240px * var(--mapping-scale));
-  }
-
-  section .mapping-node {
-    background: #19222f;
-    border: 1px solid var(--slide-border);
-    border-radius: 5px;
-    font-size: calc(0.78em * var(--mapping-scale));
-    line-height: 1.2;
-    position: absolute;
-    top: calc(var(--y) * var(--mapping-scale));
-    transform: translateY(-50%);
-    width: calc(48px * var(--mapping-scale));
-  }
-
-  section .mapping-in { left: calc(18px * var(--mapping-scale)); }
-  section .mapping-out { right: calc(18px * var(--mapping-scale)); }
-
-  section .mapping-arrow {
-    background: var(--slide-accent);
-    color: var(--slide-accent);
-    height: 4px;
-    left: calc(72px * var(--mapping-scale));
-    position: absolute;
-    top: calc(var(--y) * var(--mapping-scale));
-    transform: rotate(var(--angle));
-    transform-origin: left center;
-    width: calc(var(--length) * var(--mapping-scale));
-  }
-
-  section .mapping-arrow::after {
-    border-bottom: 8px solid transparent;
-    border-left: 12px solid currentColor;
-    border-top: 8px solid transparent;
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  section .mapping-added {
-    background: #ffcc70;
-    color: #ffcc70;
-  }
-
   section .mapping-y20 { --y: 20px; }
   section .mapping-y41 { --y: 41px; }
   section .mapping-y62 { --y: 62px; }
@@ -221,7 +129,7 @@ $$
 <figure class="mapping-card" role="img" aria-label="直積から選んだ順序対。入力は0、1。出力の候補は0、1、2。0から1、1から2への矢印。">
 <figcaption>
 
-選んだ組 $(0,1)$、$(1,2)$
+選んだ組$(0,1)$、$(1,2)$
 
 </figcaption>
 <div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
@@ -268,6 +176,7 @@ $$
 <!--
 補足:
 二つの集合A、Bの間の関係は、直積集合A×Bの部分集合である。各入力に出力がちょうど一つ対応する関係Rが、関数(A,B,R)のグラフになる。
+∀は「すべての」、∃!は「ただ一つ存在する」、such thatは「〜を満たす」と読む。
 
 用語:
 - 関係 = relation /rɪˈleɪʃən/
@@ -339,14 +248,14 @@ $R_2$は$1$の出力がなく、$0$の出力が二つある。どちらの条件
 
 # <span class="slide-kind">講義</span>部分関数と未定義
 
-各入力の出力が**高々一つ**の対応を**部分関数**と呼び、$A\rightharpoonup B$と書く。出力がない入力では値が**未定義**である。
+**部分関数**$A\rightharpoonup B$では、各入力の出力は高々一つである。
 
-<div class="mapping-row">
+<div class="mapping-row compact">
 
 <figure class="mapping-card" role="img" aria-label="R1。入力は0、1。出力の候補は0、1、2。0から1、1から2への矢印。">
 <figcaption>
 
-全域関数 $R_1$
+全域関数$R_1$
 
 </figcaption>
 <div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
@@ -364,7 +273,7 @@ $R_2$は$1$の出力がなく、$0$の出力が二つある。どちらの条件
 <figure class="mapping-card" role="img" aria-label="R3。入力は0、1。出力の候補は0、1、2。0から1への矢印。">
 <figcaption>
 
-部分関数 $R_3=\{(0,1)\}$
+部分関数$R_3=\{(0,1)\}$
 
 </figcaption>
 <div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
@@ -381,7 +290,7 @@ $R_2$は$1$の出力がなく、$0$の出力が二つある。どちらの条件
 <figure class="mapping-card" role="img" aria-label="R2。入力は0、1。出力の候補は0、1、2。0から1、0から2への矢印。">
 <figcaption>
 
-一意性に反する $R_2$
+一意性に反する$R_2$
 
 </figcaption>
 <div class="mapping-head" aria-hidden="true"><span>入力</span><span>出力</span></div>
@@ -398,14 +307,14 @@ $R_2$は$1$の出力がなく、$0$の出力が二つある。どちらの条件
 
 </div>
 
-$R_3$で入力を値が定まる$\{0\}$に限れば、その集合上の全域関数になる。
+矢印がない入力の値は**未定義**である。全入力で値が定まる部分関数は**全域関数**である。
 
 <!--
 進行:
 R3とR2の入力1を見比べる。どちらも出力がない。次に入力0を見比べ、二つの出力を持つR2だけが一意性に反することを確認する。
 
 補足:
-Aは入力候補の集合である。部分関数の定義域dom(f)を値が定まる入力の集合と呼ぶ流儀では、R3の定義域は{0}である。全域関数は、入力候補のすべてで値が定まる部分関数である。
+Aは入力候補の集合である。R3の入力候補を値が定まる{0}に限れば、その集合上の全域関数になる。この集合を部分関数の定義域dom(f)と呼ぶ流儀もある。
 
 用語:
 - 全域関数 = total function /ˈtoʊtəl ˈfʌŋkʃən/
@@ -583,9 +492,9 @@ $$
 
 **計算モデル**は、計算の手順を明確な規則で記述する枠組みである。λ計算は式を書き換え、チューリングマシンはテープ上の記号を読み書きする。
 
-λ計算とチューリングマシンで計算できる関数の範囲は等しい。これは数学の定理である。
+λ計算とチューリングマシンで計算できる自然数上の部分関数の範囲は等しい。これは数学の定理である。
 
-**チャーチ・チューリングの提唱**は、この範囲が「手順に従って機械的に計算できる関数」の範囲と一致するという主張である。
+**チャーチ・チューリングの提唱**は、この範囲が「手順に従って機械的に計算できる自然数上の部分関数」の範囲と一致するという主張である。
 
 まずλ計算の規則を使い、第2回でSKIとイオタによる表し方を扱う。
 
@@ -713,7 +622,7 @@ $$
 $$
 λの本体や適用の引数など、式の一部分にもこの規則を使える。
 
-代入によって$N$の自由変数が束縛される場合は、先に$M$内の束縛変数名を変える。具体例は後の演習で扱う。
+代入によって$N$の自由変数が束縛されることを**変数捕獲**と呼ぶ。捕獲を避けるには、先に$M$内の該当する束縛変数名を新しい名前に替える。
 
 <!--
 用語:
@@ -1085,10 +994,10 @@ $(\lambda x.\lambda y.\,x)\,y$
 
 $$
 \begin{aligned}
-(\lambda x.\,x)((\lambda y.\,y)a)
-  &\xrightarrow{\beta}(\lambda x.\,x)a\xrightarrow{\beta}a &&\text{内側から}\\
-(\lambda x.\,x)((\lambda y.\,y)a)
-  &\xrightarrow{\beta}(\lambda y.\,y)a\xrightarrow{\beta}a &&\text{外側から}
+(\lambda x.\,x)\,((\lambda y.\,y)\,a)
+  &\xrightarrow{\beta}(\lambda x.\,x)\,a\xrightarrow{\beta}a &&\text{内側から}\\
+(\lambda x.\,x)\,((\lambda y.\,y)\,a)
+  &\xrightarrow{\beta}(\lambda y.\,y)\,a\xrightarrow{\beta}a &&\text{外側から}
 \end{aligned}
 $$
 
@@ -1113,20 +1022,20 @@ $$
 
 # <span class="slide-kind">講義</span>停止と全域性
 
-選んだ手順で有限回のうちにβ正規形に達するとき、その簡約は**停止する**。次の$\Omega$は一手進めても元に戻る。
+β正規形を出力とする。有限回でそこに達すれば簡約は**停止する**。$\Omega$は一手で元に戻る。
 
 $$
-\Omega \mathrel{:=} (\lambda x.\,x\,x)(\lambda x.\,x\,x)
-\xrightarrow{\beta}(\lambda x.\,x\,x)(\lambda x.\,x\,x)
+\Omega \mathrel{:=} (\lambda x.\,x\,x)\,(\lambda x.\,x\,x)
+\xrightarrow{\beta}(\lambda x.\,x\,x)\,(\lambda x.\,x\,x)
 $$
 
-$\Omega$自体にはβ正規形がない。$(\lambda z.\,a)\,\Omega$は外側を先に簡約すれば$a$になるが、内側の$\Omega$を選び続けると停止しない。
+$(\lambda z.\,a)\,\Omega$の出力は$a$である。外側を先に簡約すれば$a$に達し、内側の$\Omega$を選び続ければ停止しない。
 
-β正規形を出力とすると、どの簡約順でも正規形に達しない入力では値が**未定義**になる。第1章の**部分関数**と同じく、出力は高々一つである。入力候補のすべてで値が定まれば**全域関数**を表す。
+$(\lambda z.\,\Omega)\,N$は、どの入力$N$でも、どの簡約順でもβ正規形に達しない。したがって出力は**未定義**である。全入力で出力が得られれば**全域関数**を表す。
 
 <!--
 補足:
-$(\lambda z.\,\Omega)\,N$は、どの入力$N$でもβ正規形が得られない。このように値が未定義になる入力を許すと、部分関数になる。第4回では、正規順序と値呼びを比較する。正規順序ならβ正規形があるときに到達する。
+β正規形を出力とする対応では、正規形の一意性により、各入力の出力は高々一つである。これは第1章で定義した部分関数の条件である。第4回では、正規順序と値呼びを比較する。正規順序ならβ正規形があるときに到達する。
 次章では、入力も出力もチャーチ数に限る。型付き編では、適用してよい引数を型によって定め、単純型付きλ計算で型が付く項の強正規化性を扱う。
 -->
 
@@ -1269,7 +1178,7 @@ $$
 \xrightarrow{\beta\,*}\overline{m+n}
 $$
 
-$\beta{*}$の矢印は、0回以上のβ簡約を表す。
+$\xrightarrow{\beta\,*}$は、0回以上のβ簡約を表す。
 
 どの自然数の組でも$n$回に$m$回が加わり、和のチャーチ数が得られるので**全域**である。同じ入力なら、β正規形から読み取る自然数は**一意**である。
 
